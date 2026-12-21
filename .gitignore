@@ -1,0 +1,10 @@
+.workbuddy/
+.wbapp_*.genie
+*.genie
+site/
+大厅效果图.png
+大厅效果图_预览.jpg
+真实效果图.png
+参考户型图.jpg
+effect.svg
+.DS_Store
