@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸿业楼02单元 · 大厅设计方案</title>
+<style>
+  :root{
+    --paper:#FBF8F2; --ink:#3A322B; --ink2:#6E6156; --line:#E5DCCB;
+    --wood:#B08D5E; --wood-d:#8A6C43; --terra:#C0724A; --terra-s:#F6E7DE;
+    --sage:#7E9079; --sage-s:#E8EFE5; --blue:#6E8B99; --blue-s:#E5EEF2;
+    --card:#FFFFFF; --shadow:0 4px 18px rgba(90,70,45,.07);
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#EFE9DE;font-family:var(--font);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .page{max-width:1120px;margin:0 auto;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.08)}
+  /* cover */
+  .cover{background:linear-gradient(135deg,#8A6C43,#B08D5E);color:#fff;padding:54px 60px 46px;position:relative;overflow:hidden}
+  .cover:after{content:"";position:absolute;right:-40px;bottom:-70px;width:260px;height:260px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+  .cover:before{content:"";position:absolute;right:40px;bottom:-30px;width:180px;height:180px;border:1px solid rgba(255,255,255,.2);border-radius:50%}
+  .kicker{font-size:13px;letter-spacing:3px;opacity:.85;margin-bottom:14px}
+  .cover h1{font-size:36px;font-weight:700;letter-spacing:1px;line-height:1.3}
+  .cover .sub{font-size:17px;opacity:.92;margin-top:10px;font-weight:400}
+  .tags{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+  .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:20px;font-size:13px}
+  .meta{margin-top:30px;display:flex;gap:40px;flex-wrap:wrap;position:relative;z-index:2}
+  .meta div{font-size:13px;opacity:.9}
+  .meta b{display:block;font-size:15px;font-weight:600;opacity:1;margin-top:2px}
+  /* sections */
+  section{padding:44px 60px;border-bottom:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-h .no{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:2px}
+  .sec-h h2{font-size:24px;font-weight:700;letter-spacing:.5px}
+  .lead{color:var(--ink2);font-size:14px;margin-bottom:26px;max-width:820px}
+  /* needs grid */
+  .needs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .need{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+  .need .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:10px}
+  .need h4{font-size:15px;margin-bottom:4px}
+  .need p{font-size:12.5px;color:var(--ink2)}
+  /* diagnosis */
+  .diag{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+  .refimg{width:100%;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:block}
+  .cap{font-size:12px;color:var(--ink2);margin-top:8px;text-align:center}
+  .issues{display:flex;flex-direction:column;gap:10px}
+  .issue{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--terra);border-radius:8px;padding:12px 16px;font-size:13.5px}
+  .issue b{color:var(--terra);flex-shrink:0}
+  .strategy{margin-top:22px;background:var(--wood);color:#fff;border-radius:12px;padding:20px 24px;font-size:15px;line-height:1.8}
+  .strategy b{font-weight:700}
+  /* plan */
+  .planwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  svg.plan{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink2);justify-content:center}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+  /* zones */
+  .zones{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .zone{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+  .zone h4{font-size:16px;display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .zone .zno{width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+  .zone ul{list-style:none;font-size:13px;color:var(--ink2)}
+  .zone li{padding:4px 0 4px 16px;position:relative}
+  .zone li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--wood)}
+  .zone .dim{margin-top:10px;font-size:12px;color:var(--terra);background:var(--terra-s);display:inline-block;padding:4px 10px;border-radius:6px}
+  /* table */
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);font-size:13px}
+  th{background:var(--wood);color:#fff;text-align:left;padding:12px 16px;font-weight:600;font-size:13px}
+  td{padding:11px 16px;border-top:1px solid var(--line);color:var(--ink2)}
+  td:first-child{color:var(--ink);font-weight:600}
+  tr:nth-child(even) td{background:#FCF9F3}
+  /* office */
+  .office{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .office .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .office h4{font-size:16px;margin-bottom:12px;color:var(--wood-d)}
+  .office ul{list-style:none;font-size:13px;color:var(--ink2)}
+  .office li{padding:5px 0;border-bottom:1px dashed var(--line)}
+  .office li:last-child{border:none}
+  .step{display:flex;gap:12px;margin-bottom:12px;font-size:13px;align-items:flex-start}
+  .step .n{width:24px;height:24px;border-radius:50%;background:var(--sage);color:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  /* palette */
+  .pal{display:flex;gap:14px;flex-wrap:wrap}
+  .swatch{width:120px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  .swatch .c{height:70px}
+  .swatch .l{padding:8px 10px;font-size:12px}
+  .swatch .l b{display:block;font-size:12.5px}
+  .swatch .l span{color:var(--ink2);font-size:11px}
+  /* checklist */
+  .cl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .cl div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+  .cl .num{color:var(--terra);font-weight:700;flex-shrink:0}
+  /* notice */
+  .notice{background:var(--terra-s);border:1px solid #EBCDBB;border-radius:12px;padding:20px 24px;font-size:13px;color:#8A5A40}
+  .notice b{display:block;margin-bottom:6px;font-size:14px}
+  .foot{text-align:center;padding:26px;color:var(--ink2);font-size:12px}
+  /* effect hero */
+  .effect{padding:0}
+  .effect .effect-img{width:100%;display:block}
+  .effect .effect-bar{background:var(--ink);color:#F3EDE2;padding:16px 60px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .effect .effect-bar b{font-size:15px;letter-spacing:.5px}
+  .effect .effect-bar span{font-size:12.5px;opacity:.8}
+  @media(max-width:760px){
+    section,.cover{padding:30px 22px}
+    .needs,.zones,.office,.cl,.diag{grid-template-columns:1fr}
+    .cover h1{font-size:27px}
+    .meta{gap:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;max-width:100%}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="kicker">INTERIOR CONCEPT · 室内设计方案</div>
+    <h1>鸿成花园 · 鸿业楼02单元<br>大厅一体化设计方案</h1>
+    <div class="sub">五口之家 · 强收纳 · 居家办公 · 儿童友好</div>
+    <div class="tags">
+      <span>玄关落尘</span><span>餐边中枢</span><span>儿童活动</span><span>隐形办公位</span><span>阳台家政</span>
+    </div>
+    <div class="meta">
+      <div>项目地址<b>广州番禺 · 鸿成花园鸿业楼02单元</b></div>
+      <div>核心区域<b>客餐厅 26.5㎡ + 阳台B 6.4㎡ + 厨房 3.7㎡</b></div>
+      <div>家庭结构<b>程序员 · 妻 · 两娃 · 奶奶（5人）</b></div>
+      <div>方案版本<b>V1.0 概念方案</b></div>
+    </div>
+  </div>
+
+  <!-- EFFECT RENDERING -->
+  <div class="effect">
+    <img class="effect-img" src="大厅效果图_预览.jpg" alt="大厅整体效果预览图">
+    <div class="effect-bar">
+      <b>整体效果预览</b>
+      <span>AI 效果示意 · 用于感受材质与氛围，非施工依据 · 家具与尺寸以方案及实测为准</span>
+    </div>
+  </div>
+
+  <!-- NEEDS -->
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>需求与设计目标</h2></div>
+    <p class="lead">五口人共用一套房，大厅是全家高频交汇点。设计的第一目标不是"好看"，而是让每个人的东西都有固定位置、每条生活动线互不打架。</p>
+    <div class="needs">
+      <div class="need"><div class="ic" style="background:var(--terra-s);color:var(--terra)">▦</div><h4>海量收纳</h4><p>鞋包、玩具、绘本、药品、清洁工具全部上墙入柜，视觉留白。</p></div>
+      <div class="need"><div class="ic" style="background:var(--blue-s);color:var(--blue)">▤</div><h4>居家办公</h4><p>程序员需要可快速切换的专注位，会议背景干净、线缆隐藏。</p></div>
+      <div class="need"><div class="ic" style="background:var(--sage-s);color:var(--sage)">◇</div><h4>儿童活动</h4><p>两个孩子需要安全的地面活动区，家具圆角、可移动、好打理。</p></div>
+      <div class="need"><div class="ic" style="background:var(--terra-s);color:var(--terra)">○</div><h4>老人便利</h4><p>奶奶常用物品放在腰高可达区，减少弯腰与登高。</p></div>
+      <div class="need"><div class="ic" style="background:var(--blue-s);color:var(--blue)">≋</div><h4>湿热适应</h4><p>广州回南天，柜体防潮、衣物烘干、通风防霉要前置考虑。</p></div>
+      <div class="need"><div class="ic" style="background:var(--sage-s);color:var(--sage)">⌂</div><h4>弹性可变</h4><p>家具兼用（餐桌=作业桌，背柜=工位），小户型做减法。</p></div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSIS -->
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>户型诊断</h2></div>
+    <p class="lead">以下为网上参考户型图（仅作灵感参照，非实测）。大厅为方正大横厅，采光面朝阳台B，具备做"LDK一体化"的好底子；但也要正视几个现实问题。</p>
+    <div class="diag">
+      <div>
+        <img class="refimg" src="参考户型图.jpg" alt="参考户型图">
+        <div class="cap">▲ 网上参考户型（来源：链家展示图，仅作参考）</div>
+      </div>
+      <div>
+        <div class="issues">
+          <div class="issue"><b>问题 1</b><span>入户与餐厅、客厅连成一片，缺少落尘过渡，鞋子背包容易带进客厅。</span></div>
+          <div class="issue"><b>问题 2</b><span>客厅开间大（约5.55m），若只摆沙发+电视+茶几，会浪费大量收纳墙面。</span></div>
+          <div class="issue"><b>问题 3</b><span>没有独立书房，两个孩子 + 老人 + 办公，安静工位无处安放。</span></div>
+          <div class="issue"><b>问题 4</b><span>阳台B（6.4㎡）偏大，若只晾衣，家政与清洁工具没地方集中。</span></div>
+          <div class="issue"><b>问题 5</b><span>母婴/儿童小件多，缺少随手可取的矮柜与分类格，易堆在台面。</span></div>
+        </div>
+        <div class="strategy">
+          <b>核心策略：</b>把收纳做成"一条连续带"——入户落尘柜 → 餐边高柜 → 电视薄柜 → 沙发背柜 → 阳台家政柜；<br>
+          把活动做成"一块完整空地"——沙发前留 2.4m×1.8m 儿童活动区，家具全部可移动、可隐藏。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOOR PLAN -->
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>平面布置图</h2></div>
+    <p class="lead">按参考户型的相对尺寸重绘的大厅布置示意。重点看家具落位、五大分区关系与主动线；标注尺寸为设计建议值，施工前须以现场实测为准。</p>
+    <div class="planwrap">
+      <svg class="plan" viewBox="0 0 1060 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大厅平面布置图">
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#D9CDB8" stroke-width="1"/>
+          </pattern>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#C0724A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect width="1060" height="720" fill="#FBF8F2"/>
+
+        <!-- ===== ROOM ZONES (fills) ===== -->
+        <!-- kitchen -->
+        <rect x="100" y="110" width="185" height="205" fill="#E8EFE5"/>
+        <!-- entry -->
+        <rect x="285" y="110" width="110" height="130" fill="#F6E7DE"/>
+        <!-- dining -->
+        <rect x="285" y="240" width="220" height="320" fill="#F3EADA"/>
+        <!-- living -->
+        <rect x="505" y="110" width="345" height="450" fill="#F5EDDF"/>
+        <!-- balcony B polygon -->
+        <polygon points="850,190 1015,150 1015,430 850,470" fill="#E5EEF2"/>
+        <!-- adjacent rooms (bottom, not in scope) -->
+        <rect x="285" y="560" width="565" height="105" fill="url(#hatch)" opacity=".5"/>
+
+        <!-- ===== WALLS ===== -->
+        <g stroke="#5C4E40" stroke-width="5" fill="none" stroke-linejoin="round">
+          <!-- outer top -->
+          <path d="M100 315 V110 H850"/>
+          <!-- living top-right corner to balcony -->
+          <path d="M850 110 V190"/>
+          <!-- balcony outline -->
+          <path d="M850 190 L1015 150 V430 L850 470"/>
+          <!-- right wall lower -->
+          <path d="M850 470 V560"/>
+          <!-- bottom -->
+          <path d="M850 560 H285"/>
+          <!-- left lower -->
+          <path d="M285 560 V315 H100"/>
+          <!-- kitchen-dining partition -->
+          <path d="M285 110 V240"/>
+        </g>
+        <!-- interior thin partitions -->
+        <g stroke="#9A8A76" stroke-width="2" fill="none">
+          <path d="M285 240 H505"/>
+          <path d="M505 110 V560"/>
+          <path d="M285 310 H505"/>
+          <path d="M850 190 L850 470"/>
+        </g>
+
+        <!-- ===== DOORS ===== -->
+        <!-- entry door top -->
+        <path d="M315 110 A55 55 0 0 1 370 165" stroke="#B08D5E" stroke-width="2" fill="none"/>
+        <line x1="315" y1="110" x2="315" y2="165" stroke="#B08D5E" stroke-width="4"/>
+        <text x="322" y="185" font-size="11" fill="#6E6156">入户门</text>
+        <!-- kitchen door -->
+        <path d="M285 250 A40 40 0 0 0 325 290" stroke="#B08D5E" stroke-width="2" fill="none"/>
+        <!-- balcony sliding door -->
+        <g stroke="#6E8B99" stroke-width="2">
+          <line x1="850" y1="215" x2="850" y2="445"/>
+          <line x1="858" y1="215" x2="858" y2="445"/>
+        </g>
+        <text x="862" y="240" font-size="10.5" fill="#6E8B99">推拉门</text>
+
+        <!-- ===== WINDOWS ===== -->
+        <g stroke="#6E8B99" stroke-width="3">
+          <line x1="360" y1="110" x2="470" y2="110"/>
+          <line x1="360" y1="107" x2="470" y2="107"/>
+          <line x1="1015" y1="250" x2="1015" y2="360"/>
+        </g>
+
+        <!-- ===== FURNITURE ===== -->
+        <!-- ENTRY: shoe cabinet -->
+        <rect x="292" y="118" width="96" height="26" rx="3" fill="#C9A876" stroke="#8A6C43" stroke-width="1"/>
+        <text x="340" y="135" font-size="10.5" text-anchor="middle" fill="#3A322B">到顶鞋柜</text>
+        <rect x="292" y="150" width="40" height="30" rx="3" fill="#E4D3B4" stroke="#8A6C43" stroke-width="1"/>
+        <text x="312" y="169" font-size="9.5" text-anchor="middle" fill="#3A322B">换鞋凳</text>
+
+        <!-- KITCHEN: L-shape counters -->
+        <path d="M108 118 H282 V138 H128 V312 H108 Z" fill="#D9E3D3" stroke="#7E9079" stroke-width="1.5"/>
+        <text x="195" y="135" font-size="10.5" text-anchor="middle" fill="#3A322B">橱柜·高柜收纳</text>
+        <text x="140" y="230" font-size="10.5" text-anchor="middle" fill="#3A322B" transform="rotate(-90 140 230)">操作台</text>
+        <text x="192" y="290" font-size="11" text-anchor="middle" fill="#6E6156">厨房 3.7㎡</text>
+
+        <!-- DINING -->
+        <!-- banquette + high cabinet -->
+        <rect x="292" y="250" width="26" height="120" rx="3" fill="#C9A876" stroke="#8A6C43" stroke-width="1"/>
+        <text x="305" y="300" font-size="9.5" text-anchor="middle" fill="#3A322B" transform="rotate(-90 305 300)">餐边高柜</text>
+        <rect x="322" y="350" width="30" height="100" rx="3" fill="#E4D3B4" stroke="#8A6C43" stroke-width="1"/>
+        <text x="337" y="400" font-size="9.5" text-anchor="middle" fill="#3A322B" transform="rotate(-90 337 400)">卡座</text>
+        <!-- dining table -->
+        <rect x="360" y="360" width="130" height="80" rx="6" fill="#D9B98A" stroke="#8A6C43" stroke-width="1.5"/>
+        <text x="425" y="405" font-size="11.5" text-anchor="middle" fill="#3A322B" font-weight="600">1.4m 餐桌</text>
+        <text x="425" y="420" font-size="9.5" text-anchor="middle" fill="#6E6156">兼作业/临时工位</text>
+        <!-- chairs -->
+        <circle cx="378" cy="345" r="11" fill="#EFE3CE" stroke="#8A6C43" stroke-width="1"/>
+        <circle cx="472" cy="345" r="11" fill="#EFE3CE" stroke="#8A6C43" stroke-width="1"/>
+        <circle cx="378" cy="455" r="11" fill="#EFE3CE" stroke="#8A6C43" stroke-width="1"/>
+        <circle cx="472" cy="455" r="11" fill="#EFE3CE" stroke="#8A6C43" stroke-width="1"/>
+
+        <!-- LIVING -->
+        <!-- tv thin cabinet -->
+        <rect x="560" y="122" width="230" height="26" rx="3" fill="#C9A876" stroke="#8A6C43" stroke-width="1"/>
+        <text x="675" y="139" font-size="10.5" text-anchor="middle" fill="#3A322B">电视薄柜 35cm</text>
+        <!-- kids activity zone dashed -->
+        <rect x="560" y="255" width="240" height="85" rx="8" fill="#F3E6DF" stroke="#C0724A" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="680" y="295" font-size="11.5" text-anchor="middle" fill="#C0724A" font-weight="600">儿童活动区</text>
+        <text x="680" y="312" font-size="9.5" text-anchor="middle" fill="#A86B4C">2.4m × 1.8m 地垫</text>
+        <!-- coffee table -->
+        <rect x="645" y="345" width="70" height="34" rx="16" fill="#E4D3B4" stroke="#8A6C43" stroke-width="1"/>
+        <text x="680" y="366" font-size="9.5" text-anchor="middle" fill="#3A322B">可移动几</text>
+        <!-- sofa -->
+        <rect x="560" y="396" width="240" height="62" rx="10" fill="#D9B98A" stroke="#8A6C43" stroke-width="1.5"/>
+        <text x="680" y="433" font-size="11.5" text-anchor="middle" fill="#3A322B" font-weight="600">2.4m 沙发</text>
+        <!-- sofa back cabinet / office -->
+        <rect x="560" y="462" width="240" height="26" rx="3" fill="#B9C9C0" stroke="#7E9079" stroke-width="1.2"/>
+        <text x="680" y="479" font-size="10.5" text-anchor="middle" fill="#3A322B">沙发背柜 · 翻盖办公位</text>
+
+        <!-- BALCONY B -->
+        <path d="M866 210 L1000 175 V420 L866 455 Z" fill="#D3E3EA" opacity=".55"/>
+        <!-- laundry -->
+        <rect x="878" y="220" width="52" height="70" rx="4" fill="#BBD3DE" stroke="#6E8B99" stroke-width="1.2"/>
+        <text x="904" y="258" font-size="9.5" text-anchor="middle" fill="#3A322B">洗烘叠放</text>
+        <!-- cleaning cabinet -->
+        <rect x="955" y="330" width="46" height="80" rx="4" fill="#BBD3DE" stroke="#6E8B99" stroke-width="1.2"/>
+        <text x="978" y="375" font-size="9.5" text-anchor="middle" fill="#3A322B" transform="rotate(-90 978 375)">清洁柜</text>
+        <!-- drying -->
+        <g stroke="#6E8B99" stroke-width="1.5" stroke-dasharray="4 3">
+          <line x1="880" y1="320" x2="940" y2="305"/>
+          <line x1="880" y1="340" x2="940" y2="325"/>
+        </g>
+        <text x="930" y="300" font-size="9.5" fill="#6E8B99">晾晒区</text>
+        <text x="930" y="410" font-size="10.5" text-anchor="middle" fill="#6E6156">阳台B 6.4㎡</text>
+
+        <!-- adjacent rooms label -->
+        <text x="567" y="615" font-size="12" text-anchor="middle" fill="#8A7C6B">相邻空间：卧室B / 卫生间 / 过道 / 卧室C（本次不做改动）</text>
+
+        <!-- ===== DIMENSIONS ===== -->
+        <g stroke="#B08D5E" stroke-width="1" fill="none">
+          <line x1="505" y1="92" x2="850" y2="92"/>
+          <line x1="505" y1="86" x2="505" y2="100"/>
+          <line x1="850" y1="86" x2="850" y2="100"/>
+        </g>
+        <text x="677" y="84" font-size="11.5" text-anchor="middle" fill="#8A6C43">客厅开间 ≈ 5550mm</text>
+        <g stroke="#B08D5E" stroke-width="1" fill="none">
+          <line x1="500" y1="110" x2="500" y2="560"/>
+          <line x1="494" y1="110" x2="506" y2="110"/>
+          <line x1="494" y1="560" x2="506" y2="560"/>
+        </g>
+        <text x="492" y="340" font-size="11" text-anchor="middle" fill="#8A6C43" transform="rotate(-90 492 340)">进深 ≈ 4500mm</text>
+
+        <!-- ===== CIRCULATION ARROWS ===== -->
+        <path d="M360 165 C420 200 430 250 430 300" stroke="#C0724A" stroke-width="1.8" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+        <path d="M700 330 C760 300 800 250 860 220" stroke="#C0724A" stroke-width="1.8" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+        <text x="355" y="205" font-size="10.5" fill="#C0724A">主动线</text>
+
+        <!-- ===== NORTH ===== -->
+        <g transform="translate(990,610)">
+          <circle cx="0" cy="0" r="26" fill="#fff" stroke="#B08D5E" stroke-width="1.5"/>
+          <path d="M0 -20 L6 6 L0 2 L-6 6 Z" fill="#B08D5E"/>
+          <text x="0" y="-30" font-size="11" text-anchor="middle" fill="#6E6156" font-weight="600">N</text>
+        </g>
+
+        <!-- title stamp -->
+        <text x="100" y="690" font-size="12" fill="#8A7C6B">鸿业楼02单元 · 大厅平面布置示意 · V1.0（尺寸以实测为准）</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#F6E7DE"></i>玄关落尘</span>
+        <span><i style="background:#F3EADA"></i>餐区</span>
+        <span><i style="background:#F5EDDF"></i>客厅</span>
+        <span><i style="background:#F3E6DF;border:1px dashed #C0724A"></i>儿童活动</span>
+        <span><i style="background:#E5EEF2"></i>阳台家政</span>
+        <span><i style="background:#E8EFE5"></i>厨房</span>
+        <span><i style="background:#B9C9C0"></i>办公位</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONES -->
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>五大分区详解</h2></div>
+    <p class="lead">每个分区都回答同一个问题：谁用、怎么用、东西放哪。做到"物有其位"，客厅才能长期保持整洁。</p>
+    <div class="zones">
+      <div class="zone">
+        <h4><span class="zno" style="background:var(--terra)">1</span>玄关落尘区</h4>
+        <ul>
+          <li>到顶鞋柜：常鞋开放格 + 换季鞋封闭格</li>
+          <li>中部留 30–40cm 开放台，放钥匙/门禁卡/快递</li>
+          <li>挂钩区：雨伞、购物袋、奶奶的手提包</li>
+          <li>两个孩子各一个带姓名的小书包格</li>
+          <li>预留行李箱位（兼顾两地来回）</li>
+        </ul>
+        <div class="dim">建议柜宽 1.2–1.5m · 深 35–40cm · 到顶 2.4m</div>
+      </div>
+      <div class="zone">
+        <h4><span class="zno" style="background:var(--wood)">2</span>餐区（餐边中枢）</h4>
+        <ul>
+          <li>1.4m 可伸缩餐桌，日常4人、偶尔5–6人</li>
+          <li>靠墙卡座省过道，兼孩子写作业位</li>
+          <li>餐边高柜：水吧台 + 小家电 + 药品/证件分格</li>
+          <li>儿童保温杯、零食固定抽屉，不占桌面</li>
+          <li>上方吊柜放换季/备用物品</li>
+        </ul>
+        <div class="dim">桌面 1.4×0.8m · 餐边柜深 40cm · 过道净宽 ≥ 80cm</div>
+      </div>
+      <div class="zone">
+        <h4><span class="zno" style="background:var(--sage)">3</span>客厅主区</h4>
+        <ul>
+          <li>2.4m 直排沙发，不用L形转角，留出活动空地</li>
+          <li>电视墙做 25–35cm 薄柜，中间留电视位</li>
+          <li>薄柜内：绘本、文件、杂物、老人常用物</li>
+          <li>茶几用可移动圆角小几，随时推开</li>
+          <li>无主灯 + 轨道射灯洗墙，层高显高</li>
+        </ul>
+        <div class="dim">沙发坐深 55–60cm · 薄柜深 25–35cm</div>
+      </div>
+      <div class="zone">
+        <h4><span class="zno" style="background:var(--terra)">4</span>儿童活动区</h4>
+        <ul>
+          <li>沙发前留整块空地，铺可擦洗地垫/短绒地毯</li>
+          <li>矮柜放玩具，绘本架正面朝外便于自取</li>
+          <li>家具全部圆角，柜体固定防倾倒</li>
+          <li>墙面留白可贴磁吸画板/软木板</li>
+          <li>活动区与阳台之间保持通透，便于看护</li>
+        </ul>
+        <div class="dim">净活动面 ≈ 2.4×1.8m · 矮柜高 ≤ 90cm</div>
+      </div>
+      <div class="zone">
+        <h4><span class="zno" style="background:var(--blue)">5</span>阳台B 家政区</h4>
+        <ul>
+          <li>一侧洗衣柜 + 热泵烘干机叠放（回南天刚需）</li>
+          <li>水槽 + 洗衣液开放格，顺手拿取</li>
+          <li>另一侧清洁柜：扫把/拖把/吸尘器/工具箱</li>
+          <li>中间保留晾晒与临时堆放区</li>
+          <li>客厅↔阳台若为非承重，可扩大垭口引光</li>
+        </ul>
+        <div class="dim">阳台 6.4㎡ · 洗烘位宽 ≥ 1.2m · 柜深 60cm</div>
+      </div>
+      <div class="zone" style="background:var(--terra-s);border-color:#EBCDBB">
+        <h4><span class="zno" style="background:var(--wood-d)">＋</span>连续收纳带逻辑</h4>
+        <ul>
+          <li>玄关柜 → 餐边柜 → 电视薄柜 → 沙发背柜 → 阳台柜</li>
+          <li>五段柜体首尾呼应，形成"收纳闭环"</li>
+          <li>高频物品放腰高（奶奶与孩子都够得到）</li>
+          <li>低频/换季物品放高处或封闭格</li>
+          <li>每段柜预留 10–15% 空余，应对新增物品</li>
+        </ul>
+        <div class="dim">目标：台面零杂物，地面零堆放</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORAGE TABLE -->
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>收纳系统清单</h2></div>
+    <p class="lead">按"物品类别 → 归属位置 → 存放方式"三列梳理，装修定柜体尺寸时可直接对照。</p>
+    <table>
+      <thead><tr><th style="width:22%">物品类别</th><th style="width:30%">归属位置</th><th>存放方式</th></tr></thead>
+      <tbody>
+        <tr><td>鞋 / 包 / 雨具</td><td>玄关到顶鞋柜</td><td>常鞋开放格、换季封闭格、挂钩区</td></tr>
+        <tr><td>钥匙 / 门禁 / 快递</td><td>玄关中部开放台</td><td>托盘 + 小格分类</td></tr>
+        <tr><td>孩子的书包 / 水杯</td><td>玄关矮格 + 餐边抽屉</td><td>姓名格、专人专位</td></tr>
+        <tr><td>餐具 / 小家电</td><td>餐边高柜水吧区</td><td>台面小家电、抽屉餐具、吊柜备用</td></tr>
+        <tr><td>药品 / 证件</td><td>餐边柜高处带锁格</td><td>分类盒 + 标签，避光防潮</td></tr>
+        <tr><td>玩具 / 绘本</td><td>儿童区矮柜 + 电视薄柜</td><td>矮柜开放格、绘本封面朝外</td></tr>
+        <tr><td>办公设备</td><td>沙发背柜翻盖位</td><td>固定键鼠屏，盖板一合即隐藏</td></tr>
+        <tr><td>清洁 / 工具</td><td>阳台B 清洁柜</td><td>竖放拖把、挂墙工具、箱装零件</td></tr>
+        <tr><td>洗衣 / 晾晒</td><td>阳台B 洗烘区</td><td>洗烘叠放、洗衣液开放格、预留晾杆</td></tr>
+        <tr><td>换季 / 行李</td><td>玄关顶格 + 阳台柜顶</td><td>真空袋、透明箱、贴标签</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- OFFICE -->
+  <section>
+    <div class="sec-h"><span class="no">06</span><h2>居家办公位专章</h2></div>
+    <p class="lead">程序员的工位不必占据整个房间，关键是"能快速进入状态、下班能彻底隐藏"。沙发背柜翻盖位是最适合这个大厅的折中方案。</p>
+    <div class="office">
+      <div class="box">
+        <h4>▤ 沙发背柜 · 翻盖工位</h4>
+        <ul>
+          <li>位置：沙发背后 35–40cm 深矮柜，台面翻盖/抽拉</li>
+          <li>收起：盖板一合，屏幕键盘全部隐藏，客厅恢复完整</li>
+          <li>固定：显示器/笔记本/键鼠/插排定位，即用即走</li>
+          <li>朝向：坐下时面朝客厅，或侧对会议背景墙</li>
+          <li>通道：靠阳台一侧保留 ≥ 60cm 通行宽度</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>◈ 进入状态的四个细节</h4>
+        <ul>
+          <li>会议背景：对面墙保持素净，轨道灯洗墙 + 一盆绿植</li>
+          <li>线缆：桌下隐藏插排、USB-C 供电、网口预留</li>
+          <li>散热湿热：柜内通风孔，回南天可放小型除湿机</li>
+          <li>光线：工位避开屏幕正对窗/背对窗的眩光位</li>
+        </ul>
+        <div style="margin-top:12px;font-size:12px;color:var(--ink2);background:var(--sage-s);padding:10px 12px;border-radius:8px">
+          <b style="color:var(--sage)">建议：</b>若需长时间深度 coding，优先在卧室B/C 设固定工位；沙发背柜定位为"短时专注 / 临时会议"。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALETTE -->
+  <section>
+    <div class="sec-h"><span class="no">07</span><h2>材料与色彩基调</h2></div>
+    <p class="lead">暖木色 + 米白为主，陶土色点缀，整体耐脏、耐看、适合有孩子的家。广州湿热，材料优先选防潮易擦洗的品类。</p>
+    <div class="pal">
+      <div class="swatch"><div class="c" style="background:#F5EFE4"></div><div class="l"><b>米白</b><span>墙面主色 · 乳胶漆</span></div></div>
+      <div class="swatch"><div class="c" style="background:#B08D5E"></div><div class="l"><b>胡桃木色</b><span>柜体 / 家具木饰面</span></div></div>
+      <div class="swatch"><div class="c" style="background:#C0724A"></div><div class="l"><b>陶土色</b><span>抱枕 / 单椅点缀</span></div></div>
+      <div class="swatch"><div class="c" style="background:#7E9079"></div><div class="l"><b>鼠尾草绿</b><span>软装 / 绿植呼应</span></div></div>
+      <div class="swatch"><div class="c" style="background:#E4D3B4"></div><div class="l"><b>浅卡其</b><span>布艺沙发 / 地垫</span></div></div>
+      <div class="swatch"><div class="c" style="background:#6E8B99"></div><div class="l"><b>雾蓝</b><span>阳台 / 卫浴瓷砖</span></div></div>
+    </div>
+    <div class="notice" style="margin-top:20px;background:var(--sage-s);border-color:#CBDBC3;color:#5A6E52">
+      <b>湿热地区材料提示</b>
+      柜体选防潮板/多层实木封边到位；地面通铺瓷砖或石塑地板优于实木；布艺选可拆洗；阳台与靠外墙柜体预留通风缝，配除湿机防霉。
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section>
+    <div class="sec-h"><span class="no">08</span><h2>落地优先级清单</h2></div>
+    <p class="lead">按先测量、再定柜、后软装的顺序推进，避免返工。</p>
+    <div class="cl">
+      <div><span class="num">01</span><span><b>现场实测</b>：核对客厅开间/进深、阳台门洞、梁柱与管道井位置</span></div>
+      <div><span class="num">02</span><span><b>确认不可动项</b>：承重墙、配重墙、燃气/下水管、地漏、物业外立面规定</span></div>
+      <div><span class="num">03</span><span><b>定家具尺寸</b>：沙发、餐桌、鞋柜、餐边柜、电视柜、背柜盖板</span></div>
+      <div><span class="num">04</span><span><b>定柜体方案</b>：五段收纳带统一深化，预留 10–15% 余量</span></div>
+      <div><span class="num">05</span><span><b>水电点位</b>：工位网口/插座、水吧小家电、烘干机、轨道灯</span></div>
+      <div><span class="num">06</span><span><b>软装进场</b>：地垫、圆角几、绿植、可拆洗布艺</span></div>
+    </div>
+  </section>
+
+  <!-- NOTICE -->
+  <section>
+    <div class="notice">
+      <b>重要声明</b>
+      本方案基于网上参考户型图与口述需求制作，属概念设计，非施工图。图中尺寸为设计建议值，未做任何现场实测。<br>
+      拆改墙体、改动门洞、改动燃气/下水/地漏前，务必咨询物业与有资质的设计师/施工方，确认承重结构与管线走向。<br>
+      柜体最终尺寸、电器型号与插座点位，须结合现场复尺与家庭成员实际使用习惯确定。
+    </div>
+  </section>
+
+  <div class="foot">鸿成花园鸿业楼02单元 · 大厅一体化设计方案 V1.0 · 概念参考，尺寸以实测为准</div>
+
+</div>
+</body>
+</html>
