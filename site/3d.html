@@ -9,6 +9,7 @@
     --paper:#FBF8F2; --ink:#3A322B; --ink2:#6E6156; --line:#E5DCCB;
     --wood:#B08D5E; --wood-d:#8A6C43; --terra:#C0724A; --terra-s:#F6E7DE;
     --sage:#7E9079; --sage-s:#E8EFE5; --blue:#6E8B99; --blue-s:#E5EEF2;
+    --card:#FFFFFF;
     --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -25,15 +26,22 @@
   .sec-h .no{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:2px}
   .sec-h h2{font-size:23px;font-weight:700}
   .lead{color:var(--ink2);font-size:14px;margin-bottom:22px;max-width:900px}
+  /* real render */
+  .real-render{width:100%;display:block;border-radius:12px;box-shadow:0 8px 28px rgba(90,70,45,.14)}
+  .render-bar{margin-top:10px;padding:11px 16px;background:var(--ink);color:#F3EDE2;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px}
+  .render-bar b{font-size:14px}
+  .render-bar a{color:#fff;border:1px solid rgba(255,255,255,.6);padding:5px 14px;border-radius:16px;text-decoration:none;font-size:12.5px}
   /* 3D stage */
   .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(90,70,45,.07);overflow:hidden}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:#FAF6EE}
   .toolbar .grp{display:flex;gap:6px;align-items:center}
   .toolbar .lbl{font-size:12px;color:var(--ink2);margin-right:4px}
+  .toolbar .tip{margin-left:auto;font-size:12px;color:var(--terra);background:var(--terra-s);padding:5px 12px;border-radius:16px}
   button{font-family:var(--font);font-size:12.5px;padding:6px 13px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
   button:hover{border-color:var(--wood)}
   button.on{background:var(--wood);color:#fff;border-color:var(--wood)}
-  .stage svg{display:block;width:100%;height:auto;max-height:720px}
+  .stage svg{display:block;width:100%;height:auto;max-height:720px;cursor:grab;touch-action:none;user-select:none}
+  .stage svg.dragging{cursor:grabbing}
   .detail{display:grid;grid-template-columns:1fr 340px;gap:0;border-top:1px solid var(--line)}
   .hint{padding:18px 22px;font-size:13px;color:var(--ink2);background:#FCF9F3}
   .hint b{color:var(--ink)}
@@ -63,32 +71,44 @@
   .notice{background:var(--terra-s);border:1px solid #EBCDBB;border-radius:12px;padding:18px 22px;font-size:13px;color:#8A5A40}
   .notice b{display:block;margin-bottom:5px;font-size:14px}
   .foot{text-align:center;padding:24px;color:var(--ink2);font-size:12px}
-  @media(max-width:860px){section,.cover{padding:26px 20px}.agegrid,.detail{grid-template-columns:1fr}.panel{border-left:none;border-top:1px solid var(--line)}}
+  @media(max-width:860px){section,.cover{padding:26px 20px}.agegrid,.detail{grid-template-columns:1fr}.panel{border-left:none;border-top:1px solid var(--line)}.toolbar .tip{margin-left:0}}
 </style>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
 <div class="page">
 
   <div class="cover">
-    <div class="kicker">3D ISOMETRIC VIEW · 立体展示与老房适配</div>
+    <div class="kicker">3D INTERACTIVE VIEW · 立体展示与老房适配</div>
     <h1>鸿业楼02单元 · 大厅 3D 展示</h1>
-    <div class="sub">27 年楼龄（1999 年建成）专项设计细节</div>
+    <div class="sub">27 年楼龄（1999 年建成）专项设计细节 · 支持自由拖拽旋转</div>
     <div class="meta">
       <div>楼龄<b>1999 年建成 · 约 27 年</b></div>
       <div>建筑<b>塔楼 2梯6户 · 78–83㎡ 两居 · 南北通透</b></div>
-      <div>展示方式<b>交互式 3D 轴测 · 可切换视角与图层</b></div>
+      <div>展示方式<b>可旋转 3D 轴测 · 拖拽旋转 / 滚轮缩放</b></div>
     </div>
   </div>
 
   <section>
-    <div class="sec-h"><span class="no">01</span><h2>3D 轴测展示</h2></div>
-    <p class="lead">拖动视角、开关图层，点击橙色 <b>楼龄改造热点</b> 查看对应老房处理措施。坐标轴为示意比例，非实测尺寸。</p>
+    <div class="sec-h"><span class="no">00</span><h2>真实渲染效果图</h2></div>
+    <p class="lead">照片级渲染，用于感受材质、采光与家具落位的最终空间氛围；非施工依据，尺寸以现场实测为准。</p>
+    <img class="real-render" src="real-effect.jpg" alt="大厅整体真实渲染效果图">
+    <div class="render-bar">
+      <b>整体效果 · 真实渲染</b>
+      <span>暖木色 + 米白 + 无主灯轨道灯 · 卡座餐桌 · 儿童活动区 · 阳台洗烘</span>
+      <a href="index.html">查看完整方案 →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>3D 轴测展示（可自由旋转）</h2></div>
+    <p class="lead">按住画面<b>拖动即可 360° 旋转</b>，滚轮缩放；点击橙色 <b>楼龄改造热点</b> 查看对应老房处理措施。坐标轴为示意比例，非实测尺寸。</p>
     <div class="stage">
       <div class="toolbar">
         <div class="grp"><span class="lbl">视角</span>
           <button data-view="iso" class="on">等距 3D</button>
-          <button data-view="iso2">旋转 3D</button>
           <button data-view="top">俯视 2D</button>
+          <button id="resetView">重置视角</button>
         </div>
         <div class="grp"><span class="lbl">图层</span>
           <button data-layer="furniture" class="on">家具</button>
@@ -96,10 +116,12 @@
           <button data-layer="age" class="on">楼龄热点</button>
           <button data-layer="grid" class="on">地面网格</button>
         </div>
+        <div class="grp"><button id="spinBtn">自动旋转</button></div>
+        <span class="tip">拖动旋转 · 滚轮缩放 · 点击热点看细节</span>
       </div>
-      <svg id="scene" viewBox="0 0 1160 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大厅3D轴测展示图"></svg>
+      <svg id="scene" viewBox="0 0 1160 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大厅可旋转3D轴测展示图"></svg>
       <div class="detail">
-        <div class="hint"><b>操作提示：</b>点击图中的橙色圆点（H1–H6）查看该位置的老房改造细节；切换「旋转 3D」可从另一侧观察收纳带与阳台的关系；切换「俯视 2D」可对照平面布置。</div>
+        <div class="hint"><b>操作提示：</b>在画面上按住鼠标或手指拖动可任意角度观察；滚轮或双指缩放。点击橙色圆点（H1–H6）查看老房改造细节；「俯视 2D」可对照平面布置；「自动旋转」可循环展示。</div>
         <div class="panel" id="panel">
           <span class="tag">楼龄热点</span>
           <h4>点击图中 H1–H6 查看细节</h4>
@@ -196,14 +218,16 @@
     </div>
   </section>
 
-  <div class="foot">鸿成花园鸿业楼02单元 · 大厅 3D 展示与老房适配 V1.0 · 楼龄信息来自公开房产资料，方案为概念示意，以现场实测与勘验为准</div>
+  <div class="foot">鸿成花园鸿业楼02单元 · 大厅 3D 展示与老房适配 V1.1 · 楼龄信息来自公开房产资料，方案为概念示意，以现场实测与勘验为准</div>
 
 </div>
 
 <script>
 (function(){
-  var S=50, OX=580, OY=425, COS=Math.cos(Math.PI/6), SIN=Math.sin(Math.PI/6);
-  var view='iso', layers={furniture:true,storage:true,age:true,grid:true};
+  var S=52, OX=580, OY=400, CX=3.0, CY=2.25;
+  var yaw=-Math.PI/4, pitch=0.62, zoom=1;
+  var view='iso', spin=false, spinTimer=null;
+  var layers={furniture:true,storage:true,age:true,grid:true};
   var svg=document.getElementById('scene'), panel=document.getElementById('panel');
 
   var HOTSPOTS=[
@@ -228,95 +252,77 @@
   ];
 
   var ITEMS=[
-    // structure / floor
     {type:'box',x:0,y:0,w:6.0,d:4.5,h:0.06,z:0,c:['#D9C3A0','#C4A87F','#B89566'],layer:'base',name:'客餐厅地面'},
     {type:'box',x:6.0,y:0.7,w:1.6,d:3.0,h:0.06,z:0,c:['#D2E0E6','#B6CDD7','#9FBAC6'],layer:'base',name:'阳台B地面'},
-    // walls
-    {type:'wall',x:0,y:0,w:6.0,d:0.12,h:2.7,z:0,c:'#EFE6D4',stroke:'#B9A78D',name:'后墙'},
-    {type:'wall',x:0,y:0,w:0.12,d:4.5,h:2.7,z:0,c:'#E6DAC4',stroke:'#B9A78D',name:'左墙'},
-    // kitchen L counter
+    {type:'box',x:0,y:0,w:6.0,d:0.12,h:2.7,z:0,c:['#EFE6D4','#E4D8C2','#D6C7AC'],layer:'wall',name:'后墙'},
+    {type:'box',x:0,y:0,w:0.12,d:4.5,h:2.7,z:0,c:['#E6DAC4','#DACDB4','#CBBB9E'],layer:'wall',name:'左墙'},
     {type:'box',x:0.12,y:0.12,w:1.4,d:0.55,h:0.86,z:0,c:['#DDE6D6','#C4D2BD','#AEBEA6'],layer:'furniture',name:'厨房操作台'},
     {type:'box',x:0.12,y:0.67,w:0.55,d:1.4,h:0.86,z:0,c:['#DDE6D6','#C4D2BD','#AEBEA6'],layer:'furniture',name:'厨房L台'},
     {type:'box',x:0.12,y:0.12,w:0.6,d:0.55,h:1.34,z:0.86,c:['#C7B694','#B09C79','#9A8664'],layer:'storage',name:'厨房高柜'},
-    // entry shoe cabinet
     {type:'box',x:1.55,y:0.12,w:1.0,d:0.38,h:2.2,z:0,c:['#D9C19A','#B99B71','#A1835B'],layer:'storage',name:'玄关到顶鞋柜'},
-    // dining sideboard
     {type:'box',x:1.55,y:0.6,w:0.4,d:1.25,h:2.1,z:0,c:['#D9C19A','#B99B71','#A1835B'],layer:'storage',name:'餐边高柜'},
-    // banquette
     {type:'box',x:1.55,y:2.0,w:0.38,d:1.1,h:0.85,z:0,c:['#E0C79E','#C4A472','#A88756'],layer:'furniture',name:'卡座'},
-    // dining table
     {type:'box',x:2.0,y:2.1,w:1.4,d:0.85,h:0.75,z:0,c:['#D9B98A','#B89665','#9A7A4C'],layer:'furniture',name:'1.4m 餐桌'},
-    // tv thin cabinet
     {type:'box',x:3.5,y:0.12,w:2.3,d:0.35,h:0.45,z:0.15,c:['#D6B88B','#B08D5E','#8A6C43'],layer:'storage',name:'电视薄柜'},
     {type:'box',x:4.1,y:0.2,w:1.1,d:0.06,h:0.65,z:0.6,c:['#4A4038','#3A3330','#2A2622'],layer:'furniture',name:'电视'},
-    // kids mat
     {type:'box',x:3.45,y:1.25,w:2.4,d:1.5,h:0.02,z:0.06,c:['#F1E5D0','#E8D8BC','#DCC9A8'],layer:'furniture',name:'儿童活动地垫'},
-    // coffee table
     {type:'box',x:4.3,y:2.0,w:0.7,d:0.5,h:0.4,z:0.06,c:['#E0C79E','#C4A472','#A88756'],layer:'furniture',name:'可移动小几'},
-    // sofa
     {type:'box',x:3.45,y:2.85,w:2.4,d:0.9,h:0.72,z:0.06,c:['#EDE2CC','#DCCDB2','#C7B698'],layer:'furniture',name:'2.4m 沙发'},
     {type:'box',x:3.45,y:2.85,w:2.4,d:0.22,h:1.05,z:0.06,c:['#E3D7C0','#D2C3A7','#BCA98A'],layer:'furniture',name:'沙发靠背'},
-    // sofa-back office cabinet
     {type:'box',x:3.45,y:3.8,w:2.4,d:0.4,h:0.95,z:0.06,c:['#C9D6CE','#B6C7BD','#A2B6AB'],layer:'storage',name:'沙发背柜·翻盖办公位'},
-    // balcony laundry
     {type:'box',x:6.15,y:0.9,w:0.65,d:0.65,h:1.95,z:0.06,c:['#D0DFE4','#BAD0D7','#A6C0C9'],layer:'storage',name:'洗烘叠放柜'},
     {type:'box',x:6.95,y:2.35,w:0.55,d:0.85,h:1.75,z:0.06,c:['#D0DFE4','#BAD0D7','#A6C0C9'],layer:'storage',name:'清洁工具柜'}
   ];
 
   function proj(x,y,z){
+    var cx=x-CX, cy=y-CY;
     if(view==='top'){
-      return {X:OX+(x-3.8)*90, Y:350+(y-2.25)*90};
+      var tx=cx*Math.cos(yaw)-cy*Math.sin(yaw);
+      var ty=cx*Math.sin(yaw)+cy*Math.cos(yaw);
+      return {X:OX+tx*S*zoom, Y:OY+ty*S*zoom};
     }
-    var rx = view==='iso2' ? (6.0-x) : x;
-    var ry = y;
+    var x1=cx*Math.cos(yaw)-cy*Math.sin(yaw);
+    var y1=cx*Math.sin(yaw)+cy*Math.cos(yaw);
     return {
-      X: OX + (rx-3.0 - (ry-2.25))*S*COS*1.15,
-      Y: OY + (rx-3.0 + (ry-2.25))*S*SIN*1.15 - z*S*1.05
+      X: OX + x1*S*zoom,
+      Y: OY + y1*S*Math.sin(pitch)*zoom - z*S*Math.cos(pitch)*zoom
     };
   }
-
+  function depth(x,y){
+    var cx=x-CX, cy=y-CY;
+    return cx*Math.sin(yaw)+cy*Math.cos(yaw);
+  }
   function poly(pts, fill, stroke, sw){
     var s='<polygon points="'+pts.map(function(p){return p.X.toFixed(1)+','+p.Y.toFixed(1)}).join(' ')+'" fill="'+fill+'"';
-    if(stroke) s+=' stroke="'+stroke+'" stroke-width="'+(sw||0.8)+'"';
+    if(stroke) s+=' stroke="'+stroke+'" stroke-width="'+(sw||0.7)+'" stroke-linejoin="round"';
     return s+'/>';
   }
-
   function drawBox(it){
     var x=it.x,y=it.y,w=it.w,d=it.d,z=it.z,h=it.h,c=it.c;
-    if(view==='top'){
-      var p1=proj(x,y,z+h),p2=proj(x+w,y,z+h),p3=proj(x+w,y+d,z+h),p4=proj(x,y+d,z+h);
-      return poly([p1,p2,p3,p4],c[0],'#8A7355',0.8);
-    }
-    var A=proj(x,y,z+h),B=proj(x+w,y,z+h),C=proj(x+w,y+d,z+h),D=proj(x,y+d,z+h);
-    var a=proj(x,y,z),b=proj(x+w,y,z),c2=proj(x+w,y+d,z),d2=proj(x,y+d,z);
-    var out='';
-    out+=poly([D,C,c2,d2],c[1],'#8A7355',0.6);
-    out+=poly([B,C,c2,b],c[2],'#8A7355',0.6);
-    out+=poly([A,B,C,D],c[0],'#8A7355',0.6);
-    return out;
-  }
-
-  function drawWall(it){
-    var x=it.x,y=it.y,w=it.w,d=it.d,z=it.z,h=it.h;
-    if(view==='top') return '';
-    var A=proj(x,y,z+h),B=proj(x+w,y+d,z+h),C=proj(x+w,y+d,z),D=proj(x,y,z);
-    return poly([A,B,C,D],it.c,it.stroke,1)+poly([A,B,proj(x+w,y+d,z+h+0.02),proj(x,y,z+h+0.02)],'#F8F3E9',null);
+    var A=proj(x,y,z),B=proj(x+w,y,z),C=proj(x+w,y+d,z),D=proj(x,y+d,z);
+    var A2=proj(x,y,z+h),B2=proj(x+w,y,z+h),C2=proj(x+w,y+d,z+h),D2=proj(x,y+d,z+h);
+    if(view==='top') return poly([A2,B2,C2,D2],c[0],'#8A7355',0.8);
+    var sy=Math.sin(yaw), cy=Math.cos(yaw), faces=[];
+    faces.push({p:[A2,B2,C2,D2],c:c[0],dep:depth(x+w/2,y+d/2)});
+    if(sy>0) faces.push({p:[B,C,C2,B2],c:c[2],dep:depth(x+w,y+d/2)});
+    else     faces.push({p:[A,D,D2,A2],c:c[2],dep:depth(x,y+d/2)});
+    if(cy>0) faces.push({p:[D,C,C2,D2],c:c[1],dep:depth(x+w/2,y+d)});
+    else     faces.push({p:[A,B,B2,A2],c:c[1],dep:depth(x+w/2,y)});
+    faces.sort(function(a,b){return a.dep-b.dep});
+    return faces.map(function(f){return poly(f.p,f.c,'#8A7355',0.65)}).join('');
   }
 
   function render(){
     var out='';
     out+='<rect width="1160" height="700" fill="#FBF8F2"/>';
-    out+='<text x="40" y="38" font-size="15" font-weight="600" fill="#3A322B" font-family="sans-serif">鸿业楼02单元 · 大厅 3D 轴测</text>';
-    out+='<text x="40" y="58" font-size="12" fill="#6E6156" font-family="sans-serif">1999 年建成 · 27 年楼龄 · 点击橙色热点查看老房改造细节</text>';
+    out+='<text x="40" y="38" font-size="15" font-weight="600" fill="#3A322B" font-family="sans-serif">鸿业楼02单元 · 大厅 3D 轴测（可拖拽旋转）</text>';
+    out+='<text x="40" y="58" font-size="12" fill="#6E6156" font-family="sans-serif">1999 年建成 · 27 年楼龄 · 拖动旋转 / 滚轮缩放 · 点击橙色热点看细节</text>';
 
     var sorted=ITEMS.slice().sort(function(a,b){
-      var da=(a.x+a.w/2)+(a.y+a.d/2), db=(b.x+b.w/2)+(b.y+b.d/2);
-      return da-db;
+      return depth(a.x+a.w/2,a.y+a.d/2)-depth(b.x+b.w/2,b.y+b.d/2);
     });
 
-    // base floor first
-    sorted.filter(function(i){return i.type==='box' && i.layer==='base'}).forEach(function(i){out+=drawBox(i)});
-    // grid on floor
+    sorted.filter(function(i){return i.layer==='base'}).forEach(function(i){out+=drawBox(i)});
     if(layers.grid){
       out+='<g stroke="#B08D5E" stroke-width="0.6" opacity="0.35">';
       for(var gx=0;gx<=6;gx+=1){
@@ -329,15 +335,12 @@
       }
       out+='</g>';
     }
-    // walls behind furniture
-    sorted.filter(function(i){return i.type==='wall'}).forEach(function(i){out+=drawWall(i)});
-    // furniture & storage boxes, painter order
-    sorted.filter(function(i){return i.type==='box' && i.layer!=='base'}).forEach(function(i){
+    sorted.filter(function(i){return i.layer==='wall'}).forEach(function(i){out+=drawBox(i)});
+    sorted.filter(function(i){return i.layer!=='base' && i.layer!=='wall'}).forEach(function(i){
       if(i.layer==='storage' && !layers.storage) return;
       if(i.layer==='furniture' && !layers.furniture) return;
       out+=drawBox(i);
     });
-    // track lights along back wall top
     if(view!=='top'){
       var l1=proj(1.8,0.35,2.66),l2=proj(5.2,0.35,2.66);
       out+='<line x1="'+l1.X.toFixed(1)+'" y1="'+l1.Y.toFixed(1)+'" x2="'+l2.X.toFixed(1)+'" y2="'+l2.Y.toFixed(1)+'" stroke="#4A4038" stroke-width="2.5"/>';
@@ -346,13 +349,11 @@
         out+='<circle cx="'+p.X.toFixed(1)+'" cy="'+p.Y.toFixed(1)+'" r="3.5" fill="#4A4038"/>';
       });
     }
-    // storage ribbon guide
     if(layers.storage && view!=='top'){
       var pts=[[2.05,0.3],[1.75,1.2],[4.65,0.3],[4.65,4.0],[6.45,1.25]];
       var path=pts.map(function(pt,i){var p=proj(pt[0],pt[1],0.1);return (i?'L':'M')+p.X.toFixed(1)+' '+p.Y.toFixed(1)}).join(' ');
       out+='<path d="'+path+'" fill="none" stroke="#8A6C43" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.8"/>';
     }
-    // hotspots
     if(layers.age){
       HOTSPOTS.forEach(function(h){
         var p=proj(h.x,h.y,h.z);
@@ -363,7 +364,6 @@
         out+='</g>';
       });
     }
-    // legend
     out+='<g font-family="sans-serif" font-size="12" fill="#6E6156">';
     out+='<rect x="40" y="648" width="12" height="12" rx="2" fill="#C0724A"/><text x="58" y="658">楼龄改造热点</text>';
     out+='<rect x="180" y="648" width="12" height="12" rx="2" fill="#D6B88B"/><text x="198" y="658">收纳柜体</text>';
@@ -374,7 +374,8 @@
     svg.innerHTML=out;
 
     svg.querySelectorAll('.hs').forEach(function(g){
-      g.addEventListener('click',function(){
+      g.addEventListener('click',function(e){
+        if(dragMoved) return;
         var h=HOTSPOTS.filter(function(o){return o.id===g.dataset.id})[0];
         var html='<span class="tag">'+h.id+' · 楼龄热点</span><h4>'+h.title+'</h4><p><b>原因：</b>'+h.why+'</p><ul>';
         h.items.forEach(function(t){html+='<li>'+t+'</li>'});
@@ -387,7 +388,9 @@
   document.querySelectorAll('[data-view]').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('[data-view]').forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on'); view=b.dataset.view; render();
+      b.classList.add('on'); view=b.dataset.view;
+      if(view==='iso'){yaw=-Math.PI/4;pitch=0.62;}
+      render();
     });
   });
   document.querySelectorAll('[data-layer]').forEach(function(b){
@@ -395,7 +398,45 @@
       var k=b.dataset.layer; layers[k]=!layers[k]; b.classList.toggle('on',layers[k]); render();
     });
   });
+  document.getElementById('resetView').addEventListener('click',function(){
+    yaw=-Math.PI/4; pitch=0.62; zoom=1; view='iso';
+    document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('on',x.dataset.view==='iso')});
+    render();
+  });
+  var spinBtn=document.getElementById('spinBtn');
+  spinBtn.addEventListener('click',function(){
+    spin=!spin; spinBtn.classList.toggle('on',spin); spinBtn.textContent=spin?'停止旋转':'自动旋转';
+    if(spin){ spinTimer=setInterval(function(){yaw+=0.012;render();},40); }
+    else { clearInterval(spinTimer); }
+  });
+
+  var dragging=false, dragMoved=false, lastX=0, lastY=0;
+  svg.addEventListener('pointerdown',function(e){
+    dragging=true; dragMoved=false; lastX=e.clientX; lastY=e.clientY;
+    svg.classList.add('dragging');
+    if(svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    var dx=e.clientX-lastX, dy=e.clientY-lastY;
+    lastX=e.clientX; lastY=e.clientY;
+    if(Math.abs(dx)+Math.abs(dy)>2) dragMoved=true;
+    yaw += dx*0.008;
+    pitch = Math.max(0.12, Math.min(1.45, pitch - dy*0.005));
+    render();
+  });
+  function endDrag(){ dragging=false; svg.classList.remove('dragging'); }
+  svg.addEventListener('pointerup',endDrag);
+  svg.addEventListener('pointercancel',endDrag);
+  svg.addEventListener('pointerleave',function(){ if(dragging) endDrag(); });
+  svg.addEventListener('wheel',function(e){
+    e.preventDefault();
+    zoom = Math.max(0.55, Math.min(2.2, zoom*(e.deltaY>0?0.92:1.08)));
+    render();
+  },{passive:false});
+
   render();
+  window.__scene={setAngle:function(a,p){yaw=a;if(p)pitch=p;render();},getAngle:function(){return {yaw:yaw,pitch:pitch,zoom:zoom}}};
 })();
 </script>
 </body>

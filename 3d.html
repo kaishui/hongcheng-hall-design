@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸿业楼02单元 · 大厅 3D 展示与老房适配</title>
+<style>
+  :root{
+    --paper:#FBF8F2; --ink:#3A322B; --ink2:#6E6156; --line:#E5DCCB;
+    --wood:#B08D5E; --wood-d:#8A6C43; --terra:#C0724A; --terra-s:#F6E7DE;
+    --sage:#7E9079; --sage-s:#E8EFE5; --blue:#6E8B99; --blue-s:#E5EEF2;
+    --card:#FFFFFF;
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#EFE9DE;font-family:var(--font);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .page{max-width:1200px;margin:0 auto;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.08)}
+  .cover{background:linear-gradient(135deg,#8A6C43,#B08D5E);color:#fff;padding:44px 56px 38px}
+  .kicker{font-size:13px;letter-spacing:3px;opacity:.85;margin-bottom:10px}
+  .cover h1{font-size:32px;font-weight:700;letter-spacing:1px}
+  .cover .sub{font-size:16px;opacity:.92;margin-top:8px}
+  .cover .meta{margin-top:22px;display:flex;gap:34px;flex-wrap:wrap;font-size:13px;opacity:.95}
+  .cover .meta b{display:block;font-size:15px;margin-top:2px}
+  section{padding:38px 56px;border-bottom:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-h .no{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:2px}
+  .sec-h h2{font-size:23px;font-weight:700}
+  .lead{color:var(--ink2);font-size:14px;margin-bottom:22px;max-width:900px}
+  /* real render */
+  .real-render{width:100%;display:block;border-radius:12px;box-shadow:0 8px 28px rgba(90,70,45,.14)}
+  .render-bar{margin-top:10px;padding:11px 16px;background:var(--ink);color:#F3EDE2;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px}
+  .render-bar b{font-size:14px}
+  .render-bar a{color:#fff;border:1px solid rgba(255,255,255,.6);padding:5px 14px;border-radius:16px;text-decoration:none;font-size:12.5px}
+  /* 3D stage */
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(90,70,45,.07);overflow:hidden}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:#FAF6EE}
+  .toolbar .grp{display:flex;gap:6px;align-items:center}
+  .toolbar .lbl{font-size:12px;color:var(--ink2);margin-right:4px}
+  .toolbar .tip{margin-left:auto;font-size:12px;color:var(--terra);background:var(--terra-s);padding:5px 12px;border-radius:16px}
+  button{font-family:var(--font);font-size:12.5px;padding:6px 13px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+  button:hover{border-color:var(--wood)}
+  button.on{background:var(--wood);color:#fff;border-color:var(--wood)}
+  .stage svg{display:block;width:100%;height:auto;max-height:720px;cursor:grab;touch-action:none;user-select:none}
+  .stage svg.dragging{cursor:grabbing}
+  .detail{display:grid;grid-template-columns:1fr 340px;gap:0;border-top:1px solid var(--line)}
+  .hint{padding:18px 22px;font-size:13px;color:var(--ink2);background:#FCF9F3}
+  .hint b{color:var(--ink)}
+  .panel{padding:18px 22px;border-left:1px solid var(--line);background:var(--terra-s)}
+  .panel .tag{display:inline-block;font-size:11px;background:var(--terra);color:#fff;padding:2px 9px;border-radius:12px;margin-bottom:8px}
+  .panel h4{font-size:16px;margin-bottom:8px}
+  .panel p{font-size:13px;color:#7A5038;line-height:1.7}
+  .panel ul{list-style:none;margin-top:8px;font-size:12.5px;color:#7A5038}
+  .panel li{padding:3px 0 3px 14px;position:relative}
+  .panel li:before{content:"·";position:absolute;left:2px;font-weight:700}
+  /* age cards */
+  .agegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .agecard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 4px 18px rgba(90,70,45,.06)}
+  .agecard .top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .agecard .badge{width:26px;height:26px;border-radius:50%;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+  .agecard h4{font-size:15px}
+  .agecard .why{font-size:12px;color:var(--terra);background:var(--terra-s);padding:5px 9px;border-radius:6px;margin-bottom:8px;display:inline-block}
+  .agecard ul{list-style:none;font-size:12.5px;color:var(--ink2)}
+  .agecard li{padding:3px 0 3px 14px;position:relative}
+  .agecard li:before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--wood)}
+  /* priority */
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(90,70,45,.06);font-size:13px}
+  th{background:var(--wood);color:#fff;text-align:left;padding:11px 15px;font-weight:600}
+  td{padding:10px 15px;border-top:1px solid var(--line);color:var(--ink2)}
+  td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+  tr:nth-child(even) td{background:#FCF9F3}
+  .notice{background:var(--terra-s);border:1px solid #EBCDBB;border-radius:12px;padding:18px 22px;font-size:13px;color:#8A5A40}
+  .notice b{display:block;margin-bottom:5px;font-size:14px}
+  .foot{text-align:center;padding:24px;color:var(--ink2);font-size:12px}
+  @media(max-width:860px){section,.cover{padding:26px 20px}.agegrid,.detail{grid-template-columns:1fr}.panel{border-left:none;border-top:1px solid var(--line)}.toolbar .tip{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="kicker">3D INTERACTIVE VIEW · 立体展示与老房适配</div>
+    <h1>鸿业楼02单元 · 大厅 3D 展示</h1>
+    <div class="sub">27 年楼龄（1999 年建成）专项设计细节 · 支持自由拖拽旋转</div>
+    <div class="meta">
+      <div>楼龄<b>1999 年建成 · 约 27 年</b></div>
+      <div>建筑<b>塔楼 2梯6户 · 78–83㎡ 两居 · 南北通透</b></div>
+      <div>展示方式<b>可旋转 3D 轴测 · 拖拽旋转 / 滚轮缩放</b></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">00</span><h2>真实渲染效果图</h2></div>
+    <p class="lead">照片级渲染，用于感受材质、采光与家具落位的最终空间氛围；非施工依据，尺寸以现场实测为准。</p>
+    <img class="real-render" src="real-effect.jpg" alt="大厅整体真实渲染效果图">
+    <div class="render-bar">
+      <b>整体效果 · 真实渲染</b>
+      <span>暖木色 + 米白 + 无主灯轨道灯 · 卡座餐桌 · 儿童活动区 · 阳台洗烘</span>
+      <a href="index.html">查看完整方案 →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>3D 轴测展示（可自由旋转）</h2></div>
+    <p class="lead">按住画面<b>拖动即可 360° 旋转</b>，滚轮缩放；点击橙色 <b>楼龄改造热点</b> 查看对应老房处理措施。坐标轴为示意比例，非实测尺寸。</p>
+    <div class="stage">
+      <div class="toolbar">
+        <div class="grp"><span class="lbl">视角</span>
+          <button data-view="iso" class="on">等距 3D</button>
+          <button data-view="top">俯视 2D</button>
+          <button id="resetView">重置视角</button>
+        </div>
+        <div class="grp"><span class="lbl">图层</span>
+          <button data-layer="furniture" class="on">家具</button>
+          <button data-layer="storage" class="on">收纳带</button>
+          <button data-layer="age" class="on">楼龄热点</button>
+          <button data-layer="grid" class="on">地面网格</button>
+        </div>
+        <div class="grp"><button id="spinBtn">自动旋转</button></div>
+        <span class="tip">拖动旋转 · 滚轮缩放 · 点击热点看细节</span>
+      </div>
+      <svg id="scene" viewBox="0 0 1160 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大厅可旋转3D轴测展示图"></svg>
+      <div class="detail">
+        <div class="hint"><b>操作提示：</b>在画面上按住鼠标或手指拖动可任意角度观察；滚轮或双指缩放。点击橙色圆点（H1–H6）查看老房改造细节；「俯视 2D」可对照平面布置；「自动旋转」可循环展示。</div>
+        <div class="panel" id="panel">
+          <span class="tag">楼龄热点</span>
+          <h4>点击图中 H1–H6 查看细节</h4>
+          <p>27 年楼龄的老房，隐蔽工程和结构安全比外观更值得投入。橙色热点标出了最需要关注的位置。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>27 年楼龄 · 六项设计适配</h2></div>
+    <p class="lead">依据公开资料（1999 年建成、塔楼、南北通透）推导的老房风险点。以下为设计阶段必须前置的条件，具体以现场勘验为准。</p>
+    <div class="agegrid">
+      <div class="agecard">
+        <div class="top"><span class="badge" style="background:var(--terra)">H1</span><h4>水电全换</h4></div>
+        <div class="why">1999 年管线已到寿命</div>
+        <ul>
+          <li>给水：镀锌/铝塑管全换 PPR，打压试验</li>
+          <li>排水：老管换 PVC，地漏换防臭芯</li>
+          <li>电路：重布铜线分回路，加地线与漏保</li>
+          <li>办公位单独回路 + 超六类网线 + UPS 位</li>
+        </ul>
+      </div>
+      <div class="agecard">
+        <div class="top"><span class="badge" style="background:var(--wood)">H2</span><h4>墙面基层与防裂</h4></div>
+        <div class="why">27 年沉降 / 空鼓 / 返潮</div>
+        <ul>
+          <li>铲除原腻子到水泥层，空鼓处修补</li>
+          <li>不同材质交接挂耐碱网格布防裂</li>
+          <li>靠外墙、窗边加防潮底漆</li>
+          <li>面漆选防霉等级，适应回南天</li>
+        </ul>
+      </div>
+      <div class="agecard">
+        <div class="top"><span class="badge" style="background:var(--blue)">H3</span><h4>门窗密封与隔音</h4></div>
+        <div class="why">老推拉门老化 + 台风回南天</div>
+        <ul>
+          <li>阳台门换断桥铝或换密封条+玻璃胶</li>
+          <li>保留可关闭推拉门，阻隔湿气进厅</li>
+          <li>入户门换静音锁与密封条</li>
+          <li>办公位侧加软包/门帘降噪</li>
+        </ul>
+      </div>
+      <div class="agecard">
+        <div class="top"><span class="badge" style="background:var(--sage)">H4</span><h4>层高与无主灯</h4></div>
+        <div class="why">90 年代末塔楼层高有限</div>
+        <ul>
+          <li>不做满吊顶，仅局部边吊藏管线/空调</li>
+          <li>用明装轨道射灯洗墙，减少压顶</li>
+          <li>柜体到顶但顶部做收口，避免压抑</li>
+          <li>浅色墙面 + 镜面/玻璃扩大空间感</li>
+        </ul>
+      </div>
+      <div class="agecard">
+        <div class="top"><span class="badge" style="background:var(--blue)">H5</span><h4>防水与地面找平</h4></div>
+        <div class="why">旧防水层失效 + 地面不平</div>
+        <ul>
+          <li>厨房/卫生间/阳台重做防水 + 闭水试验</li>
+          <li>阳台地漏坡度重找，防倒灌返味</li>
+          <li>全屋地面水泥找平/自流平后再铺装</li>
+          <li>卫生间与过道选防滑砖（R10 以上）</li>
+        </ul>
+      </div>
+      <div class="agecard">
+        <div class="top"><span class="badge" style="background:var(--wood-d)">H6</span><h4>结构安全与防潮防虫</h4></div>
+        <div class="why">老塔楼承重墙多 + 广州白蚁</div>
+        <ul>
+          <li>拆改前调取原结构图，承重墙/配重墙不动</li>
+          <li>阳台挑梁荷载有限，不做砖砌满墙柜</li>
+          <li>木作离地 8–10cm，柜背留通风缝</li>
+          <li>柜体板材做封边与防虫处理</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>老房改造优先级与预算顺序</h2></div>
+    <p class="lead">27 年楼龄的房子，钱要花在看不见但决定居住安全与耐久的地方；外观和软装放最后。</p>
+    <table>
+      <thead><tr><th style="width:16%">优先级</th><th style="width:28%">项目</th><th>老房特别注意事项</th></tr></thead>
+      <tbody>
+        <tr><td>1 · 必做</td><td>水电全换 + 弱电</td><td>不要局部改造；全屋换线分回路，厨房/卫生间/空调/办公独立，打压与绝缘测试留档</td></tr>
+        <tr><td>2 · 必做</td><td>防水 + 闭水试验</td><td>卫生间、阳台、厨房地面与墙面返高；阳台门坎做挡水，防暴雨倒灌</td></tr>
+        <tr><td>3 · 必做</td><td>墙面 / 地面基层</td><td>铲旧腻子、补空鼓裂缝、挂网、找平；这一步省了，柜体和漆面几年就出问题</td></tr>
+        <tr><td>4 · 强建议</td><td>门窗密封 / 更换</td><td>广州台风+回南天，密封条与玻璃胶老化会直接带来渗水和湿气</td></tr>
+        <tr><td>5 · 功能</td><td>五段收纳柜 + 隐形办公位</td><td>防潮板、封边到位、离地留缝；阳台柜减重，不做实心砖砌</td></tr>
+        <tr><td>6 · 最后</td><td>灯具 / 软装 / 地垫</td><td>明装轨道为主，软装选可拆洗，儿童地垫可擦洗</td></tr>
+      </tbody>
+    </table>
+    <div class="notice" style="margin-top:20px">
+      <b>勘验清单（开工前）</b>
+      调取原建筑结构图确认承重墙；检查外墙与窗边渗水痕迹；测试给水管压与排水通畅度；检查燃气管是否老化及是否允许改动；确认物业对拆改、施工时段与垃圾清运的规定；检查白蚁迹象。
+    </div>
+  </section>
+
+  <div class="foot">鸿成花园鸿业楼02单元 · 大厅 3D 展示与老房适配 V1.1 · 楼龄信息来自公开房产资料，方案为概念示意，以现场实测与勘验为准</div>
+
+</div>
+
+<script>
+(function(){
+  var S=52, OX=580, OY=400, CX=3.0, CY=2.25;
+  var yaw=-Math.PI/4, pitch=0.62, zoom=1;
+  var view='iso', spin=false, spinTimer=null;
+  var layers={furniture:true,storage:true,age:true,grid:true};
+  var svg=document.getElementById('scene'), panel=document.getElementById('panel');
+
+  var HOTSPOTS=[
+    {id:'H1',x:2.2,y:4.35,z:0.1,color:'#C0724A',title:'水电全换（地面与墙内）',
+     why:'1999 年原有镀锌/铝塑给水管与老电线已超期服役',
+     items:['给水全换 PPR 并打压试验，厨房/阳台加总阀','排水换 PVC，地漏改防臭芯','全屋重布铜线分回路，加接地与漏保','办公位独立回路 + 超六类网线 + UPS 位']},
+    {id:'H2',x:3.6,y:0.06,z:1.9,color:'#B08D5E',title:'墙面基层与防裂（后墙）',
+     why:'27 年沉降与温差易产生空鼓、裂缝、返潮',
+     items:['铲原腻子至水泥层，空鼓修补','材质交接处挂耐碱网格布','靠外墙与窗边做防潮底漆','防霉乳胶漆应对回南天']},
+    {id:'H3',x:6.02,y:2.2,z:1.7,color:'#6E8B99',title:'阳台门密封与防潮隔离',
+     why:'老推拉门密封条老化，台风与回南天易渗水进厅',
+     items:['换断桥铝或更新密封条+玻璃胶','保留可关闭门扇阻隔湿气','门坎做挡水条，防暴雨倒灌','配热泵烘干机+除湿机']},
+    {id:'H4',x:2.7,y:0.08,z:2.7,color:'#7E9079',title:'层高与无主灯（顶面）',
+     why:'90 年代末塔楼层高有限，满吊会压低空间',
+     items:['不做满吊顶，仅局部边吊藏管线','明装轨道射灯洗墙，保留层高','到顶柜体顶部做收口','浅色墙面+镜面提升通透感']},
+    {id:'H5',x:6.7,y:3.0,z:0.08,color:'#6E8B99',title:'阳台防水与地面找平',
+     why:'旧防水层失效，老房地面平整度不足',
+     items:['阳台/厨卫重做防水+闭水试验','地漏坡度重找，防返味倒灌','全屋找平/自流平后再铺装','过道与卫生间用 R10 防滑砖']},
+    {id:'H6',x:0.06,y:3.4,z:1.6,color:'#8A6C43',title:'承重结构与防潮防虫',
+     why:'老塔楼剪力墙/配重墙多，广州白蚁风险高',
+     items:['拆改前调原结构图，承重墙不动','阳台挑梁荷载有限，不做砖砌满墙柜','木作离地 8–10cm，柜背留通风缝','板材封边+防虫处理']}
+  ];
+
+  var ITEMS=[
+    {type:'box',x:0,y:0,w:6.0,d:4.5,h:0.06,z:0,c:['#D9C3A0','#C4A87F','#B89566'],layer:'base',name:'客餐厅地面'},
+    {type:'box',x:6.0,y:0.7,w:1.6,d:3.0,h:0.06,z:0,c:['#D2E0E6','#B6CDD7','#9FBAC6'],layer:'base',name:'阳台B地面'},
+    {type:'box',x:0,y:0,w:6.0,d:0.12,h:2.7,z:0,c:['#EFE6D4','#E4D8C2','#D6C7AC'],layer:'wall',name:'后墙'},
+    {type:'box',x:0,y:0,w:0.12,d:4.5,h:2.7,z:0,c:['#E6DAC4','#DACDB4','#CBBB9E'],layer:'wall',name:'左墙'},
+    {type:'box',x:0.12,y:0.12,w:1.4,d:0.55,h:0.86,z:0,c:['#DDE6D6','#C4D2BD','#AEBEA6'],layer:'furniture',name:'厨房操作台'},
+    {type:'box',x:0.12,y:0.67,w:0.55,d:1.4,h:0.86,z:0,c:['#DDE6D6','#C4D2BD','#AEBEA6'],layer:'furniture',name:'厨房L台'},
+    {type:'box',x:0.12,y:0.12,w:0.6,d:0.55,h:1.34,z:0.86,c:['#C7B694','#B09C79','#9A8664'],layer:'storage',name:'厨房高柜'},
+    {type:'box',x:1.55,y:0.12,w:1.0,d:0.38,h:2.2,z:0,c:['#D9C19A','#B99B71','#A1835B'],layer:'storage',name:'玄关到顶鞋柜'},
+    {type:'box',x:1.55,y:0.6,w:0.4,d:1.25,h:2.1,z:0,c:['#D9C19A','#B99B71','#A1835B'],layer:'storage',name:'餐边高柜'},
+    {type:'box',x:1.55,y:2.0,w:0.38,d:1.1,h:0.85,z:0,c:['#E0C79E','#C4A472','#A88756'],layer:'furniture',name:'卡座'},
+    {type:'box',x:2.0,y:2.1,w:1.4,d:0.85,h:0.75,z:0,c:['#D9B98A','#B89665','#9A7A4C'],layer:'furniture',name:'1.4m 餐桌'},
+    {type:'box',x:3.5,y:0.12,w:2.3,d:0.35,h:0.45,z:0.15,c:['#D6B88B','#B08D5E','#8A6C43'],layer:'storage',name:'电视薄柜'},
+    {type:'box',x:4.1,y:0.2,w:1.1,d:0.06,h:0.65,z:0.6,c:['#4A4038','#3A3330','#2A2622'],layer:'furniture',name:'电视'},
+    {type:'box',x:3.45,y:1.25,w:2.4,d:1.5,h:0.02,z:0.06,c:['#F1E5D0','#E8D8BC','#DCC9A8'],layer:'furniture',name:'儿童活动地垫'},
+    {type:'box',x:4.3,y:2.0,w:0.7,d:0.5,h:0.4,z:0.06,c:['#E0C79E','#C4A472','#A88756'],layer:'furniture',name:'可移动小几'},
+    {type:'box',x:3.45,y:2.85,w:2.4,d:0.9,h:0.72,z:0.06,c:['#EDE2CC','#DCCDB2','#C7B698'],layer:'furniture',name:'2.4m 沙发'},
+    {type:'box',x:3.45,y:2.85,w:2.4,d:0.22,h:1.05,z:0.06,c:['#E3D7C0','#D2C3A7','#BCA98A'],layer:'furniture',name:'沙发靠背'},
+    {type:'box',x:3.45,y:3.8,w:2.4,d:0.4,h:0.95,z:0.06,c:['#C9D6CE','#B6C7BD','#A2B6AB'],layer:'storage',name:'沙发背柜·翻盖办公位'},
+    {type:'box',x:6.15,y:0.9,w:0.65,d:0.65,h:1.95,z:0.06,c:['#D0DFE4','#BAD0D7','#A6C0C9'],layer:'storage',name:'洗烘叠放柜'},
+    {type:'box',x:6.95,y:2.35,w:0.55,d:0.85,h:1.75,z:0.06,c:['#D0DFE4','#BAD0D7','#A6C0C9'],layer:'storage',name:'清洁工具柜'}
+  ];
+
+  function proj(x,y,z){
+    var cx=x-CX, cy=y-CY;
+    if(view==='top'){
+      var tx=cx*Math.cos(yaw)-cy*Math.sin(yaw);
+      var ty=cx*Math.sin(yaw)+cy*Math.cos(yaw);
+      return {X:OX+tx*S*zoom, Y:OY+ty*S*zoom};
+    }
+    var x1=cx*Math.cos(yaw)-cy*Math.sin(yaw);
+    var y1=cx*Math.sin(yaw)+cy*Math.cos(yaw);
+    return {
+      X: OX + x1*S*zoom,
+      Y: OY + y1*S*Math.sin(pitch)*zoom - z*S*Math.cos(pitch)*zoom
+    };
+  }
+  function depth(x,y){
+    var cx=x-CX, cy=y-CY;
+    return cx*Math.sin(yaw)+cy*Math.cos(yaw);
+  }
+  function poly(pts, fill, stroke, sw){
+    var s='<polygon points="'+pts.map(function(p){return p.X.toFixed(1)+','+p.Y.toFixed(1)}).join(' ')+'" fill="'+fill+'"';
+    if(stroke) s+=' stroke="'+stroke+'" stroke-width="'+(sw||0.7)+'" stroke-linejoin="round"';
+    return s+'/>';
+  }
+  function drawBox(it){
+    var x=it.x,y=it.y,w=it.w,d=it.d,z=it.z,h=it.h,c=it.c;
+    var A=proj(x,y,z),B=proj(x+w,y,z),C=proj(x+w,y+d,z),D=proj(x,y+d,z);
+    var A2=proj(x,y,z+h),B2=proj(x+w,y,z+h),C2=proj(x+w,y+d,z+h),D2=proj(x,y+d,z+h);
+    if(view==='top') return poly([A2,B2,C2,D2],c[0],'#8A7355',0.8);
+    var sy=Math.sin(yaw), cy=Math.cos(yaw), faces=[];
+    faces.push({p:[A2,B2,C2,D2],c:c[0],dep:depth(x+w/2,y+d/2)});
+    if(sy>0) faces.push({p:[B,C,C2,B2],c:c[2],dep:depth(x+w,y+d/2)});
+    else     faces.push({p:[A,D,D2,A2],c:c[2],dep:depth(x,y+d/2)});
+    if(cy>0) faces.push({p:[D,C,C2,D2],c:c[1],dep:depth(x+w/2,y+d)});
+    else     faces.push({p:[A,B,B2,A2],c:c[1],dep:depth(x+w/2,y)});
+    faces.sort(function(a,b){return a.dep-b.dep});
+    return faces.map(function(f){return poly(f.p,f.c,'#8A7355',0.65)}).join('');
+  }
+
+  function render(){
+    var out='';
+    out+='<rect width="1160" height="700" fill="#FBF8F2"/>';
+    out+='<text x="40" y="38" font-size="15" font-weight="600" fill="#3A322B" font-family="sans-serif">鸿业楼02单元 · 大厅 3D 轴测（可拖拽旋转）</text>';
+    out+='<text x="40" y="58" font-size="12" fill="#6E6156" font-family="sans-serif">1999 年建成 · 27 年楼龄 · 拖动旋转 / 滚轮缩放 · 点击橙色热点看细节</text>';
+
+    var sorted=ITEMS.slice().sort(function(a,b){
+      return depth(a.x+a.w/2,a.y+a.d/2)-depth(b.x+b.w/2,b.y+b.d/2);
+    });
+
+    sorted.filter(function(i){return i.layer==='base'}).forEach(function(i){out+=drawBox(i)});
+    if(layers.grid){
+      out+='<g stroke="#B08D5E" stroke-width="0.6" opacity="0.35">';
+      for(var gx=0;gx<=6;gx+=1){
+        var p1=proj(gx,0,0.07),p2=proj(gx,4.5,0.07);
+        out+='<line x1="'+p1.X.toFixed(1)+'" y1="'+p1.Y.toFixed(1)+'" x2="'+p2.X.toFixed(1)+'" y2="'+p2.Y.toFixed(1)+'"/>';
+      }
+      for(var gy=0;gy<=4.5;gy+=0.9){
+        var q1=proj(0,gy,0.07),q2=proj(6,gy,0.07);
+        out+='<line x1="'+q1.X.toFixed(1)+'" y1="'+q1.Y.toFixed(1)+'" x2="'+q2.X.toFixed(1)+'" y2="'+q2.Y.toFixed(1)+'"/>';
+      }
+      out+='</g>';
+    }
+    sorted.filter(function(i){return i.layer==='wall'}).forEach(function(i){out+=drawBox(i)});
+    sorted.filter(function(i){return i.layer!=='base' && i.layer!=='wall'}).forEach(function(i){
+      if(i.layer==='storage' && !layers.storage) return;
+      if(i.layer==='furniture' && !layers.furniture) return;
+      out+=drawBox(i);
+    });
+    if(view!=='top'){
+      var l1=proj(1.8,0.35,2.66),l2=proj(5.2,0.35,2.66);
+      out+='<line x1="'+l1.X.toFixed(1)+'" y1="'+l1.Y.toFixed(1)+'" x2="'+l2.X.toFixed(1)+'" y2="'+l2.Y.toFixed(1)+'" stroke="#4A4038" stroke-width="2.5"/>';
+      [2.4,3.5,4.6].forEach(function(lx){
+        var p=proj(lx,0.35,2.66);
+        out+='<circle cx="'+p.X.toFixed(1)+'" cy="'+p.Y.toFixed(1)+'" r="3.5" fill="#4A4038"/>';
+      });
+    }
+    if(layers.storage && view!=='top'){
+      var pts=[[2.05,0.3],[1.75,1.2],[4.65,0.3],[4.65,4.0],[6.45,1.25]];
+      var path=pts.map(function(pt,i){var p=proj(pt[0],pt[1],0.1);return (i?'L':'M')+p.X.toFixed(1)+' '+p.Y.toFixed(1)}).join(' ');
+      out+='<path d="'+path+'" fill="none" stroke="#8A6C43" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.8"/>';
+    }
+    if(layers.age){
+      HOTSPOTS.forEach(function(h){
+        var p=proj(h.x,h.y,h.z);
+        out+='<g class="hs" data-id="'+h.id+'" style="cursor:pointer">';
+        out+='<circle cx="'+p.X.toFixed(1)+'" cy="'+p.Y.toFixed(1)+'" r="15" fill="'+h.color+'" opacity="0.22"/>';
+        out+='<circle cx="'+p.X.toFixed(1)+'" cy="'+p.Y.toFixed(1)+'" r="10" fill="'+h.color+'" stroke="#fff" stroke-width="2"/>';
+        out+='<text x="'+p.X.toFixed(1)+'" y="'+(p.Y+3.5).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">'+h.id+'</text>';
+        out+='</g>';
+      });
+    }
+    out+='<g font-family="sans-serif" font-size="12" fill="#6E6156">';
+    out+='<rect x="40" y="648" width="12" height="12" rx="2" fill="#C0724A"/><text x="58" y="658">楼龄改造热点</text>';
+    out+='<rect x="180" y="648" width="12" height="12" rx="2" fill="#D6B88B"/><text x="198" y="658">收纳柜体</text>';
+    out+='<rect x="310" y="648" width="12" height="12" rx="2" fill="#EDE2CC"/><text x="328" y="658">家具</text>';
+    out+='<line x1="410" y1="654" x2="436" y2="654" stroke="#8A6C43" stroke-width="2" stroke-dasharray="5 4"/><text x="444" y="658">连续收纳带</text>';
+    out+='</g>';
+    out+='<text x="1120" y="658" text-anchor="end" font-size="11" fill="#8A7C6B" font-family="sans-serif">示意比例 · 以实测为准</text>';
+    svg.innerHTML=out;
+
+    svg.querySelectorAll('.hs').forEach(function(g){
+      g.addEventListener('click',function(e){
+        if(dragMoved) return;
+        var h=HOTSPOTS.filter(function(o){return o.id===g.dataset.id})[0];
+        var html='<span class="tag">'+h.id+' · 楼龄热点</span><h4>'+h.title+'</h4><p><b>原因：</b>'+h.why+'</p><ul>';
+        h.items.forEach(function(t){html+='<li>'+t+'</li>'});
+        html+='</ul>';
+        panel.innerHTML=html;
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-view]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-view]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); view=b.dataset.view;
+      if(view==='iso'){yaw=-Math.PI/4;pitch=0.62;}
+      render();
+    });
+  });
+  document.querySelectorAll('[data-layer]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.layer; layers[k]=!layers[k]; b.classList.toggle('on',layers[k]); render();
+    });
+  });
+  document.getElementById('resetView').addEventListener('click',function(){
+    yaw=-Math.PI/4; pitch=0.62; zoom=1; view='iso';
+    document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('on',x.dataset.view==='iso')});
+    render();
+  });
+  var spinBtn=document.getElementById('spinBtn');
+  spinBtn.addEventListener('click',function(){
+    spin=!spin; spinBtn.classList.toggle('on',spin); spinBtn.textContent=spin?'停止旋转':'自动旋转';
+    if(spin){ spinTimer=setInterval(function(){yaw+=0.012;render();},40); }
+    else { clearInterval(spinTimer); }
+  });
+
+  var dragging=false, dragMoved=false, lastX=0, lastY=0;
+  svg.addEventListener('pointerdown',function(e){
+    dragging=true; dragMoved=false; lastX=e.clientX; lastY=e.clientY;
+    svg.classList.add('dragging');
+    if(svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    var dx=e.clientX-lastX, dy=e.clientY-lastY;
+    lastX=e.clientX; lastY=e.clientY;
+    if(Math.abs(dx)+Math.abs(dy)>2) dragMoved=true;
+    yaw += dx*0.008;
+    pitch = Math.max(0.12, Math.min(1.45, pitch - dy*0.005));
+    render();
+  });
+  function endDrag(){ dragging=false; svg.classList.remove('dragging'); }
+  svg.addEventListener('pointerup',endDrag);
+  svg.addEventListener('pointercancel',endDrag);
+  svg.addEventListener('pointerleave',function(){ if(dragging) endDrag(); });
+  svg.addEventListener('wheel',function(e){
+    e.preventDefault();
+    zoom = Math.max(0.55, Math.min(2.2, zoom*(e.deltaY>0?0.92:1.08)));
+    render();
+  },{passive:false});
+
+  render();
+  window.__scene={setAngle:function(a,p){yaw=a;if(p)pitch=p;render();},getAngle:function(){return {yaw:yaw,pitch:pitch,zoom:zoom}}};
+})();
+</script>
+</body>
+</html>
