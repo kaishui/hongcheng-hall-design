@@ -27,7 +27,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p dist
-          cp index.html 3d.html effect.svg real-effect.jpg reference.jpg README.md dist/
+          cp index.html 3d.html render3d.html effect.svg real-effect.jpg model-overview.jpg model-balcony.jpg reference.jpg README.md dist/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸿业楼02单元 · 户型真实3D渲染</title>
+<style>
+  :root{--paper:#FBF8F2;--ink:#3A322B;--ink2:#6E6156;--line:#E5DCCB;--wood:#B08D5E;--terra:#C0724A;--terra-s:#F6E7DE;--sage:#7E9079;--sage-s:#E8EFE5;--font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#EFE9DE;font-family:var(--font);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .page{max-width:1200px;margin:0 auto;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.08)}
+  .cover{background:linear-gradient(135deg,#8A6C43,#B08D5E);color:#fff;padding:44px 56px 38px}
+  .kicker{font-size:13px;letter-spacing:3px;opacity:.85;margin-bottom:10px}
+  .cover h1{font-size:32px;font-weight:700;letter-spacing:1px}
+  .cover .sub{font-size:16px;opacity:.92;margin-top:8px}
+  .cover .meta{margin-top:22px;display:flex;gap:34px;flex-wrap:wrap;font-size:13px;opacity:.95}
+  .cover .meta b{display:block;font-size:15px;margin-top:2px}
+  section{padding:38px 56px;border-bottom:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-h .no{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:2px}
+  .sec-h h2{font-size:23px;font-weight:700}
+  .lead{color:var(--ink2);font-size:14px;margin-bottom:22px;max-width:900px}
+  .shot{width:100%;display:block;border-radius:12px;box-shadow:0 8px 28px rgba(90,70,45,.12);border:1px solid var(--line)}
+  .cap{margin-top:12px;padding:14px 18px;background:#FAF6EE;border-left:4px solid var(--wood);border-radius:0 9px 9px 0;font-size:13px;color:var(--ink2)}
+  .cap b{color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;background:var(--sage);color:#fff;padding:3px 10px;border-radius:12px;margin-right:8px;vertical-align:middle}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fact{background:var(--sage-s);border:1px solid #CBDBC3;border-radius:12px;padding:18px 20px;font-size:13px;color:#4F6548}
+  .fact b{display:block;margin-bottom:8px;font-size:14px;color:#3E5238}
+  .fact ul{list-style:none}
+  .fact li{padding:3px 0 3px 16px;position:relative}
+  .fact li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--sage)}
+  .notice{background:var(--terra-s);border:1px solid #EBCDBB;border-radius:12px;padding:18px 22px;font-size:13px;color:#8A5A40}
+  .notice b{display:block;margin-bottom:5px;font-size:14px}
+  .foot{text-align:center;padding:24px;color:var(--ink2);font-size:12px}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .btnrow a{display:inline-block;font-size:13px;padding:9px 20px;border-radius:20px;text-decoration:none;background:var(--wood);color:#fff}
+  .btnrow a.ghost{background:transparent;color:var(--wood);border:1px solid var(--wood)}
+  @media(max-width:860px){section,.cover{padding:26px 20px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="cover">
+    <div class="kicker">TRUE 3D RENDER · 几何精确渲染，非 AI 想象</div>
+    <h1>鸿业楼02单元 · 户型真实 3D 渲染</h1>
+    <div class="sub">基于参考户型图坐标建模 · 斜角阳台多边形挤出 · PBR 材质与真实光照</div>
+    <div class="meta">
+      <div>建模依据<b>参考户型图逐件搭模</b></div>
+      <div>渲染方式<b>Three.js 真实 3D 几何 + WebGL</b></div>
+      <div>重点呈现<b>斜切外角阳台 B（6.4㎡）</b></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>全屋剖透视</h2></div>
+    <p class="lead">按户型坐标搭建的 3D 模型剖透视渲染：西北角厨房、西南卡座餐区、北墙电视、中央儿童活动区、南侧沙发，以及东侧斜角阳台。为看清内部，剖去了南墙、降低了西墙。</p>
+    <img class="shot" src="model-overview.jpg" alt="户型真实3D渲染全屋剖透视">
+    <div class="cap"><span class="badge">真实几何</span><b>与 AI 效果图的本质区别：</b>这里的每一面墙、每件家具、每一段栏杆都是按户型坐标建立的实际 3D 几何体，经 WebGL 光照渲染，不是生成式图像。厨房、卡座、电视墙、沙发的位置关系严格对应户型图。</div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>斜角阳台 B · 特写</h2></div>
+    <p class="lead">放大看东侧阳台 B 的斜切外角。外沿由两条斜边交汇成一个切角，栏杆随斜边折转，浅蓝色地砖填满斜切多边形，洗烘叠放柜与清洁柜靠内侧布置。</p>
+    <img class="shot" src="model-balcony.jpg" alt="斜角阳台B真实3D特写">
+    <div class="cap"><span class="badge">斜角实证</span><b>斜角是真实结构：</b>阳台地面用 <b>THREE.Shape 定义四点多边形后挤出</b>，顶点为 (6.0,0.55)→(7.35,0.85)→(7.55,2.3)→(6.0,3.4)，外角明显斜切。栏杆沿两条斜边布置，与地板边缘一致——这是 AI 效果图无法准确呈现、而 3D 几何能精确表达的部分。</div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>为什么用 3D 几何而不是 AI 生成</h2></div>
+    <div class="grid2">
+      <div class="fact">
+        <b>AI 效果图能做到 / 做不到</b>
+        <ul>
+          <li>能感受材质、色彩与空间氛围</li>
+          <li>难精确还原斜切、异形墙体</li>
+          <li>家具位置可能随生成漂移</li>
+          <li>无法保证门窗与坐标严格对应</li>
+        </ul>
+      </div>
+      <div class="fact">
+        <b>3D 几何渲染的优势</b>
+        <ul>
+          <li>斜角、异形结构按坐标精确建模</li>
+          <li>门窗、家具落位与户型图一致</li>
+          <li>可任意换视角、量尺寸、查碰撞</li>
+          <li>模型可直接对接后续施工图深化</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:18px">
+      <b>渲染说明</b>
+      本渲染为概念模型，几何按参考户型图比例搭建，非现场实测尺寸；材质与光照为氛围示意。真实施工前须量房核对斜角角度、阳台挑梁结构与物业外立面规定。
+    </div>
+    <div class="btnrow" style="margin-top:20px">
+      <a href="3d.html">查看可旋转 3D 轴测 →</a>
+      <a class="ghost" href="index.html">返回完整设计方案</a>
+    </div>
+  </section>
+
+  <div class="foot">鸿成花园鸿业楼02单元 · 户型真实 3D 渲染 V1.0 · Three.js 几何建模 · 以现场实测为准</div>
+</div>
+</body>
+</html>
