@@ -89,12 +89,12 @@
   </div>
 
   <section>
-    <div class="sec-h"><span class="no">00</span><h2>真实渲染效果图（按东北向采光）</h2></div>
-    <p class="lead">按客厅偏北、阳台B 朝东的真实朝向渲染：柔和散射天光 + 轨道灯补光，不是样板间强光。用于感受材质与空间氛围，非施工依据，尺寸以现场实测为准。</p>
-    <img class="real-render" src="real-effect.jpg" alt="大厅整体真实渲染效果图（东北向柔和采光）">
+    <div class="sec-h"><span class="no">00</span><h2>真实渲染效果图（按户型图）</h2></div>
+    <p class="lead">以参考户型图为输入渲染：厨房与卡座在左（西北/西南）、电视墙居中靠北、阳台B 洗烘在右（东侧）、沙发背靠卧室B 隔墙、儿童地垫在沙发与电视之间。东北向柔和采光，非样板间强光。非施工依据，尺寸以现场实测为准。</p>
+    <img class="real-render" src="real-effect.jpg" alt="按户型图渲染的大厅效果图">
     <div class="render-bar">
-      <b>整体效果 · 真实渲染</b>
-      <span>东北向柔和采光 · 暖木色 + 米白 + 轨道灯补光 · 卡座餐桌 · 儿童活动区 · 阳台洗烘</span>
+      <b>整体效果 · 按户型图渲染</b>
+      <span>严格按墙位/门窗/家具落位 · 阳台B 斜角结构见下方 3D 轴测模型 · 东北向柔和采光</span>
       <a href="index.html">查看完整方案 →</a>
     </div>
   </section>
@@ -252,7 +252,7 @@
 
   var ITEMS=[
     {type:'box',x:0,y:0,w:6.0,d:4.5,h:0.06,z:0,c:['#D9C3A0','#C4A87F','#B89566'],layer:'base',name:'客餐厅地面'},
-    {type:'box',x:6.0,y:0.7,w:1.6,d:3.0,h:0.06,z:0,c:['#D2E0E6','#B6CDD7','#9FBAC6'],layer:'base',name:'阳台B地面'},
+    {type:'poly',x:6.0,y:0.7,w:1.7,d:2.7,pts:[[6.0,0.7],[7.5,0.9],[7.7,2.35],[6.0,3.4]],z:0.06,c:['#D2E0E6','#B6CDD7','#9FBAC6'],layer:'base',name:'阳台B地面（斜切外角）'},
     {type:'box',x:0,y:0,w:6.0,d:0.12,h:2.7,z:0,c:['#EFE6D4','#E4D8C2','#D6C7AC'],layer:'wall',name:'后墙'},
     {type:'box',x:0,y:0,w:0.12,d:4.5,h:2.7,z:0,c:['#E6DAC4','#DACDB4','#CBBB9E'],layer:'wall',name:'左墙'},
     {type:'box',x:0.12,y:0.12,w:1.4,d:0.55,h:0.86,z:0,c:['#DDE6D6','#C4D2BD','#AEBEA6'],layer:'furniture',name:'厨房操作台'},
@@ -296,6 +296,11 @@
     if(stroke) s+=' stroke="'+stroke+'" stroke-width="'+(sw||0.7)+'" stroke-linejoin="round"';
     return s+'/>';
   }
+  function drawPolyFloor(it){
+    var z=it.z||0.06;
+    var pts=it.pts.map(function(p){return proj(p[0],p[1],z)});
+    return poly(pts,it.c[0],'#8A7355',0.8);
+  }
   function drawBox(it){
     var x=it.x,y=it.y,w=it.w,d=it.d,z=it.z,h=it.h,c=it.c;
     var A=proj(x,y,z),B=proj(x+w,y,z),C=proj(x+w,y+d,z),D=proj(x,y+d,z);
@@ -321,7 +326,9 @@
       return depth(a.x+a.w/2,a.y+a.d/2)-depth(b.x+b.w/2,b.y+b.d/2);
     });
 
-    sorted.filter(function(i){return i.layer==='base'}).forEach(function(i){out+=drawBox(i)});
+    sorted.filter(function(i){return i.layer==='base'}).forEach(function(i){
+      out += (i.type==='poly') ? drawPolyFloor(i) : drawBox(i);
+    });
     if(layers.grid){
       out+='<g stroke="#B08D5E" stroke-width="0.6" opacity="0.35">';
       for(var gx=0;gx<=6;gx+=1){
