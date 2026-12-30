@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸿成花园 · 比富都小学更好的学位，换得起吗（2026-12）</title>
+<style>
+  :root{
+    --paper:#FBF8F2; --ink:#3A322B; --ink2:#6E6156; --line:#E5DCCB;
+    --wood:#B08D5E; --wood-d:#8A6C43; --terra:#C0724A; --terra-s:#F6E7DE;
+    --sage:#7E9079; --sage-s:#E8EFE5; --blue:#6E8B99; --blue-s:#E5EEF2;
+    --card:#FFFFFF; --shadow:0 4px 18px rgba(90,70,45,.07);
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#EFE9DE;font-family:var(--font);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .page{max-width:1120px;margin:0 auto;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.08)}
+  .cover{background:linear-gradient(135deg,#8A6C43,#B08D5E);color:#fff;padding:48px 60px 40px;position:relative;overflow:hidden}
+  .cover:after{content:"";position:absolute;right:-40px;bottom:-70px;width:260px;height:260px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+  .cover:before{content:"";position:absolute;right:40px;bottom:-30px;width:180px;height:180px;border:1px solid rgba(255,255,255,.2);border-radius:50%}
+  .kicker{font-size:13px;letter-spacing:3px;opacity:.85;margin-bottom:12px}
+  .cover h1{font-size:34px;font-weight:700;letter-spacing:1px;line-height:1.3}
+  .cover .sub{font-size:16px;opacity:.92;margin-top:10px;font-weight:400}
+  .tags{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+  .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 14px;border-radius:20px;font-size:12.5px}
+  .meta{margin-top:26px;display:flex;gap:40px;flex-wrap:wrap;position:relative;z-index:2}
+  .meta div{font-size:12.5px;opacity:.9}
+  .meta b{display:block;font-size:15px;font-weight:600;opacity:1;margin-top:2px}
+
+  .nav{background:var(--card);border-bottom:1px solid var(--line);padding:12px 60px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:13px}
+  .nav b{color:var(--ink2);font-weight:600;letter-spacing:1px}
+  .nav a{color:var(--wood-d);text-decoration:none;border-bottom:1px dashed rgba(138,108,67,.4)}
+  .nav a:hover{color:var(--terra)}
+
+  section{padding:40px 60px;border-bottom:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-h .no{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:2px}
+  .sec-h h2{font-size:23px;font-weight:700;letter-spacing:.5px}
+  .lead{color:var(--ink2);font-size:14px;margin-bottom:22px;max-width:940px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:6px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .kpi .lbl{font-size:12px;color:var(--ink2);letter-spacing:.5px}
+  .kpi .val{font-size:25px;font-weight:700;color:var(--wood-d);margin:5px 0 2px;line-height:1.2}
+  .kpi .val small{font-size:13px;font-weight:500;color:var(--ink2)}
+  .kpi .hint{font-size:11.5px;color:var(--ink2);line-height:1.5}
+  .kpi.hi{background:var(--terra-s);border-color:#EBCBB8}
+  .kpi.hi .val{color:var(--terra)}
+
+  .verdict{background:var(--terra-s);border:1px solid #EBCBB8;border-radius:12px;padding:20px 24px;margin-bottom:6px}
+  .verdict h3{font-size:16px;color:#9E5A36;margin-bottom:8px}
+  .verdict p{font-size:14px;color:#6B4530;line-height:1.8}
+  .verdict p b{color:#8A4B2E}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);font-size:12.5px}
+  th{background:var(--wood);color:#fff;text-align:left;padding:11px 12px;font-weight:600;font-size:12px}
+  td{padding:10px 12px;border-top:1px solid var(--line);color:var(--ink2);vertical-align:top}
+  td:first-child{color:var(--ink);font-weight:600}
+  tr:nth-child(even) td{background:#FCF9F3}
+  tr.pick td{background:var(--terra-s)!important;color:var(--ink)}
+  tr.pick td:first-child{color:var(--terra);font-weight:700}
+  tr.ok td{background:var(--sage-s)!important}
+  tr.ok td:first-child{color:#4E6547;font-weight:700}
+  tr.warn td{background:#F5F1E8!important}
+  .pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600}
+  .p-low{background:var(--sage-s);color:#4E6547}
+  .p-mid{background:var(--terra-s);color:#9E5A36}
+  .p-high{background:var(--blue-s);color:#4E6F7D}
+  .p-gray{background:#EFECE6;color:#7A7169}
+
+  .notice{background:var(--sage-s);border:1px solid #CBDBC3;border-radius:12px;padding:16px 20px;font-size:13px;color:#4E6547;line-height:1.8}
+  .notice b{color:#3E5238}
+  .alert{background:#FCEFE8;border:1px solid #EBCBB8;border-radius:12px;padding:16px 20px;font-size:13px;color:#8A4B2E;line-height:1.8}
+  .alert b{color:#7A3E22}
+  .quote{background:#fff;border-left:3px solid var(--wood);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13px;color:var(--ink2);line-height:1.85;margin:14px 0}
+  .quote b{color:var(--ink)}
+
+  .chartbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  svg.chart{display:block;width:100%;height:auto}
+  .cap{font-size:12px;color:var(--ink2);margin-top:12px;line-height:1.6}
+
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .tier{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+  .tier .lab{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--terra)}
+  .tier h4{font-size:16px;margin:4px 0 8px}
+  .tier p{font-size:12.5px;color:var(--ink2);line-height:1.75}
+  .tier .price{font-size:14px;font-weight:700;color:var(--wood-d);margin-top:8px}
+  .tier.t1{border-color:#EBCBB8;background:var(--terra-s)}
+  .tier.t1 .lab{color:var(--terra)}
+
+  .steps{counter-reset:s}
+  .step{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--wood);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:2px}
+  .step b{font-size:14px;display:block;margin-bottom:3px}
+  .step p{font-size:12.5px;color:var(--ink2);line-height:1.7}
+
+  ul.plain{list-style:none}
+  ul.plain li{font-size:13px;color:var(--ink2);padding:5px 0 5px 18px;position:relative;line-height:1.7}
+  ul.plain li:before{content:"·";position:absolute;left:4px;top:5px;color:var(--wood);font-weight:700;font-size:16px}
+  ul.plain li b{color:var(--ink)}
+
+  .foot{text-align:center;padding:30px 60px;color:#9A8F82;font-size:12px;line-height:1.9}
+  .stamp{display:inline-block;margin-top:10px;padding:3px 14px;border:1px solid var(--line);border-radius:14px;font-size:11.5px;color:#B0A495}
+
+  @media(max-width:760px){
+    .cover{padding:30px 22px}
+    .cover h1{font-size:25px}
+    .nav{padding:10px 22px}
+    section{padding:28px 22px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .tiers{grid-template-columns:1fr}
+    table{font-size:11.5px}
+    th,td{padding:8px 9px}
+    .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .tablewrap table{min-width:720px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="kicker">BETTER SCHOOL DISTRICT · SWAP ANALYSIS · 2026.12</div>
+    <h1>比富都小学更好的学位<br>换得起吗？</h1>
+    <div class="sub">广州番禺 · 市桥城区 5 所更优公办小学 × 预算内学区三房真实挂牌对比</div>
+    <div class="tags">
+      <span>中心小学 / 南阳里 / 东城 / 北城 / 实验小学</span>
+      <span>预算 130–170 万</span>
+      <span>结论：学位更好不必更贵，但要接受 28–40 年楼龄</span>
+    </div>
+    <div class="meta">
+      <div>现有资产<b>鸿成花园 97.8㎡ / 东北向 / 约 128 万</b></div>
+      <div>置换目标<b>学位优于富都 + 三房</b></div>
+      <div>数据时点<b>2026 年 12 月</b></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <b>关联页面</b>
+    <a href="index.html">大厅设计方案</a>
+    <a href="school-swap.html">保富都学位的置换对比</a>
+    <a href="market.html">竞品分析与置换方案</a>
+    <a href="checklist.html">南向三房实勘清单</a>
+    <a href="3d.html">可旋转 3D 展示</a>
+  </div>
+
+  <!-- 00 结论 -->
+  <section>
+    <div class="sec-h"><span class="no">00</span><h2>先给结论</h2></div>
+    <p class="lead">把条件从"保住富都"放宽成"比富都更好"，可选的学校立刻多了 5 所，而且价格没有变贵——变的是楼龄、电梯和初中确定性。</p>
+
+    <div class="verdict">
+      <h3>核心判断：有 3 条真正可执行的更优路径，首选不是中心小学，而是桥南的实验小学</h3>
+      <p>
+        <b>1.</b> 比富都小学更好的公办选项：<b>市桥中心小学</b>（省一级·1994 首批，口碑第一）、<b>市桥南阳里小学</b>（省一级·1925 百年老校）、<b>市桥东城小学</b>（省一级·1990）、<b>市桥北城小学</b>（省一级·1993）、<b>市桥实验小学</b>（市一级·2002，硬件最好）；<br>
+        <b>2.</b> 价格反而更低：中心小学学区三房 <b>100–168 万</b>、南阳里学区 <b>103–150 万</b>、实验小学学区（桥南）<b>135–145 万</b>，与富都学区 135–165 万 <b>同一价格带甚至更低</b>；代价是楼龄 1986–1998（<b>28–40 年</b>）、多数步梯；<br>
+        <b>3.</b> 但"小学更好"≠"升学更好"：市桥老城区（中心小学 / 南阳里 / 东城 / 北城）小升初全部参加 <b>8 校大片电脑派位</b>，读哪所小学不决定初中；<b>只有桥南实验小学地段生对口桥兴中学</b>（有确定性），这是它排第一的原因；<br>
+        <b>4.</b> 官方 2023 学年办学质量综合评价里，<b>富都、中心小学、南阳里、北城、实验小学同在 A 组</b>，差别主要在历史等级（省一级 vs 市一级）、办学规模、口碑和学位紧张度，不是"好与差"的鸿沟；<br>
+        <b>5.</b> 一个必须前置确认的分叉：<b>女儿是否已在富都小学就读</b>。若已在读，换房转学只能统筹、不保证进对口名校，换房只对老二有意义；若尚未入学或可接受老二受益，则下面的路径成立。
+      </p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi hi"><div class="lbl">中心小学学区 · 三房</div><div class="val">100–168<small> 万</small></div><div class="hint">北丽园 110.9㎡ 123–150 万 / 禺华园 116.9㎡ 168 万</div></div>
+      <div class="kpi"><div class="lbl">实验小学学区 · 三房</div><div class="val">135–145<small> 万</small></div><div class="hint">华景新城 96.8–109㎡，电梯，对口桥兴中学</div></div>
+      <div class="kpi"><div class="lbl">南阳里学区 · 三房</div><div class="val">103–150<small> 万</small></div><div class="hint">禺秀园 101.6㎡ 120–128 万 / 华葆明苑 117.4㎡ 135 万</div></div>
+      <div class="kpi"><div class="lbl">北城学区 · 三房</div><div class="val">220<small> 万起</small></div><div class="hint">康裕北苑电梯三房 107.8㎡ 起，直接超预算</div></div>
+    </div>
+  </section>
+
+  <!-- 01 学校对比 -->
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>8 所学校横向对比：富都是什么位置，谁比它更好</h2></div>
+    <p class="lead">全部口径来自 2026 年番禺区公办小学招生计划与地段表、2026 年市桥城区初中招生方案、2026 年学位预警公告、2023 学年办学质量综合评价公示。</p>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>学校</th><th>历史等级 / 创办</th><th>2026 招生</th><th>2026 学位预警</th><th>2023 学年质量评价</th><th>小升初去向</th><th>预算内三房</th><th>判断</th></tr>
+      </thead>
+      <tbody>
+        <tr class="warn">
+          <td>富都小学（基准）</td><td>市一级（2006）/ 1997</td><td>8 班</td><td><span class="pill p-mid">预警</span></td><td>A 组优秀奖</td><td>6 志愿电脑派位</td><td>135–165 万</td><td>基准线：片区中上，非第一梯队</td>
+        </tr>
+        <tr class="ok">
+          <td>市桥中心小学</td><td><b>省一级（1994 首批）</b>/ 1986</td><td>7 班</td><td><span class="pill p-low">未预警</span></td><td>A 组优秀奖</td><td>6 志愿电脑派位</td><td><b>100–168 万</b></td><td>小学名气第一，但楼龄最老</td>
+        </tr>
+        <tr class="ok">
+          <td>市桥实验小学</td><td>市一级（2002）/ 2002</td><td>6 班</td><td><span class="pill p-low">未预警</span></td><td>A 组优秀奖</td><td><b>对口桥兴中学</b></td><td><b>135–145 万</b></td><td>初中确定 + 楼龄最新，综合首选</td>
+        </tr>
+        <tr>
+          <td>市桥南阳里小学</td><td><b>省一级（2003）</b>/ 1925</td><td>8 班</td><td><span class="pill p-low">未预警</span><br><span style="font-size:11px">2025 曾预警</span></td><td>A 组优秀奖</td><td>6 志愿电脑派位</td><td><b>103–150 万</b></td><td>百年老校、规模大，房源便宜</td>
+        </tr>
+        <tr>
+          <td>市桥东城小学</td><td><b>省一级（2000）</b>/ 1990</td><td>4 班</td><td><span class="pill p-low">未预警</span></td><td>B 组优秀奖</td><td>6 志愿电脑派位</td><td>约 100–150 万</td><td>招生班数少、房源体量小</td>
+        </tr>
+        <tr class="warn">
+          <td>市桥北城小学</td><td><b>省一级（2004）</b>/ 1993</td><td>6 班</td><td><span class="pill p-mid">预警</span></td><td>A 组优秀奖</td><td>6 志愿电脑派位</td><td><b>220 万起</b></td><td>学位好但学区房超预算</td>
+        </tr>
+        <tr class="warn">
+          <td>番禺中学附属学校</td><td>九年一贯公办</td><td>小学 8 班<br>初中 14 班</td><td><span class="pill p-mid">预警</span></td><td>小学 A 组<br>初中优秀奖</td><td><b>对口本校初中</b></td><td>250 万+</td><td>升学路径最优，但买不起</td>
+        </tr>
+        <tr>
+          <td>市桥先锋小学</td><td>市一级（1997）/ 约 1925</td><td>—</td><td><span class="pill p-low">未预警</span></td><td>B 组优秀奖</td><td>6 志愿电脑派位</td><td>—</td><td>轮滑特色，与富都同档，不算"更好"</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">说明：① "省一级/市一级"是历史称号，广州已取消现行评级，仅作民间口碑参考；② 2023 学年办学质量综合评价按学区与随机分组，A 组不等于第 1 名，富都同样在 A 组，所以这份名单不能证明"富都比别人差"；③ 市桥街、东环街户籍小学毕业生统一填 6 个志愿参加电脑派位（仲元中学一校区、番禺区实验中学、桥城中学、侨联中学、东风中学、星海中学），小学与初中无固定对口关系。</p>
+  </section>
+
+  <!-- 02 预算内房源 -->
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>预算内可买到的三房：按学校拆开看真实挂牌</h2></div>
+    <p class="lead">下列均为 2026 年 12 月各平台在售/挂牌样本，价格是挂牌价不是成交价，成交通常还能谈 3%–8%。</p>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>学校</th><th>小区</th><th>楼龄 / 电梯</th><th>面积 · 户型</th><th>挂牌总价</th><th>单价(元/㎡)</th><th>到校</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ok">
+          <td>实验小学</td><td>华景新城</td><td>1999–2005 / 电梯+步梯</td><td>96.8㎡ 3 房</td><td><b>145 万</b></td><td>14,980</td><td>约 300m</td><td>南北向、双卫，社区 1859 户</td>
+        </tr>
+        <tr class="ok">
+          <td>实验小学</td><td>华景新城</td><td>1999–2005 / 电梯中层</td><td>105㎡ 3 房 2 卫</td><td><b>145 万</b></td><td>13,810</td><td>约 300m</td><td>北向，满五唯一</td>
+        </tr>
+        <tr class="ok">
+          <td>实验小学</td><td>华景新城</td><td>1999–2005 / 步梯</td><td>109㎡ 3 房</td><td><b>135 万</b></td><td>12,386</td><td>约 300m</td><td>单价最低的一套，需核楼层</td>
+        </tr>
+        <tr>
+          <td>实验小学</td><td>华景新城</td><td>1999–2005</td><td>86.6㎡ 3 房</td><td>118 万</td><td>13,626</td><td>约 300m</td><td>面积偏小，五口之家略挤</td>
+        </tr>
+        <tr class="ok">
+          <td>中心小学</td><td>北丽园</td><td>1986–1995 / 步梯</td><td>110.9㎡ 3 房 2 卫</td><td><b>123–150 万</b></td><td>11,091–13,529</td><td><b>330m</b></td><td>同小区多套在售，价格带最宽</td>
+        </tr>
+        <tr>
+          <td>中心小学</td><td>北丽园</td><td>1986–1995 / 步梯</td><td>105㎡ 3 房</td><td>100 万</td><td>9,524</td><td>330m</td><td>单价异常的房源，优先核产权与漏水</td>
+        </tr>
+        <tr>
+          <td>中心小学</td><td>康乐园</td><td>1990–1994 / 步梯</td><td>123.9㎡ 3 房</td><td>160 万</td><td>12,913</td><td>248m</td><td>满五唯一，距市桥地铁 480m</td>
+        </tr>
+        <tr>
+          <td>中心小学</td><td>康乐园</td><td>1990–1994 / 步梯</td><td>102㎡ 3 房 2 卫</td><td>170 万</td><td>16,667</td><td>248m</td><td>高层南向，采光好、单价偏高</td>
+        </tr>
+        <tr>
+          <td>中心小学</td><td>康裕园</td><td>1993–1998 / 部分加装电梯</td><td>94.2㎡ 3 房</td><td>148 万</td><td>约 15,700</td><td>357m</td><td>已加装电梯楼栋需逐套确认</td>
+        </tr>
+        <tr class="ok">
+          <td>中心小学</td><td>禺华园</td><td>1998 / <b>有电梯</b></td><td>116.9㎡ 3 房</td><td><b>168 万</b></td><td>14,371</td><td><b>159m</b></td><td>2026-12 新挂，中心小学学区里少见的电梯三房</td>
+        </tr>
+        <tr class="ok">
+          <td>南阳里</td><td>华葆明苑</td><td>2000 / <b>电梯</b></td><td>117.4㎡ 3 房</td><td><b>135 万</b></td><td>11,499</td><td>—</td><td>南向高楼层；同小区 120.9㎡ 188 万</td>
+        </tr>
+        <tr class="ok">
+          <td>南阳里</td><td>禺秀园</td><td>1990–1998 / 步梯</td><td>101.6㎡ 3 房</td><td><b>120–128 万</b></td><td>11,812–12,599</td><td>594m</td><td>小区均价 1.17–1.23 万，房源多</td>
+        </tr>
+        <tr>
+          <td>南阳里</td><td>禺秀园</td><td>1990–1998 / 步梯</td><td>116.9㎡ 3 房</td><td>115–145 万</td><td>9,838–12,490</td><td>594m</td><td>价差大，楼层朝向决定</td>
+        </tr>
+        <tr>
+          <td>东城</td><td>德安新村</td><td>1995 / 步梯</td><td>约 100㎡ 3 房</td><td>约 128 万</td><td>12,883</td><td>—</td><td>小区体量小、在售少，需现场扫盘</td>
+        </tr>
+        <tr class="warn">
+          <td>北城</td><td>康裕北苑</td><td>2000–2002 / 电梯</td><td>107.8㎡ 3 房起</td><td>220 万起</td><td>18,813–23,416</td><td>291m</td><td>超预算 70 万+，仅作上限参考</td>
+        </tr>
+        <tr class="warn">
+          <td>番中附校</td><td>保利香逸 / 城南源著等</td><td>2010 后 / 电梯</td><td>三房</td><td>250 万+</td><td>—</td><td>—</td><td>升学确定性最高，但预算不够</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">中介宣传中"华景新城带省一级学位"的说法不准确：市桥实验小学是<b>广州市一级</b>（按省一级标准配置），不是省一级；它的真正卖点是<b>对口桥兴中学</b>与 2002 年后的新硬件。</p>
+  </section>
+
+  <!-- 03 置换总账 -->
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>置换总账：卖 128 万，买这些要补多少</h2></div>
+    <p class="lead">卖方：鸿成花园 97.8㎡ 东北向，按同小区 100.9㎡ 成交 126 万（12,488 元/㎡）锚定，取 128 万（区间 122–132 万），满五唯一免个税与增值税。买方：契税按 1%（首套/二套 ≤140㎡）、中介费 1–1.5 万计。</p>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>标的</th><th>买入总价</th><th>房款补差</th><th>税费中介</th><th>现金准备<br>（不含装修）</th><th>月供压力</th></tr>
+      </thead>
+      <tbody>
+        <tr class="pick">
+          <td>实验小 · 华景新城 96.8㎡</td><td>145 万</td><td><b>约 +17 万</b></td><td>约 2.5–3 万</td><td><b>约 20–22 万</b></td><td>贷款约 17 万，月供 900–1,100 元（20 年）</td>
+        </tr>
+        <tr class="ok">
+          <td>实验小 · 华景新城 109㎡</td><td>135 万</td><td><b>约 +7 万</b></td><td>约 2.5–3 万</td><td><b>约 10–12 万</b></td><td>贷款约 7 万，月供 400–500 元</td>
+        </tr>
+        <tr class="ok">
+          <td>中心小 · 北丽园 110.9㎡</td><td>123–150 万</td><td><b>-5 至 +22 万</b></td><td>约 2–3.5 万</td><td><b>0–26 万</b></td><td>123 万那套可全款置换、零月供</td>
+        </tr>
+        <tr class="ok">
+          <td>南阳里 · 华葆明苑 117.4㎡</td><td>135 万</td><td><b>约 +7 万</b></td><td>约 2.5–3 万</td><td><b>约 10–12 万</b></td><td>贷款约 7 万，月供 400–500 元</td>
+        </tr>
+        <tr class="ok">
+          <td>南阳里 · 禺秀园 101.6㎡</td><td>120–128 万</td><td><b>-8 至 0 万</b></td><td>约 2–2.5 万</td><td><b>0–3 万</b></td><td>基本可全款，置换不动用贷款</td>
+        </tr>
+        <tr class="warn">
+          <td>中心小 · 禺华园 116.9㎡</td><td>168 万</td><td><b>约 +40 万</b></td><td>约 3.5–4 万</td><td><b>约 44–46 万</b></td><td>贷款约 40 万，月供 2,200–2,500 元（20 年）</td>
+        </tr>
+        <tr class="warn">
+          <td>北城 · 康裕北苑 107.8㎡</td><td>220 万起</td><td><b>约 +92 万</b></td><td>约 4.5–5 万</td><td><b>约 97–100 万</b></td><td>不建议：首付与月供同时跳档</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">月供按贷款 20 年、年利率约 3.0% 估算，仅作量级参考；实际以公积金中心与银行审批为准。所有房源的装修翻新预算另计：1986–1998 年房源按 8–15 万预留（水电全改 + 厨卫 + 墙面），1999–2005 房源按 5–8 万预留。</p>
+  </section>
+
+  <!-- 04 楼龄与贷款 -->
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>代价在哪里：楼龄 28–40 年，公积金可贷年限被压缩</h2></div>
+    <p class="lead">更优学区的房子便宜，是因为它们比鸿成花园还老 1–13 年。楼龄同时影响三件事：贷款年限、居住舒适度、未来转手难度。</p>
+    <div class="tiers">
+      <div class="tier t1">
+        <div class="lab">1986–1995 年 · 楼龄 31–40 年</div>
+        <h4>北丽园、康乐园</h4>
+        <p>中心小学地段主力。步梯 7 层为主，部分楼栋加装电梯。公积金"楼龄 + 贷款年限 ≤ 50 年"→ 可贷年限只剩 <b>10–19 年</b>；商贷部分银行按"房龄 + 贷款年限 ≤ 50–60 年"审。</p>
+        <div class="price">好在：总价低（123–150 万），补差小，贷款额本身只有 0–22 万</div>
+      </div>
+      <div class="tier">
+        <div class="lab">1996–2005 年 · 楼龄 21–30 年</div>
+        <h4>华景新城、华葆明苑、禺华园、康裕园</h4>
+        <p>楼龄与鸿成同档或略新，电梯房比例高。公积金可贷 <b>20–29 年</b>，商贷审核最顺。桥南的华景新城 1999–2005 年，是这批里最新的。</p>
+        <div class="price">代价：华景新城离市桥北约 5.5 公里，生活圈要整体搬到桥南</div>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:16px">
+      <b>楼龄不是不能买，但要提前算清三笔账：</b>① 贷款年限短 → 同样贷款额月供更高，所以尽量把贷款压到 20 万以内；② 1986–1995 年房源普遍要重做水电与防水，装修预算 8–15 万；③ 40 年楼龄的房子未来转手客群更窄，若打算 5–8 年内再卖，优先选 1998 年后、带电梯的禺华园 / 华葆明苑 / 华景新城。
+    </div>
+  </section>
+
+  <!-- 05 决策矩阵 -->
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>四条路径排序：什么情况下选哪条</h2></div>
+    <p class="lead">排序标准不是"学校名气"，而是"学位提升幅度 × 初中确定性 × 居住可接受度 × 现金压力"。</p>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>排序</th><th>路径</th><th>学位提升</th><th>初中确定性</th><th>居住 / 楼龄</th><th>现金准备</th><th>适合谁</th></tr>
+      </thead>
+      <tbody>
+        <tr class="pick">
+          <td>① 首选</td>
+          <td>桥南 · 华景新城<br>实验小学 + 桥兴中学</td>
+          <td>市一级、硬件最好、2026 未预警</td>
+          <td><b>高</b>：地段生对口桥兴中学</td>
+          <td>1999–2005，电梯房可选，楼龄最新</td>
+          <td>10–22 万</td>
+          <td>追初中确定性、能接受生活圈搬到桥南的家庭</td>
+        </tr>
+        <tr class="ok">
+          <td>② 次选</td>
+          <td>市桥北 · 北丽园 / 禺华园<br>中心小学</td>
+          <td><b>省一级、口碑第一</b>、2026 未预警</td>
+          <td>中：6 志愿派位，无固定对口</td>
+          <td>1986–1998，步梯为主；禺华园有电梯</td>
+          <td>0–26 万（禺华园 44 万）</td>
+          <td>看重小学名气、离不开市桥北生活圈、能接受老楼</td>
+        </tr>
+        <tr class="ok">
+          <td>③ 备选</td>
+          <td>市桥西 · 华葆明苑 / 禺秀园<br>南阳里小学</td>
+          <td>省一级、百年老校、2026 未预警</td>
+          <td>中：6 志愿派位</td>
+          <td>1990–2000；华葆明苑是电梯</td>
+          <td>0–12 万</td>
+          <td>预算最紧、要电梯、希望现金几乎不动</td>
+        </tr>
+        <tr class="warn">
+          <td>④ 不建议</td>
+          <td>北城小学 / 番中附校</td>
+          <td>省一级 / 九年一贯</td>
+          <td>北城中 / 番中附校高</td>
+          <td>康裕北苑 2000 后电梯</td>
+          <td>97 万+</td>
+          <td>预算 220 万以上再考虑</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="alert" style="margin-top:16px">
+      <b>如果女儿已经在富都小学就读：</b>先不要下单。按番禺区政策，区内户籍学生中途转学只能向户籍地教育指导中心申请，由指导中心按剩余学位<b>统筹安排</b>，<b>不保证</b>转入地段对口学校，且小区配套小学原则上不接收非地段户籍插班。也就是说：换到中心小学学区，女儿大概率转不进中心小学，只有老二能享受新学位。<b>若女儿已在读且不打算折腾转学，换房只为老二，建议回到"同小区换南向三房"方案，性价比更高。</b>
+    </div>
+  </section>
+
+  <!-- 06 红线 -->
+  <section>
+    <div class="sec-h"><span class="no">06</span><h2>比富都学区更严的 6 条红线：签约前逐条核</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>6 年一学位，必须核"该地址前 6 年没用过"</b><p>以入学当年 9 月 1 日为界倒推 6 年，该房产地址未被安排学生入读对口小学（同一父母的孩子除外）。要求业主出示学位查询结果或书面承诺，并把"学位被占用则解约并双倍返还定金"写进合同。</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>父母 100% 产权，不能与祖辈共有</b><p>适龄儿童父母须拥有该房产 100% 份额，且户籍地址与房产证地址一致；祖辈房产需祖辈 100% 产权且入户满 3 年。</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>入户满 1 年（算至入学当年 8 月 31 日）</b><p>2021-08-31 后入户的按新规执行。若老二 2028 年入学，最晚 2027 年 8 月 31 日前完成落户。</p></div></div>
+      <div class="step"><div class="n">4</div><div><b>市桥城区内迁移户籍：不受入户年限限制，但有时点</b><p>须在区教育局公布当年招生地段、计划<b>前</b>办妥迁移（往年 4 月底公布），否则按统筹生安排。买完房不要拖到 5 月才迁户。</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>学位预警 ≠ 永久安全</b><p>2026 年北城、富都、桥东、西丽、新世纪等在预警名单；中心小学、东城、南阳里、实验小学 2026 未预警，但南阳里 2025 年曾在名单内。地段每年可能微调，教育局明确"预告不作为购房依据"。</p></div></div>
+      <div class="step"><div class="n">6</div><div><b>小升初才是终局变量</b><p>市桥街 / 东环街户籍：填 6 个志愿参加 8 校电脑派位，读中心小学与读富都的机会均等；桥南街（华景新城、海伦堡、御院、花样年华、香缤豪庭、福景园等）户籍：<b>对口桥兴中学</b>；番中附校：对口本校初中。若目标是"初中更确定"，桥南路径优于中心小学路径。</p></div></div>
+    </div>
+    <div class="quote" style="margin-top:10px">
+      <b>签约前打这两个电话，保留录音或书面回复：</b>市桥城区教育指导中心 <b>020-84509135 / 34589568</b>（问：某小区某房号是否在 2026 年某小学地段内、该房学位是否被占用、插班如何统筹）。教育局明确地段每年可微调，任何中介的口头承诺都不能替代这一步。
+    </div>
+  </section>
+
+  <!-- 07 行动清单 -->
+  <section>
+    <div class="sec-h"><span class="no">07</span><h2>行动清单：接下来 7 步</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>先回答一个分叉问题</b><p>女儿现在几年级、是否已在富都小学？老二哪一年入学？——若女儿已在读且不转学，直接回到"同小区换南向三房"；若女儿未入学或愿意接受统筹转学，继续往下。</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>打电话核地段</b><p>致电 84509135，逐一确认：华景新城 / 北丽园 / 华葆明苑 是否在 2026 年对应小学地段内，并要求查目标房号学位占用情况。</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>先看这 3 套</b><p>华景新城 96.8㎡ / 145 万（实验小学）、北丽园 110.9㎡ / 123–150 万（中心小学）、华葆明苑 117.4㎡ / 135 万（南阳里）。三套分别代表"初中确定""小学名气""电梯+低补差"。</p></div></div>
+      <div class="step"><div class="n">4</div><div><b>带实勘清单去现场</b><p>用 checklist.html 逐项打分，重点加查：楼栋是否加装电梯、是否为 40 年老楼的水电/防水、学位是否被占用、物业欠费。</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>挂牌卖鸿成</b><p>97.8㎡ 东北向三房，挂牌 128 万，底价 122 万；明确"先卖后买"，用卖房款锁定首付与资格。</p></div></div>
+      <div class="step"><div class="n">6</div><div><b>做贷款预审</b><p>按目标房源楼龄算公积金可贷年限（楼龄 + 年限 ≤ 50 年）；若补差 ≤ 20 万，优先全款或小额贷款，避免 40 年楼龄被压年限。</p></div></div>
+      <div class="step"><div class="n">7</div><div><b>合同里写死两条</b><p>① 学位未被占用，否则解约并双倍返还定金；② 业主须在过户后 30 日内配合迁出户口，逾期按日计违约金。</p></div></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    数据来源：2026 年番禺区公办小学招生计划、招生地段及条件；2026 年市桥城区初中招生方案（2026-04-30）；2026 年番禺区义务教育学校招生工作信息预告（2026-02-06）；2023 学年番禺区义务教育阶段学校办学质量综合评价公示；乐有家 / 安居客 / 房天下 / 贝壳 2026 年 12 月挂牌与成交样本。<br>
+    本页为决策参考，不构成购房或入学承诺；学校地段、学位占用与派位政策以当年番禺区教育局及市桥城区教育指导中心公布为准。
+    <div class="stamp">V1.0 · 2026-12-30 · 更优学位置换对比</div>
+  </div>
+
+</div>
+</body>
+</html>
