@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>鸿成花园 · 同小区竞品分析（2026年12月）</title>
+<title>鸿成花园 · 竞品分析与南向三房置换方案（2026年12月）</title>
 <style>
   :root{
     --paper:#FBF8F2; --ink:#3A322B; --ink2:#6E6156; --line:#E5DCCB;
@@ -30,7 +30,7 @@
   .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
   .sec-h .no{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:2px}
   .sec-h h2{font-size:24px;font-weight:700;letter-spacing:.5px}
-  .lead{color:var(--ink2);font-size:14px;margin-bottom:26px;max-width:900px}
+  .lead{color:var(--ink2);font-size:14px;margin-bottom:26px;max-width:920px}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
   .kpi .lbl{font-size:12px;color:var(--ink2);letter-spacing:.5px}
@@ -46,6 +46,8 @@
   tr:nth-child(even) td{background:#FCF9F3}
   tr.self td{background:var(--terra-s)!important;color:var(--ink)}
   tr.self td:first-child{color:var(--terra);font-weight:700}
+  tr.buy td{background:var(--sage-s)!important}
+  tr.buy td:first-child{color:#4E6547;font-weight:700}
   .pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600}
   .p-low{background:var(--sage-s);color:#4E6547}
   .p-mid{background:var(--terra-s);color:#9E5A36}
@@ -62,6 +64,8 @@
   .card li:before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--wood)}
   .notice{background:var(--terra-s);border:1px solid #EBCBB8;border-radius:10px;padding:16px 20px;font-size:13px;color:#7A4B32;line-height:1.75}
   .notice b{display:block;margin-bottom:4px;color:var(--terra)}
+  .notice.green{background:var(--sage-s);border-color:#CBDBC3;color:#4E6547}
+  .notice.green b{color:#4E6547}
   .strategy{margin-top:20px;background:var(--wood);color:#fff;border-radius:12px;padding:20px 24px;font-size:14.5px;line-height:1.85}
   .strategy b{font-weight:700}
   .steps{display:flex;flex-direction:column;gap:12px}
@@ -70,7 +74,7 @@
   .step b{color:var(--ink)}
   .step p{color:var(--ink2);font-size:12.5px;margin-top:3px}
   .barrow{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:13px}
-  .barrow .nm{width:130px;flex-shrink:0;color:var(--ink)}
+  .barrow .nm{width:140px;flex-shrink:0;color:var(--ink)}
   .barrow .track{flex:1;background:#F0EAE0;height:22px;border-radius:5px;position:relative;overflow:hidden}
   .barrow .fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:600}
   .nav{background:#4A4038;color:#fff;padding:16px 60px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-size:13px}
@@ -84,18 +88,18 @@
 <div class="page">
 
   <div class="cover">
-    <div class="kicker">MARKET COMPARATIVE ANALYSIS · 2026.12</div>
-    <h1>番禺鸿成花园 · 同小区竞品分析</h1>
-    <div class="sub">以鸿业楼 02 单元（约 79–82㎡ 两房 / 东北向 / 27 年楼龄）为标的</div>
+    <div class="kicker">MARKET ANALYSIS &amp; SWAP PLAN · 2026.12</div>
+    <h1>番禺鸿成花园 · 竞品分析与置换方案</h1>
+    <div class="sub">标的更正：鸿业楼 02 单元 · <strong>97.8㎡ 三房 / 东北向</strong> → 目标：小区内换南向三房</div>
     <div class="tags">
-      <span>市桥北板块</span><span>地铁 3 号线市桥站</span><span>1999 年建成</span>
-      <span>主力两房 78–84㎡</span><span>数据截至 2026-12-30</span>
+      <span>市桥北板块</span><span>地铁 3 号线市桥站</span><span>1999 年 / 27 年楼龄</span>
+      <span>三房 97–108㎡</span><span>数据截至 2026-12-30</span>
     </div>
     <div class="meta">
-      <div>小区参考价<b>14,129 元/㎡</b></div>
-      <div>链家参考成交<b>14,010 元/㎡</b></div>
-      <div>同户型挂牌带<b>103.8–118 万</b></div>
-      <div>两房租金回报<b>约 3.0–3.4%</b></div>
+      <div>小区挂牌参考价<b>14,129 元/㎡</b></div>
+      <div>链家真实成交样本<b>11,572–12,488 元/㎡</b></div>
+      <div>你这套预估成交<b>122–132 万</b></div>
+      <div>南向三房净补差<b>约 5–15 万</b></div>
     </div>
   </div>
 
@@ -108,63 +112,89 @@
 
   <!-- 01 -->
   <section>
-    <div class="sec-h"><span class="no">01</span><h2>核心结论</h2></div>
-    <p class="lead">一句话定位：鸿成花园是市桥北典型的<strong>「强配套 + 老楼龄 + 中低价」通勤刚需盘</strong>，价值在地铁与商圈，折价在房龄、车位与绿化，资本增值弱但现金流与自住性价比突出。</p>
+    <div class="sec-h"><span class="no">01</span><h2>口径更正与核心结论</h2></div>
+    <div class="notice" style="margin-bottom:20px">
+      <b>标的更正</b>
+      上一版误按「79–82㎡ 两房」测算，本版已按实际标的<strong>鸿业楼 02 单元 97.8㎡ 三房（东北向）</strong>全面重算。小区三房与两房的价格带、租售比和竞争格局不同，请以本版为准。
+    </div>
+    <p class="lead">一句话结论：<strong>同小区「东北向三房 → 南向三房」是一次低成本置换</strong>，不是大额加杠杆换房。下行期各朝向同步回调、南向溢价被压缩，你的面积比目标房源小 3–9㎡，两者相抵后净补差通常只需 5–15 万（含税费中介约 10–18 万）。</p>
     <div class="kpis">
-      <div class="kpi hi"><div class="lbl">同户型合理挂牌带</div><div class="val">106–118<small> 万</small></div><div class="hint">东北向 79–82㎡；快速成交 103–108 万</div></div>
-      <div class="kpi"><div class="lbl">板块内价格位置</div><div class="val">中位偏下</div><div class="hint">房天下 12 月 14,129 vs 市桥北 14,931，折价约 5.4%</div></div>
-      <div class="kpi"><div class="lbl">年内价格回落</div><div class="val">−18<small>%</small></div><div class="hint">58 口径 4 月 17,246 → 10 月 14,073</div></div>
-      <div class="kpi"><div class="lbl">静态租金回报</div><div class="val">3.2<small>%</small></div><div class="hint">108 万购置 / 2,900 元月租，高于广州平均</div></div>
+      <div class="kpi hi"><div class="lbl">卖出（97.8㎡ 东北向）</div><div class="val">122–132<small> 万</small></div><div class="hint">挂牌 132–142 万，参考链家 100.9㎡ 成交 126 万</div></div>
+      <div class="kpi"><div class="lbl">买入（南向三房）</div><div class="val">128–145<small> 万</small></div><div class="hint">挂牌 138–160 万，按真实成交折价 12–18% 谈</div></div>
+      <div class="kpi"><div class="lbl">房款净补差</div><div class="val">5–15<small> 万</small></div><div class="hint">中位约 10 万，加税费中介合计约 12–17 万</div></div>
+      <div class="kpi"><div class="lbl">置换关键动作</div><div class="val">先卖后买</div><div class="hint">先买后卖会丧失「满五唯一」免个税资格</div></div>
     </div>
     <div class="strategy">
-      <b>对你这套房的直接含义：</b>东北向两房在小区内有至少 4 套同户型直接竞争（79㎡/81.3㎡，总价 103.8–118 万）。<b>纯靠装修很难卖出溢价</b>——买家最先看的是楼层、总价与税费（满五唯一），其次是水电门窗是否已翻新。若自住，按此前的 27 年老房方案做隐蔽工程即可；若未来出售，控制在「基础翻新 + 明亮整洁」，不要按自住标准重投入。
+      <b>为什么现在适合换：</b>① 板块处于下行通道（鸿成花园年内约 −18%），卖出价与买入价同步下移，<strong>换房价差被压缩</strong>；② 小区南向三房挂牌仅 5–8 套，选择面小但并非无货；③ 广州全市不限购、商贷首付 15%、首套利率约 3.0%、公积金双人最高 200 万，交易门槛处于近年低位。<b>唯一要守住的纪律是先卖后买</b>，别为了抢房源把「满五唯一」和首套贷款资格搭进去。
     </div>
   </section>
 
   <!-- 02 -->
   <section>
-    <div class="sec-h"><span class="no">02</span><h2>标的现状与价格锚点</h2></div>
-    <p class="lead">不同平台统计口径不同（参考价 / 挂牌均价 / 参考成交均价），不能跨平台直接比较；下表并列列出，用于互相印证价格中枢。</p>
-    <table>
-      <thead><tr><th>数据来源</th><th>数值</th><th>口径</th><th>时间</th><th>备注</th></tr></thead>
-      <tbody>
-        <tr><td>房天下</td><td>14,129 元/㎡</td><td>小区参考价</td><td>2026-12</td><td>11 月 14,130，环比 +4.18%；周报挂牌 14,247</td></tr>
-        <tr><td>链家 / 贝壳</td><td>14,010 元/㎡</td><td>参考成交均价</td><td>2026-12</td><td>上月成交约 30 套，板块内成交活跃</td></tr>
-        <tr><td>安居客</td><td>13,875 元/㎡</td><td>挂牌均价</td><td>2026-12</td><td>口径偏保守</td></tr>
-        <tr><td>58 同城</td><td>14,073 元/㎡</td><td>二手均价</td><td>2026-10</td><td>环比 −1.88%，同比 −14.5%</td></tr>
-        <tr><td>幸福里</td><td>16,879 元/㎡</td><td>近 6 月成交+在售综合</td><td>2026-11</td><td>含高挂房源，明显偏高，不代表实际成交</td></tr>
-        <tr class="self"><td>市桥北板块</td><td>14,931 元/㎡</td><td>商圈挂牌均价</td><td>2026-12</td><td>房天下口径；1 月 15,938，年内 −6.3%</td></tr>
-      </tbody>
-    </table>
-    <p class="cap">价格中枢判断：实际可成交单价约 <b>12,800–14,500 元/㎡</b>（两房），精装/南向/高楼层可挂至 15,000–16,000，但去化慢。各平台小区名存在「鸿成花园 / 鸿城花园」写法差异，地址、开发商、楼栋数一致，为同一项目。</p>
+    <div class="sec-h"><span class="no">02</span><h2>价格锚点：挂牌价与真实成交价的落差</h2></div>
+    <p class="lead">这是本次置换最关键的数据。平台「小区参考价」约 14,100 元/㎡，但链家披露的 2026 年 8 月三套真实网签全部在 <strong>11,572–12,488 元/㎡</strong>，比挂牌低 12–18%。定价必须以真实成交为锚。</p>
+    <div class="two">
+      <div class="chartbox">
+        <h4 style="font-size:15px;margin-bottom:12px;color:var(--wood-d)">平台参考价（不同口径）</h4>
+        <table style="box-shadow:none">
+          <thead><tr><th>来源</th><th>数值</th><th>口径 / 时间</th></tr></thead>
+          <tbody>
+            <tr><td>房天下</td><td>14,129 元/㎡</td><td>小区参考价 · 12月</td></tr>
+            <tr><td>链家/贝壳</td><td>14,010 元/㎡</td><td>参考成交均价 · 12月</td></tr>
+            <tr><td>安居客</td><td>13,875 元/㎡</td><td>挂牌均价 · 12月</td></tr>
+            <tr><td>58 同城</td><td>14,073 元/㎡</td><td>二手均价 · 10月</td></tr>
+            <tr><td>幸福里</td><td>16,879 元/㎡</td><td>近6月综合 · 含高挂</td></tr>
+            <tr class="self"><td>市桥北板块</td><td>14,931 元/㎡</td><td>房天下 · 12月</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chartbox">
+        <h4 style="font-size:15px;margin-bottom:12px;color:var(--wood-d)">链家披露真实成交（2026-08）</h4>
+        <table style="box-shadow:none">
+          <thead><tr><th>户型</th><th>面积 / 朝向</th><th>成交价</th><th>单价</th></tr></thead>
+          <tbody>
+            <tr class="buy"><td>3室1厅</td><td>100.9㎡ / 中楼层 / 西北</td><td><b>126 万</b></td><td><b>12,488</b></td></tr>
+            <tr><td>2室2厅</td><td>82.1㎡ / 高楼层 / 西北</td><td>95 万</td><td>11,572</td></tr>
+            <tr><td>2室2厅</td><td>81.3㎡ / 中楼层 / 西北</td><td>97 万</td><td>11,932</td></tr>
+          </tbody>
+        </table>
+        <div class="cap"><b>直接对标：</b>100.9㎡ 三房西北中楼层成交 126 万。你的 97.8㎡ 东北向面积小 3.1㎡、上午有斜射光，合理成交预期 <b>122–132 万</b>；挂牌 132–142 万留议价空间。</div>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:18px">
+      <b>口径提醒</b>
+      平台小区名有「鸿成花园 / 鸿城花园」两种写法，地址、开发商与楼栋数一致，为同一项目；户数、绿化率、车位比与物业费各平台也有差异。以上成交为公开披露样本，非全量网签，成交价受楼层、朝向、装修、税费与卖方急迫度影响极大。
+    </div>
   </section>
 
   <!-- 03 -->
   <section>
-    <div class="sec-h"><span class="no">03</span><h2>同小区两房挂牌样本（最直接竞争）</h2></div>
-    <p class="lead">以下均为 78–82㎡ 两房真实挂牌样本，按总价从低到高排列。你的鸿业楼 02 单元属于东北向，重点关注标灰的东北向可比项。</p>
+    <div class="sec-h"><span class="no">03</span><h2>同小区三房挂牌样本（含南向目标池）</h2></div>
+    <p class="lead">按总价从低到高排列。<span class="pill p-low">目标</span> 为南向/东南/南北向三房，即你的换房候选；<span class="pill p-mid">自持参照</span> 为当前东北向同类参考。</p>
     <table>
-      <thead><tr><th>面积</th><th>朝向 / 楼层</th><th>总价</th><th>单价</th><th>来源</th><th>解读</th></tr></thead>
+      <thead><tr><th>面积</th><th>朝向 / 楼层</th><th>挂牌总价</th><th>单价</th><th>定位</th><th>解读</th></tr></thead>
       <tbody>
-        <tr><td>82.1㎡</td><td>南 / 高楼层</td><td>105 万</td><td>12,789</td><td>幸福里</td><td>小区最低单价，南向但压价出货</td></tr>
-        <tr><td>78.4㎡</td><td>西北 / 低楼层</td><td>103.8 万</td><td>13,239</td><td>幸福里</td><td>低总价门槛，西北向+低楼层</td></tr>
-        <tr><td>79.6㎡</td><td>北 / 高楼层</td><td>106 万</td><td>13,316</td><td>幸福里</td><td>满五唯一、电梯</td></tr>
-        <tr class="self"><td>81.3㎡</td><td>东北 / 中楼层</td><td>108 万</td><td>13,284</td><td>幸福里</td><td><b>同朝向直接可比</b></td></tr>
-        <tr class="self"><td>79㎡</td><td>东北 / 高楼层</td><td>108 万</td><td>13,670</td><td>幸福里</td><td><b>同朝向直接可比</b></td></tr>
-        <tr><td>79.6㎡</td><td>南 / 高楼层</td><td>108 万</td><td>13,567</td><td>幸福里</td><td>南向、满五唯一、电梯</td></tr>
-        <tr class="self"><td>81.3㎡</td><td>东北 / 高楼层</td><td>118 万</td><td>14,514</td><td>幸福里</td><td><b>同朝向中上价</b>，满五唯一</td></tr>
-        <tr><td>81.3㎡</td><td>南 / 低楼层</td><td>130.1 万</td><td>16,002</td><td>幸福里</td><td>南向高挂，低于此价才具竞争力</td></tr>
-        <tr><td>82.1㎡</td><td>南 / 高楼层</td><td>138 万</td><td>16,809</td><td>链家</td><td>精装满五唯一，挂高</td></tr>
-        <tr><td>79.6㎡</td><td>未标注</td><td>145 万</td><td>18,217</td><td>链家</td><td>精装挂高，明显高于小区成交中枢</td></tr>
+        <tr class="buy"><td>107.3㎡</td><td>南 / 高楼层</td><td>138 万</td><td>12,861</td><td><span class="pill p-low">目标</span></td><td><b>房东急置换，南向低挂，首选实勘</b></td></tr>
+        <tr class="buy"><td>100.9㎡</td><td>南 / 高楼层</td><td>140 万</td><td>13,875</td><td><span class="pill p-low">目标</span></td><td>南向高楼层，重点实勘采光与遮挡</td></tr>
+        <tr class="buy"><td>107.3㎡</td><td>东南 / 低楼层</td><td>143 万</td><td>13,327</td><td><span class="pill p-low">次选</span></td><td>满五唯一，东南向上午光好</td></tr>
+        <tr class="self"><td>100.9㎡</td><td>东北 / 中楼层</td><td>148 万</td><td>14,667</td><td><span class="pill p-mid">自持参照</span></td><td>与你的朝向相近，满五唯一，挂牌偏高</td></tr>
+        <tr class="buy"><td>101㎡</td><td>南 / 中楼层</td><td>150 万</td><td>14,851</td><td><span class="pill p-low">目标</span></td><td>满五，南向中楼层</td></tr>
+        <tr><td>100.9㎡</td><td>西南 / 低楼层</td><td>150 万</td><td>14,866</td><td><span class="pill p-high">备选</span></td><td>西南向有下午晒，非目标朝向</td></tr>
+        <tr class="buy"><td>102.7㎡</td><td>东南 / 低楼层</td><td>155 万</td><td>15,092</td><td><span class="pill p-low">次选</span></td><td>满五唯一，品质改善</td></tr>
+        <tr class="buy"><td>102.8㎡</td><td>南北 / 低楼层</td><td>160 万</td><td>15,565</td><td><span class="pill p-low">次选</span></td><td>南北通透、满五年，低楼层需看采光</td></tr>
+        <tr><td>97㎡</td><td>东北 / 低楼层</td><td>163 万</td><td>16,804</td><td><span class="pill p-gray">高挂</span></td><td>2025-12 老挂牌，明显脱离成交</td></tr>
+        <tr><td>96.9㎡</td><td>中楼层</td><td>172 万</td><td>17,752</td><td><span class="pill p-gray">高挂</span></td><td>链家在售，品牌房源高挂</td></tr>
+        <tr><td>107㎡</td><td>南 / 高楼层</td><td>180 万</td><td>16,822</td><td><span class="pill p-gray">高挂</span></td><td>同面积段最高挂牌，不具成交参考</td></tr>
+        <tr><td>100.9㎡</td><td>西北 / 低楼层</td><td>180 万</td><td>17,839</td><td><span class="pill p-gray">高挂</span></td><td>明显高挂</td></tr>
       </tbody>
     </table>
-    <p class="cap">样本结论：同户型（79–82㎡）挂牌密集区为 <b>103.8–118 万</b>，中位数约 <b>108 万</b>；14,500 元/㎡ 以上属于卖家预期价，不是市场接受价。链家口径存在较高挂牌，实际议价需以近 3 个月单套网签为准。</p>
+    <p class="cap">南向目标池实际只有 <b>107.3㎡南/高 138 万、100.9㎡南/高 140 万、101㎡南/中 150 万</b> 三套报价相对靠谱；加上东南/南北向共 6–7 套。按链家真实成交折价推算，<b>南向三房可谈成交区间约 128–145 万</b>，138 万急置换那套是最值得先看的一套。</p>
   </section>
 
   <!-- 04 -->
   <section>
-    <div class="sec-h"><span class="no">04</span><h2>价格走势：下行通道中的以价换量</h2></div>
-    <p class="lead">两个平台口径不同，分别呈现在左右两图，只看各自趋势方向，不做绝对值交叉比较。</p>
+    <div class="sec-h"><span class="no">04</span><h2>价格走势：下行期换房反而有利</h2></div>
+    <p class="lead">两个平台口径不同，分别呈现各自趋势方向，不做绝对值交叉比较。</p>
     <div class="two">
       <div class="chartbox">
         <svg class="chart" viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
@@ -194,7 +224,7 @@
             <text x="428" y="232">9月</text><text x="474" y="232">10月</text>
           </g>
         </svg>
-        <div class="cap">4 月见顶后 6 个月回落约 <b>18%</b>；更长周期看，2023 年 11 月为 21,792 元/㎡，三年累计回落约 <b>35%</b>。</div>
+        <div class="cap">4 月见顶后 6 个月回落约 <b>18%</b>；2023 年 11 月为 21,792，三年累计约 −35%。</div>
       </div>
       <div class="chartbox">
         <svg class="chart" viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
@@ -223,158 +253,152 @@
             <text x="474" y="232">12月</text>
           </g>
         </svg>
-        <div class="cap">板块全年单边小幅下行（<b>−6.3%</b>），12 月加速；鸿成花园跌幅大于板块，说明老楼龄资产在下行期折价扩大。</div>
+        <div class="cap">板块全年 −6.3%，鸿成花园跌幅大于板块，老楼龄资产在下行期折价扩大，但同小区内部换房不受此影响。</div>
       </div>
     </div>
   </section>
 
   <!-- 05 -->
   <section>
-    <div class="sec-h"><span class="no">05</span><h2>竞品矩阵：市桥北 / 市桥板块横向对比</h2></div>
-    <p class="lead">按「与鸿成花园的竞争关系」分三档。标 <span class="pill p-mid">直接</span> 的是买家最容易拿来比价的替代盘。</p>
+    <div class="sec-h"><span class="no">05</span><h2>板块竞品矩阵（三房视角）</h2></div>
+    <p class="lead">若只考虑本小区置换，可跳过本节；下面是万一你想跨小区换南向三房时的参照。</p>
     <table>
-      <thead><tr><th>小区</th><th>档位</th><th>竣工 / 楼龄</th><th>挂牌或参考价</th><th>实际成交参考</th><th>电梯 / 户型</th><th>核心优势</th><th>核心短板</th></tr></thead>
+      <thead><tr><th>小区</th><th>档位</th><th>竣工 / 楼龄</th><th>挂牌或参考价</th><th>披露成交</th><th>电梯 / 户型</th><th>优势</th><th>短板</th></tr></thead>
       <tbody>
-        <tr class="self"><td>鸿成花园（标的）</td><td><span class="pill p-mid">标的</span></td><td>1999 / 27年</td><td>14,129</td><td>14,010（链家）</td><td>电梯 / 78–108㎡</td><td>地铁 500–800m、汽车站、钻汇/易发商圈</td><td>车位 1:0.3、绿化 20%、梯户比 2梯6户</td></tr>
-        <tr><td>富华花园</td><td><span class="pill p-mid">直接</span></td><td>2000 / 26年</td><td>13,018</td><td>—</td><td>电梯 / 2–3房</td><td>地铁 B 口、百越广场对面、绿化 37%、物业费 0.81</td><td>物业管理与维护一般，学位与户型需核</td></tr>
-        <tr><td>禺秀园</td><td><span class="pill p-mid">直接</span></td><td>1998 / 28年</td><td>12,187–13,032</td><td>13,032（上月约33套）</td><td>多数楼梯 / 76–130㎡</td><td>价格低 5–15%、绿化 33%、成熟配套、成交活跃</td><td>多数无电梯、69栋户型杂、外墙旧、停车紧张</td></tr>
-        <tr><td>星海园</td><td><span class="pill p-mid">直接</span></td><td>1994 / 32年</td><td>10,005–14,442</td><td>12,124（贝壳）</td><td>部分楼梯 / 58–97㎡</td><td>星海公园旁、一梯两户南北对流、总价低</td><td>楼龄更老、加装电梯协商中</td></tr>
-        <tr><td>怡乐园</td><td><span class="pill p-mid">直接</span></td><td>2003 / 23年</td><td>12,700</td><td>—</td><td>部分加装电梯 / 74㎡起</td><td>楼龄略新、总价低、同比 −11.4%</td><td>仅少数楼栋加装电梯、社区管理弱</td></tr>
-        <tr><td>康泰花园</td><td><span class="pill p-mid">直接</span></td><td>1999 / 27年</td><td>15,810–16,600</td><td>—</td><td>小高层电梯 / 84–133㎡</td><td>同楼龄但总价段更高、户数少（296户）</td><td>车位地上为主、乱停</td></tr>
-        <tr><td>柏丽甜果公馆</td><td><span class="pill p-gray">异质</span></td><td>2013 / 13年</td><td>9,500</td><td>—</td><td>电梯 / 55–83㎡</td><td>板块内最便宜、楼龄新</td><td><b>40年产权公寓、商水商电</b>，不可与住宅直接比价</td></tr>
-        <tr><td>裕福花园</td><td><span class="pill p-low">改善</span></td><td>2003 / 23年</td><td>16,496–21,788</td><td>—</td><td>电梯+部分楼梯 / 87–122㎡</td><td>绿化 37%、泳池会所、车位 1:1.2</td><td>离地铁约 900m、在售少、价格分歧大</td></tr>
-        <tr><td>绿茵庭园</td><td><span class="pill p-low">改善</span></td><td>2001 / 25年</td><td>22,079</td><td>—</td><td>电梯 / 131–133㎡大三房</td><td>地铁口 50m、园林泳池</td><td>总价 260 万起、同比跌约 20%</td></tr>
-        <tr><td>温馨里</td><td><span class="pill p-high">次新</span></td><td>2014 / 12年</td><td>20,622–23,644</td><td><b>16,616–16,672</b>（26年10月2套）</td><td>电梯小高层 / 68–88㎡</td><td>楼龄新、人车分流、精装、地铁北约 600m</td><td>挂牌高于成交约 20–25%、仅 240 户、车位紧</td></tr>
-        <tr><td>星誉花园</td><td><span class="pill p-high">次新</span></td><td>2016 / 10年</td><td>23,135–25,437</td><td><b>16,483–19,654</b>（26年4笔）</td><td>电梯 / 72–123㎡</td><td>楼龄新、车位 1:1、人车分流</td><td>挂牌溢价大、位置靠新光快线</td></tr>
-        <tr><td>璞悦台</td><td><span class="pill p-high">次新</span></td><td>约2022 / 4年</td><td>22,735</td><td><b>18,253</b>（26年1月129㎡）</td><td>电梯板楼 / 103–128㎡</td><td>次新、时代物业、绿化 46.8%、地铁口</td><td>总价 300 万+、与鸿成不在同一预算池</td></tr>
+        <tr class="self"><td>鸿成花园（标的）</td><td><span class="pill p-mid">标的</span></td><td>1999 / 27年</td><td>14,129</td><td>12,488（100.9㎡三房）</td><td>电梯 / 78–108㎡</td><td>地铁 500–800m、汽车站、钻汇/易发商圈</td><td>车位 1:0.3、绿化 20%、2梯6户</td></tr>
+        <tr><td>富华花园</td><td><span class="pill p-mid">直接</span></td><td>2000 / 26年</td><td>13,018</td><td>—</td><td>电梯 / 2–3房</td><td>地铁 B 口、百越对面、绿化 37%</td><td>物业维护一般</td></tr>
+        <tr><td>禺秀园</td><td><span class="pill p-mid">直接</span></td><td>1998 / 28年</td><td>12,187–13,032</td><td>13,032（约33套/月）</td><td>多数楼梯 / 76–130㎡</td><td>价格低 5–15%、成交活跃</td><td>多数无电梯、外墙旧、停车紧张</td></tr>
+        <tr><td>星海园</td><td><span class="pill p-mid">直接</span></td><td>1994 / 32年</td><td>10,005–14,442</td><td>12,124</td><td>部分楼梯 / 58–97㎡</td><td>星海公园旁、一梯两户</td><td>楼龄更老、加装电梯协商中</td></tr>
+        <tr><td>怡乐园</td><td><span class="pill p-mid">直接</span></td><td>2003 / 23年</td><td>12,700</td><td>—</td><td>部分加装电梯</td><td>楼龄略新、总价低</td><td>加装电梯比例低、管理弱</td></tr>
+        <tr><td>裕福花园</td><td><span class="pill p-low">改善</span></td><td>2003 / 23年</td><td>16,496–21,788</td><td>—</td><td>电梯 / 87–122㎡</td><td>绿化 37%、泳池会所、车位 1:1.2</td><td>离地铁约 900m、在售少</td></tr>
+        <tr><td>绿茵庭园</td><td><span class="pill p-low">改善</span></td><td>2001 / 25年</td><td>22,079</td><td>—</td><td>电梯 / 131–133㎡</td><td>地铁口 50m、园林泳池</td><td>总价 260 万+</td></tr>
+        <tr><td>温馨里</td><td><span class="pill p-high">次新</span></td><td>2014 / 12年</td><td>20,622–23,644</td><td>16,616–16,672</td><td>小高层电梯 / 68–88㎡</td><td>楼龄新、人车分流</td><td>挂牌高于成交约 20%、无大三房</td></tr>
+        <tr><td>星誉花园</td><td><span class="pill p-high">次新</span></td><td>2016 / 10年</td><td>23,135–25,437</td><td>16,483–19,654</td><td>电梯 / 72–123㎡</td><td>楼龄新、车位 1:1</td><td>挂牌溢价大、总价高</td></tr>
+        <tr><td>璞悦台</td><td><span class="pill p-high">次新</span></td><td>约2022 / 4年</td><td>22,735</td><td>18,253</td><td>电梯板楼 / 103–128㎡</td><td>次新、绿化 46.8%</td><td>总价 250–300 万+</td></tr>
       </tbody>
     </table>
-    <p class="cap">注：盛恒家园（2013–2016）部分平台归入「市桥北」，实际地址为石碁亚运大道 903 号，属石碁板块，本表不纳入直接对比。</p>
+    <p class="cap">跨小区换南向三房，最现实的是富华花园、裕福花园（总价约 145–190 万），但会多承担 5–40 万价差与重新适应物业/学位的成本；<strong>同小区内置换的综合成本更低、风险更小</strong>。</p>
   </section>
 
   <!-- 06 -->
   <section>
-    <div class="sec-h"><span class="no">06</span><h2>价格 × 楼龄定位图</h2></div>
-    <p class="lead">实心点为挂牌 / 参考价，空心点为已披露的真实成交价。次新盘的「实心高、空心低」落差，是本板块当前最值得警惕的定价信号。</p>
-    <div class="chartbox">
-      <svg class="chart" viewBox="0 0 1000 380" xmlns="http://www.w3.org/2000/svg">
-        <rect x="60" y="20" width="900" height="300" fill="#FCF9F3" stroke="#E5DCCB"/>
-        <g stroke="#E5DCCB" stroke-dasharray="3,4">
-          <line x1="60" y1="80" x2="960" y2="80"/>
-          <line x1="60" y1="140" x2="960" y2="140"/>
-          <line x1="60" y1="200" x2="960" y2="200"/>
-          <line x1="60" y1="260" x2="960" y2="260"/>
-        </g>
-        <g font-size="11" fill="#6E6156">
-          <text x="20" y="24">25k</text><text x="20" y="84">22k</text>
-          <text x="20" y="144">19k</text><text x="20" y="204">16k</text>
-          <text x="20" y="264">13k</text><text x="20" y="324">10k</text>
-        </g>
-        <g font-size="11" fill="#6E6156" text-anchor="middle">
-          <text x="110" y="346">32年</text><text x="260" y="346">28年</text>
-          <text x="410" y="346">24年</text><text x="560" y="346">20年</text>
-          <text x="710" y="346">16年</text><text x="860" y="346">12年</text>
-          <text x="510" y="370" font-size="12" fill="#3A322B" font-weight="600">楼龄（年）→</text>
-        </g>
-        <!-- 板块中位线 14,931 -> y=221.4 -->
-        <line x1="60" y1="221" x2="960" y2="221" stroke="#B08D5E" stroke-width="1.5" stroke-dasharray="6,4"/>
-        <text x="950" y="215" font-size="11" fill="#8A6C43" text-anchor="end">市桥北板块 14,931</text>
-
-        <!-- 统一映射：x = 110 + (32-楼龄)*37.5；y = 20 + (25-单价k)*20 -->
-        <!-- 星海园 32年 12,124 -->
-        <circle cx="110" cy="277.5" r="6" fill="#6E8B99"/><text x="122" y="281" font-size="11" fill="#3A322B">星海园 12.1k</text>
-        <!-- 禺秀园 28年 12,301 / 成交 13,032 -->
-        <circle cx="260" cy="274" r="6" fill="#6E8B99"/><circle cx="260" cy="259.4" r="6" fill="#fff" stroke="#6E8B99" stroke-width="2"/>
-        <text x="272" y="294" font-size="11" fill="#3A322B">禺秀园 12.3k / 成交13.0k</text>
-        <!-- 鸿成花园 27年 14,129 / 成交 14,010 -->
-        <circle cx="297.5" cy="237.4" r="9" fill="#C0724A" stroke="#fff" stroke-width="2"/>
-        <circle cx="297.5" cy="239.8" r="5" fill="#fff" stroke="#C0724A" stroke-width="2"/>
-        <text x="312" y="222" font-size="12" font-weight="700" fill="#C0724A">鸿成花园 14.1k（标的）</text>
-        <!-- 富华花园 26年 13,018 -->
-        <circle cx="335" cy="259.6" r="6" fill="#7E9079"/><text x="347" y="280" font-size="11" fill="#3A322B">富华花园 13.0k</text>
-        <!-- 绿茵庭园 25年 22,079 -->
-        <circle cx="372.5" cy="78.4" r="6" fill="#6E8B99"/><text x="385" y="82" font-size="11" fill="#3A322B">绿茵庭园 22.1k</text>
-        <!-- 裕福花园 23年 16,496 -->
-        <circle cx="447.5" cy="190.1" r="6" fill="#6E8B99"/><text x="460" y="194" font-size="11" fill="#3A322B">裕福花园 16.5k</text>
-        <!-- 怡乐园 23年 12,700 -->
-        <circle cx="447.5" cy="266" r="6" fill="#7E9079"/><text x="460" y="290" font-size="11" fill="#3A322B">怡乐园 12.7k</text>
-        <!-- 温馨里 12年 20,622 / 成交 16,644 -->
-        <circle cx="860" cy="107.6" r="6" fill="#B08D5E"/><circle cx="860" cy="187.1" r="6" fill="#fff" stroke="#B08D5E" stroke-width="2"/>
-        <line x1="860" y1="113.6" x2="860" y2="181.1" stroke="#B08D5E" stroke-dasharray="2,3"/>
-        <text x="872" y="104" font-size="11" fill="#3A322B">温馨里 20.6k</text>
-        <text x="872" y="191" font-size="11" fill="#8A6C43">成交 16.6k</text>
-        <!-- 星誉花园 10年 23,135 / 成交区间 16,483–19,654 -->
-        <circle cx="935" cy="57.3" r="6" fill="#B08D5E"/>
-        <line x1="935" y1="127" x2="935" y2="190" stroke="#B08D5E" stroke-width="2"/>
-        <circle cx="935" cy="158.5" r="6" fill="#fff" stroke="#B08D5E" stroke-width="2"/>
-        <text x="925" y="54" font-size="11" fill="#3A322B" text-anchor="end">星誉 23.1k</text>
-        <text x="925" y="176" font-size="11" fill="#8A6C43" text-anchor="end">成交 16.5–19.7k</text>
-        <!-- 柏丽甜果 13年 9,500（40年公寓，异质） -->
-        <circle cx="822.5" cy="330" r="5" fill="#B5ABA0"/><text x="700" y="344" font-size="10" fill="#8A8178">柏丽甜果 9.5k（40年公寓，异质）</text>
-      </svg>
-      <div class="cap">读图：<b>同楼龄段（23–28 年）单价跨度达 12.1k–22.1k</b>，差异来自地段（地铁距离）、园林、户型面积与物业管理。鸿成花园处在「老楼龄中段」，靠地铁与商圈站住价格，但没有园林和车位支撑向上突破。</div>
+    <div class="sec-h"><span class="no">06</span><h2>三房租售比与持有成本</h2></div>
+    <p class="lead">三房租金比两房高，但总价也高，租金回报率反而略低。</p>
+    <div class="two">
+      <div class="card">
+        <h4>三房租金样本（公开挂牌）</h4>
+        <ul>
+          <li>107.3㎡ / 东南 / 精装：3,200 元/月（幸福里）</li>
+          <li>107㎡ / 南北通透 / 20层翻新：3,200 元/月（业主直租）</li>
+          <li>102.7㎡ / 南向 / 3室1厅：3,000 元/月（链家）</li>
+          <li>81㎡ / 南向 / 精装修三房：3,200 元/月（安居客）</li>
+          <li>推算 97.8㎡ 东北向三房：约 2,800–3,100 元/月</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>回报率测算（买南向三房后）</h4>
+        <ul>
+          <li>买入 138 万 + 月租 3,200 元 → 静态回报 <b>2.78%</b></li>
+          <li>买入 145 万 + 月租 3,200 元 → 静态回报 <b>2.65%</b></li>
+          <li>持有成本：物业费 1.5–1.95 元/㎡·月（约 150–210 元/月）</li>
+          <li>车位：地面 200 / 地下 250–350 元/月，车位比 1:0.3–0.4 紧张</li>
+          <li>对比：两房回报约 3.2%，三房现金流略弱但居住舒适度高</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- 07 -->
   <section>
-    <div class="sec-h"><span class="no">07</span><h2>租售比：被低估的现金流优势</h2></div>
-    <p class="lead">鸿成花园两房租赁需求稳定（地铁、汽车站、商圈 + 大量上班族与陪读家庭），79–81㎡ 整租挂牌集中在 2,600–3,100 元/月。</p>
-    <div class="two">
-      <div class="card">
-        <h4>租金样本（79–81㎡ 两房）</h4>
-        <ul>
-          <li>79㎡ / 6楼 / 精装全配：2,700 元/月（业主直租）</li>
-          <li>80㎡ / 15楼 / 北欧简约：2,600 元/月（转租）</li>
-          <li>81.3㎡ / 低层 / 精装朝南：2,800 元/月</li>
-          <li>79–81㎡ / 中高层 / 精装：3,100 元/月（幸福里）</li>
-          <li>81.3㎡ / 南向：2,800 元/月（链家）</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h4>回报率测算（以中位值为准）</h4>
-        <ul>
-          <li>购置价 108 万 + 月租 2,900 元 → 年租金 3.48 万</li>
-          <li><b>静态租金回报率 ≈ 3.22%</b>，静态回本约 31 年</li>
-          <li>保守情形 105 万 / 2,700 元 → <b>3.09%</b></li>
-          <li>乐观情形 118 万 / 3,100 元 → <b>3.15%</b></li>
-          <li>对比：广州二手住宅平均租售比约 2% 上下，本盘现金流明显占优</li>
-        </ul>
-      </div>
-    </div>
-    <div class="notice" style="margin-top:18px">
-      <b>这说明了什么</b>
-      高租售比是「房价已充分回调 + 租金坚挺」的结果，意味着<strong>继续大幅下杀的空间相对有限</strong>，但也说明市场不给成长性溢价——它更适合自住或收租，不适合博短期升值。物业费 1.5 元/㎡·月（约 120 元/月）、停车费地面 200 / 地下 250 元/月（幸福里口径 350 元/月）需计入持有成本；空置期按每年 1 个月计，实际净回报约 2.8–2.9%。
+    <div class="sec-h"><span class="no">07</span><h2>挂牌 vs 成交落差（本盘自身也适用）</h2></div>
+    <p class="lead">不只是次新盘虚高，鸿成花园自身的真实成交也明显低于挂牌参考价。</p>
+    <div class="chartbox">
+      <div class="barrow"><div class="nm">鸿成 · 挂牌参考</div><div class="track"><div class="fill" style="width:90%;background:#B08D5E">14,129</div></div></div>
+      <div class="barrow"><div class="nm">鸿成 · 链家三房成交</div><div class="track"><div class="fill" style="width:79.5%;background:#C0724A">12,488（−11.6%）</div></div></div>
+      <div class="barrow"><div class="nm">温馨里 · 挂牌</div><div class="track"><div class="fill" style="width:92%;background:#B08D5E">20,622</div></div></div>
+      <div class="barrow"><div class="nm">温馨里 · 成交</div><div class="track"><div class="fill" style="width:74%;background:#6E8B99">16,644（−19%）</div></div></div>
+      <div class="barrow"><div class="nm">星誉花园 · 挂牌</div><div class="track"><div class="fill" style="width:100%;background:#B08D5E">23,135</div></div></div>
+      <div class="barrow"><div class="nm">星誉花园 · 成交</div><div class="track"><div class="fill" style="width:80%;background:#6E8B99">16,483–19,654（−15~29%）</div></div></div>
+      <div class="cap"><b>双向含义：</b>卖旧时不要按平台 14,129 死守，按 12,500–13,500 定价才卖得动；买南向时也不要按挂牌 150–160 万接盘，以 12,800–13,800 元/㎡ 出价更接近真实价值。</div>
     </div>
   </section>
 
-  <!-- 08 -->
+  <!-- 08 核心新增 -->
   <section>
-    <div class="sec-h"><span class="no">08</span><h2>挂牌价与成交价的落差（定价警示）</h2></div>
-    <p class="lead">市桥北次新盘 2026 年已披露的真实成交，普遍比挂牌参考价低 15–25%。这说明当前平台「小区均价」对卖家的误导性很强。</p>
-    <div class="chartbox">
-      <div class="barrow"><div class="nm">温馨里 挂牌</div><div class="track"><div class="fill" style="width:92%;background:#B08D5E">20,622</div></div></div>
-      <div class="barrow"><div class="nm">温馨里 成交</div><div class="track"><div class="fill" style="width:74%;background:#6E8B99">16,644（−19%）</div></div></div>
-      <div class="barrow"><div class="nm">星誉花园 挂牌</div><div class="track"><div class="fill" style="width:100%;background:#B08D5E">23,135</div></div></div>
-      <div class="barrow"><div class="nm">星誉花园 成交</div><div class="track"><div class="fill" style="width:80%;background:#6E8B99">16,483–19,654（−15~29%）</div></div></div>
-      <div class="barrow"><div class="nm">璞悦台 挂牌</div><div class="track"><div class="fill" style="width:98%;background:#B08D5E">22,735</div></div></div>
-      <div class="barrow"><div class="nm">璞悦台 成交</div><div class="track"><div class="fill" style="width:79%;background:#6E8B99">18,253（−20%）</div></div></div>
-      <div class="cap">反观鸿成花园：挂牌 14,129 与链家参考成交 14,010 仅差 <b>0.8%</b>。老盘报价已贴近成交，议价空间比次新盘小，但也意味着<strong>没有靠「标低价」抢跑的余地</strong>，竞争要靠楼层、税费和房屋状态。</div>
+    <div class="sec-h"><span class="no">08</span><h2>南向三房置换 · 如何操作</h2></div>
+    <p class="lead">同小区置换的核心不是「凑钱」，而是把<strong>顺序、税费资格、贷款年限</strong>三件事排对。</p>
+
+    <h4 style="font-size:16px;color:var(--wood-d);margin:8px 0 12px">① 资金测算（中位情形）</h4>
+    <table>
+      <thead><tr><th>项目</th><th>金额</th><th>依据 / 说明</th></tr></thead>
+      <tbody>
+        <tr class="self"><td>卖出 97.8㎡ 东北向</td><td>约 128 万</td><td>挂牌 132–142 万留议价；参考 100.9㎡ 西北成交 126 万</td></tr>
+        <tr class="buy"><td>买入南向三房 100.9–107.3㎡</td><td>约 138 万</td><td>挂牌 138–150 万，按真实成交折价谈至 128–145 万</td></tr>
+        <tr><td><b>房款净补差</b></td><td><b>约 +10 万</b></td><td>保守区间 5–15 万；若卖 132 / 买 135 仅差 3 万</td></tr>
+        <tr><td>卖方税费</td><td>0 元（满五唯一）</td><td>满 2 年免增值税；满五唯一免个税。否则个税约 1% ≈ 1.3 万</td></tr>
+        <tr><td>买方契税</td><td>约 1.38 万</td><td>≤140㎡ 首套/二套均 1%（2024-12 起），登记费 80 元</td></tr>
+        <tr><td>中介费</td><td>约 1–2.5 万</td><td>同小区同一中介可谈双边打包折扣</td></tr>
+        <tr><td><b>现金准备（不含装修）</b></td><td><b>约 12–17 万</b></td><td>若旧房有按揭，走「带押过户」无需过桥清偿</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="font-size:16px;color:var(--wood-d);margin:26px 0 12px">② 顺序选择：必须「先卖后买」</h4>
+    <div class="notice" style="margin-bottom:16px">
+      <b>为什么不能先买后卖</b>
+      「满五唯一」按<strong>出售时名下是否唯一住房</strong>认定。若先买下南向三房再卖旧房，卖旧时名下有两套 → <strong>丧失免个税资格</strong>，多交约 1% 个税（约 1.3 万）；同时公积金贷款在家庭 2 套及以上时停贷，商贷利率也从首套约 3.0% 升至二套约 3.1%。为抢一套房付出这些代价不划算。
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>先以买家身份实勘 2–3 套南向房，摸清底价</b><p>重点看 107.3㎡南/高 138 万、100.9㎡南/高 140 万、101㎡南/中 150 万三套。核对楼层遮挡、是否临大北路噪音、阳台斜角、学位是否被占用、业主是否满五唯一与急迫度，拿到 1–2 套可成交底价与有效期。</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>核查自身产权与税费资格</b><p>调取房产证、购房发票/契税完税证明，确认是否满五唯一、是否有未结清按揭、户口与学位占用情况；查链家/贝壳近 3 个月同小区三房网签价，锁定自己的成交底价（建议 128–132 万）。</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>挂牌卖旧，约定 2–3 个月交房缓冲</b><p>97.8㎡ 东北向挂 132–142 万，主推满五唯一、电梯、楼层与已完成的隐蔽工程（若有改造凭证）；在买卖合同里约定较长交房期或回租，避免搬两次家、也避免中间租房成本（同小区三房月租约 3,000 元）。</p></div></div>
+      <div class="step"><div class="n">4</div><div><b>旧房过户完成后再网签买入</b><p>先完成旧房缴税、过户、名下无房，再与新卖家签约买入 → 锁定首套契税 1%、首套商贷约 3.0% 或公积金首套 2.6%。若旧房有贷款，申请「带押过户」（新旧抵押权三合一或分阶段），省掉过桥资金。</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>谈价、过户与交接</b><p>买入出价锚 12,800–13,800 元/㎡，从挂牌价下谈 10–15%；签约前查产权查封/抵押、做资金监管；交割时结清水电燃气物业费、确认户口迁出与学位未占用。</p></div></div>
+    </div>
+
+    <h4 style="font-size:16px;color:var(--wood-d);margin:26px 0 12px">③ 贷款与政策红线（2026 年广州）</h4>
+    <div class="two">
+      <div class="card">
+        <h4>可用政策</h4>
+        <ul>
+          <li>广州全市不限购、不限售，商贷最低首付 15%，首套主流约 3.0%（LPR-50BP）</li>
+          <li>公积金首套 2.6%、二套 3.075%；单人最高 100 万、双人 200 万，符合条件最高 360 万</li>
+          <li>契税 ≤140㎡ 首套/二套均 1%；满 2 年免增值税；满五唯一免个税</li>
+          <li>「带押过户」支持抵押期间直接转让，无需先结清旧贷</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>必须注意的限制</h4>
+        <ul>
+          <li><b>房龄约束贷款年限</b>：公积金贷款期限 + 楼龄 ≤ 50 年 → 27 年楼龄最长仅 <b>23 年</b>；商贷也受银行逐笔审批的楼龄限制</li>
+          <li><b>「穗八条」3 万卖旧买新补贴仅限购买新建商品住宅</b>，本次二手换二手不适用，别把它算进预算</li>
+          <li>公积金二套及以上停贷，且「卖一买一」核减套数需按政策认定，顺序错了可能批不下来</li>
+          <li>评估价通常低于成交价，可贷额度按成交价与评估价孰低计算</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice green" style="margin-top:18px">
+      <b>最省事的变体：不贷款或以短贷完成</b>
+      净补差仅 5–15 万，如果自有资金能覆盖，可直接全款补差，完全绕开 27 年楼龄对贷款年限的约束，也省去评估、抵押与按揭审批时间，整个置换周期可压到 2–3 个月。这是本小区内部置换相比跨小区换房最大的优势。
     </div>
   </section>
 
   <!-- 09 -->
   <section>
-    <div class="sec-h"><span class="no">09</span><h2>鸿业楼 02 单元 · 可执行建议</h2></div>
-    <p class="lead">结合此前完成的 27 年楼龄适配与东北向采光分析，按三种目标给出动作清单。</p>
-    <div class="steps">
-      <div class="step"><div class="n">A</div><div><b>若自住（五口人 + 在家办公）</b><p>优先把预算砸在隐蔽工程：水电全换（PPR 打压 + 铜线分回路 + 办公位独立回路）、厨卫阳台防水闭水、老推拉门密封与挡水条、墙面铲至水泥层挂网防裂。这四项直接关系安全与回南天舒适度。东北向白天亮度有限，用高明度米白/浅木 + 3500–4000K 分层轨道补光，不做满吊。<strong>软装与定制柜控制在总预算 35% 以内</strong>——老房翻新投入在二手转售时通常只能回收 30–50%。</p></div></div>
-      <div class="step"><div class="n">B</div><div><b>若出租</b><p>按小区行情 79–81㎡ 精装两房月租 2,800–3,100 元。做到「安全 + 明亮 + 家电齐全」即可：水电门窗修好、墙面刷白、led 照明补齐、空调/洗衣机/冰箱/热水器配齐，投入约 3–5 万即可支撑 2,900–3,100 元租金，净回报约 3%。注意租客占比偏高是小区现状，需做好门禁与家电损耗预案。</p></div></div>
-      <div class="step"><div class="n">C</div><div><b>若未来出售</b><p>对标东北向同户型：挂牌 <b>108–118 万</b>（13,284–14,514 元/㎡），若急于成交挂 <b>103–108 万</b>。先核实是否「满五唯一」（决定税费与买家实际成本），再做深度保洁、补墙、灯光提亮与必要门窗五金更换，<strong>不建议做全屋整装</strong>。若已按自住标准翻新，可在 118–125 万试水，但要接受更长成交周期。</p></div></div>
-      <div class="step"><div class="n">D</div><div><b>决策前必须核实的两件事</b><p>① 查链家/贝壳近 3 个月本小区 78–82㎡ 单套<strong>网签成交价</strong>，不要用平台小区均价定价；② 核对鸿业楼 02 单元具体楼层、是否临大北路/桥兴大道噪音面、电梯与物业费欠缴情况，以及对应学位（富都小学等）当年招生政策。</p></div></div>
-    </div>
+    <div class="sec-h"><span class="no">09</span><h2>风险清单与行动核对表</h2></div>
+    <table>
+      <thead><tr><th>风险</th><th>具体表现</th><th>应对动作</th></tr></thead>
+      <tbody>
+        <tr><td>顺序错误</td><td>先买后卖丧失满五唯一（约 1.3 万个税）、公积金停贷、二套利率</td><td>旧房先过户，再网签新房；卖房合同留交房缓冲</td></tr>
+        <tr><td>南向溢价误判</td><td>「南向」挂牌 138–180 万跨度极大，部分高挂或低楼层被遮挡</td><td>只看 138/140/150 万三套真实采光，用链家成交 12,488 反推上限</td></tr>
+        <tr><td>踏空与急售</td><td>先卖后买期间目标房源被买走，或被迫高价接盘</td><td>先摸清 2–3 套底价与业主意向，保留备选；下行期不必追价</td></tr>
+        <tr><td>贷款年限缩水</td><td>27 年楼龄 + 公积金 ≤50 年 → 最长 23 年，月供升高</td><td>优先自有资金补差；如需贷款先找 2–3 家银行预审批</td></tr>
+        <tr><td>老房隐蔽工程重复投入</td><td>换入的南向三房同为 1999 年建，水电、防水、门窗同样老化</td><td>买入价中预留 8–15 万翻新预算；旧房只做基础整理，不做整装</td></tr>
+        <tr><td>学位与户口</td><td>学位可能被前业主占用，影响两个孩子入学</td><td>签约前查当年招生政策与学位占用记录，合同写明迁户与违约责任</td></tr>
+      </tbody>
+    </table>
     <div class="strategy">
-      <b>综合判断：</b>这是一套<strong>「自住划算、收租稳健、升值别指望」</strong>的房子。在同小区 39 套在售、同户型至少 4 套直接竞争的格局下，与其纠结装修溢价，不如先把 27 年楼龄的隐蔽工程做扎实——既是自住安全底线，也是未来转手时最容易验证的加分项。
+      <b>执行顺序一句话：</b>先看南向三房底价 → 核自己满五唯一 → 挂 132–142 万卖旧（底价 128–132）→ 旧房过户后按 128–145 万买入南向 → 带押过户/资金监管交割 → 新房按 27 年楼龄标准一次做好水电防水门窗。<strong>整个置换现金成本约 12–17 万 + 翻新 8–15 万</strong>，不依赖高杠杆。
     </div>
   </section>
 
@@ -382,11 +406,11 @@
   <section>
     <div class="notice">
       <b>数据来源与风险声明</b>
-      价格数据来自房天下、安居客、58 同城、链家/贝壳、幸福里等公开平台，采集时间 2026 年 12 月下旬，以挂牌价、平台参考价与部分披露成交价为主，<strong>并非网签成交全量数据</strong>。各平台统计口径、小区名称写法（鸿成花园/鸿城花园）、户数、绿化率与车位比存在差异，本页已尽量分列标注、避免跨口径直接比较。同一套房因楼层、朝向、装修、满五唯一与税费差异，实际价格浮动可达 20–30%。市桥北板块 2026 年处于下行通道，政策、利率与学位划片变化均可能影响价格。本分析仅供自住与交易决策参考，不构成投资或买卖建议；实际定价请以现场看房、近 3 个月真实网签与专业评估为准。
+      价格与政策数据来自房天下、安居客、58 同城、链家/贝壳、幸福里及广州市政府门户网站（穗府办函〔2026〕19 号）、广州市规划和自然资源局带押过户指引、财政部/税务总局公告，采集于 2026 年 12 月下旬。房价以公开挂牌、平台参考价与部分披露成交样本为主，<strong>非网签全量</strong>；各平台口径、小区名写法与统计范围存在差异。同一套房因楼层、朝向、装修、满五唯一与税费差异，价格浮动可达 20–30%。税费与贷款资格以不动产登记中心、税务机关及贷款银行最终核定为准；学位以教育局当年政策为准。本分析仅供自住与置换决策参考，不构成投资或买卖建议。
     </div>
   </section>
 
-  <div class="foot">鸿成花园鸿业楼 02 单元 · 竞品分析 · V1.0 · 2026-12-30</div>
+  <div class="foot">鸿成花园鸿业楼 02 单元 · 竞品分析与南向三房置换方案 · V2.0 · 2026-12-30</div>
 </div>
 </body>
 </html>
