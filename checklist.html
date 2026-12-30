@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#8A6C43">
+<title>鸿成花园 · 南向三房实勘清单（2026-12）</title>
+<style>
+  :root{
+    --paper:#FBF8F2; --ink:#3A322B; --ink2:#6E6156; --line:#E5DCCB;
+    --wood:#B08D5E; --wood-d:#8A6C43; --terra:#C0724A; --terra-s:#F6E7DE;
+    --sage:#7E9079; --sage-s:#E8EFE5; --blue:#6E8B99; --blue-s:#E5EEF2;
+    --card:#FFFFFF; --shadow:0 4px 18px rgba(90,70,45,.07);
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:#EFE9DE;font-family:var(--font);color:var(--ink);line-height:1.62;-webkit-font-smoothing:antialiased;font-size:15px}
+  .page{max-width:760px;margin:0 auto;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.08);padding-bottom:48px}
+
+  /* cover */
+  .cover{background:linear-gradient(135deg,#8A6C43,#B08D5E);color:#fff;padding:30px 22px 24px;position:relative;overflow:hidden}
+  .cover:after{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+  .cover:before{content:"";position:absolute;right:30px;bottom:-30px;width:140px;height:140px;border:1px solid rgba(255,255,255,.2);border-radius:50%}
+  .kicker{font-size:11px;letter-spacing:2.5px;opacity:.85;margin-bottom:8px}
+  .cover h1{font-size:25px;font-weight:700;letter-spacing:.5px;line-height:1.32}
+  .cover .sub{font-size:13px;opacity:.93;margin-top:8px}
+  .tags{margin-top:16px;display:flex;gap:7px;flex-wrap:wrap;position:relative;z-index:2}
+  .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 11px;border-radius:20px;font-size:12px}
+
+  /* toolbar */
+  .bar{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bar .count{font-size:12px;color:var(--ink2);margin-right:auto}
+  .bar .count b{color:var(--terra);font-size:14px}
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:12px;padding:5px 11px;border-radius:16px;font-family:var(--font);cursor:pointer}
+  .btn:active{background:var(--sage-s)}
+
+  section{padding:22px 18px;border-bottom:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
+  .sec-h .no{font-size:11px;color:var(--terra);font-weight:700;letter-spacing:1.5px}
+  .sec-h h2{font-size:18px;font-weight:700;letter-spacing:.3px}
+  .lead{color:var(--ink2);font-size:12.5px;margin-bottom:14px}
+  .sec-h2{font-size:13px;font-weight:700;color:var(--wood-d);margin:18px 0 8px;padding-left:8px;border-left:3px solid var(--wood)}
+
+  /* tool kit */
+  .kit{background:var(--sage-s);border:1px solid #CBDBC3;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.85}
+  .kit b{color:#4E6547}
+  .kit em{font-style:normal;background:#fff;border:1px solid #CBDBC3;border-radius:5px;padding:1px 6px;margin:0 2px 2px 0;display:inline-block;font-size:11.5px}
+
+  /* target cards */
+  .targets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 12px;box-shadow:var(--shadow)}
+  .tcard .t{font-size:14px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .tcard .t small{font-size:11px;font-weight:500;color:var(--ink2)}
+  .tcard .p{font-size:19px;font-weight:700;color:var(--terra);margin:3px 0 2px}
+  .tcard .p small{font-size:11px;font-weight:500;color:var(--ink2)}
+  .tcard .n{font-size:11.5px;color:var(--ink2);line-height:1.5}
+  .tcard.pri{border-color:#EBCBB8;background:var(--terra-s)}
+  .tcard.pri .p{color:var(--terra)}
+
+  /* checklist */
+  .group{margin-bottom:6px}
+  .item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed #EDE5D6;font-size:13px;color:var(--ink2)}
+  .item:last-child{border-bottom:none}
+  .item input{display:none}
+  .box{flex:0 0 19px;width:19px;height:19px;border:1.5px solid #CDBFA6;border-radius:5px;margin-top:1px;position:relative;background:#fff;cursor:pointer;transition:.15s}
+  .box:after{content:"";position:absolute;left:5px;top:2px;width:6px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(40deg) scale(0);transition:.15s}
+  .item input:checked + .box{background:var(--sage);border-color:var(--sage)}
+  .item input:checked + .box:after{transform:rotate(40deg) scale(1)}
+  .item input:checked ~ .txt{color:#A9A093;text-decoration:line-through;text-decoration-color:#D8CFBE}
+  .txt{flex:1}
+  .txt b{color:var(--ink);font-weight:600}
+  .txt i{font-style:normal;display:block;font-size:11.5px;color:#93877A;margin-top:2px;line-height:1.5}
+
+  /* photo list */
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .photo{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;display:flex;gap:8px;align-items:center}
+  .photo .num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--wood);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:600}
+  .photo.done{background:var(--sage-s);border-color:#CBDBC3}
+  .photo.done .num{background:var(--sage)}
+
+  /* score */
+  .srow{display:grid;grid-template-columns:1.5fr 34px repeat(3,minmax(0,1fr));gap:6px;align-items:center;padding:7px 0;border-bottom:1px dashed #EDE5D6;font-size:12.5px}
+  .srow:first-child{font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);font-size:11.5px}
+  .srow .dim{color:var(--ink)}
+  .srow .w{font-size:11px;color:#A2968A;text-align:center}
+  .srow input{width:100%;border:1px solid var(--line);border-radius:7px;padding:5px 6px;font-size:13px;text-align:center;font-family:var(--font);background:#fff;color:var(--ink)}
+  .srow input:focus{outline:none;border-color:var(--wood);box-shadow:0 0 0 2px rgba(176,141,94,.15)}
+  .total{display:grid;grid-template-columns:1.5fr 34px repeat(3,minmax(0,1fr));gap:6px;padding:11px 0 3px;font-weight:700;font-size:13px;color:var(--wood-d)}
+  .total .v{text-align:center;font-size:17px}
+  .verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .vcard{border-radius:10px;padding:9px;text-align:center;font-size:11.5px;line-height:1.45;background:#F0EDE6;color:#8A8178}
+  .vcard b{display:block;font-size:12.5px}
+
+  /* redline */
+  .red{background:#FCEFE8;border:1px solid #EBCBB8;border-radius:10px;padding:12px 14px}
+  .red li{list-style:none;font-size:12.5px;color:#8A4B2E;padding:4px 0 4px 16px;position:relative;line-height:1.6}
+  .red li:before{content:"✕";position:absolute;left:0;top:4px;font-size:11px;color:var(--terra);font-weight:700}
+
+  /* notes */
+  .note{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--font);font-size:13px;color:var(--ink);background:#fff;resize:vertical;min-height:70px;line-height:1.6}
+  .note:focus{outline:none;border-color:var(--wood)}
+  .label{font-size:12px;color:var(--ink2);margin:12px 0 5px;font-weight:600}
+
+  .foot{text-align:center;padding:22px 18px;color:#9A8F82;font-size:11.5px;line-height:1.8}
+  .stamp{display:inline-block;margin-top:8px;padding:3px 12px;border:1px solid var(--line);border-radius:14px;font-size:11px;color:#B0A495}
+
+  @media (max-width:400px){
+    .targets,.photos{grid-template-columns:1fr}
+    .srow,.total{grid-template-columns:1.2fr 26px repeat(3,minmax(0,1fr));font-size:12px}
+    .cover h1{font-size:22px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;max-width:none}
+    .bar{display:none}
+    section{page-break-inside:avoid;padding:16px 0;border-bottom:1px solid #ddd}
+    .cover{background:#fff;color:#000;border-bottom:2px solid #000}
+    .cover .tags span{border-color:#999;color:#333}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="kicker">SITE INSPECTION CHECKLIST · 2026.12</div>
+    <h1>鸿成花园 · 南向三房<br>现场实勘清单</h1>
+    <div class="sub">97.8㎡ 东北向 → 南向/东南向三房 ｜ 目标池 6–7 套，可谈区间 128–145 万</div>
+    <div class="tags">
+      <span>下午 14:00–15:30 到场</span>
+      <span>每套 40 分钟</span>
+      <span>先看 138 万急置换那套</span>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="count">已核对 <b id="cnt">0</b> / <span id="total">0</span> 项</div>
+    <button class="btn" onclick="resetAll()">清空</button>
+    <button class="btn" onclick="window.print()">打印</button>
+  </div>
+
+  <!-- 00 出发前 -->
+  <section>
+    <div class="sec-h"><span class="no">00</span><h2>出发前 5 分钟</h2></div>
+    <p class="lead">这三样没准备好，到现场一定漏看东西。</p>
+    <div class="kit">
+      <b>必带工具</b><br>
+      <em>手机指南针</em><em>激光测距仪（没有就用卷尺）</em><em>强光手电</em><em>充电线（试插座）</em><em>纸巾（擦墙缝/窗台）</em><em>A4 纸（测窗缝漏风）</em><em>小弹珠（测地面坡度）</em><em>水印相机</em><em>录音（征得同意）</em><br>
+      <b>出发前先做</b><br>
+      ① 把要看的 3 套按楼层从高到低排好路线，先看最想买的那套（精神最好时看）；<br>
+      ② 提前问中介：<em>这套是否满五唯一、有无抵押、学位是否占用、业主卖房原因</em>——四项有一项答不上来，就把它排到最后；<br>
+      ③ 手机存好本清单，现场直接勾。
+    </div>
+  </section>
+
+  <!-- 01 目标房源 -->
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>目标房源速查（现场对照）</h2></div>
+    <p class="lead">先看标红那套 138 万，其余按顺位。</p>
+    <div class="targets">
+      <div class="tcard pri">
+        <div class="t">107.3㎡ <small>南 / 高楼层</small></div>
+        <div class="p">138 万 <small>12,861 元/㎡</small></div>
+        <div class="n">业主急置换 · 南向低挂 · <b>首选实勘</b>，先问底价与有效期</div>
+      </div>
+      <div class="tcard">
+        <div class="t">100.9㎡ <small>南 / 高楼层</small></div>
+        <div class="p">140 万 <small>13,875 元/㎡</small></div>
+        <div class="n">重点看南侧遮挡、阳台进深、是否临街</div>
+      </div>
+      <div class="tcard">
+        <div class="t">107.3㎡ <small>东南 / 低楼层</small></div>
+        <div class="p">143 万 <small>13,327 元/㎡</small></div>
+        <div class="n">满五唯一 · 上午光好 · 低楼层重点看树挡</div>
+      </div>
+      <div class="tcard">
+        <div class="t">101㎡ <small>南 / 中楼层</small></div>
+        <div class="p">150 万 <small>14,851 元/㎡</small></div>
+        <div class="n">满五 · 挂牌偏高，按 13,000 上下砍</div>
+      </div>
+      <div class="tcard">
+        <div class="t">102.7㎡ <small>东南 / 低楼层</small></div>
+        <div class="p">155 万 <small>15,092 元/㎡</small></div>
+        <div class="n">次选 · 品质改善，超预算就先放着</div>
+      </div>
+      <div class="tcard">
+        <div class="t">102.8㎡ <small>南北 / 低楼层</small></div>
+        <div class="p">160 万 <small>15,565 元/㎡</small></div>
+        <div class="n">次选 · 真南北通透，低楼层看采光</div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:12px">参照：同小区 100.9㎡ 三房（西北向）链家真实成交 <b>126 万 / 12,488 元/㎡</b>；千万别按挂牌参考价 14,129 死守。</p>
+  </section>
+
+  <!-- 02 必拍 -->
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>必拍 12 张（按顺序拍，回来好对比）</h2></div>
+    <p class="lead">看完三套回来，靠这些照片做决定，不靠记忆。</p>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <!-- 03 清单 -->
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>分维度实勘清单</h2></div>
+    <p class="lead">带 <b>｜</b> 的是本小区 27 年楼龄的高发问题，优先看。</p>
+    <div id="checklist"></div>
+  </section>
+
+  <!-- 04 打分 -->
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>现场打分（1–10 分，加权满分 100）</h2></div>
+    <p class="lead">每看一套填一列，A/B/C 对应你当天的看房顺序。分数会自动算。</p>
+    <div id="score"></div>
+    <div class="total"><div>加权得分</div><div class="w">100</div><div class="v" id="sA">–</div><div class="v" id="sB">–</div><div class="v" id="sC">–</div></div>
+    <div class="verdict">
+      <div class="vcard" id="vA"><b>A 套</b>待评分</div>
+      <div class="vcard" id="vB"><b>B 套</b>待评分</div>
+      <div class="vcard" id="vC"><b>C 套</b>待评分</div>
+    </div>
+    <p class="lead" style="margin-top:12px">判定：<b>≥80 可出价</b> ｜ 70–79 备选、按挂牌下压 10% ｜ &lt;70 放弃。出价锚 <b>12,800–13,800 元/㎡</b>，上限 145 万。</p>
+  </section>
+
+  <!-- 05 红线 -->
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>红线：碰到任意一条直接放弃</h2></div>
+    <p class="lead">这 8 条里出现任何一条，价格再诱人也别碰。</p>
+    <div class="red">
+      <ul>
+        <li>卫生间顶棚 / 管道井持续渗水，且楼上不配合维修</li>
+        <li>承重墙有贯通裂缝，或阳台挑梁开裂、外挑结构变形</li>
+        <li>学位已被占用且 6 年内无法释放（小学 6 年一学位）</li>
+        <li>存在查封 / 多共有人无法全部到场 / 继承未办证</li>
+        <li>无房产证、小产权、或用途非住宅</li>
+        <li>主卧临街、夜间低频噪音明显，换窗也压不住</li>
+        <li>业主不接受「先卖后买」的时间差，且要求高额定金</li>
+        <li>报价明显高于 145 万，且无楼层/装修/学位优势</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 议价 -->
+  <section>
+    <div class="sec-h"><span class="no">06</span><h2>现场记录 + 议价弹药</h2></div>
+    <p class="lead">边看边填，回去直接拿这些当砍价理由。</p>
+    <div class="label">A 套房号 / 面积 / 楼层 / 挂牌价</div>
+    <textarea class="note" id="nA" placeholder="例：3 座 1203，107.3㎡，高楼层，挂牌 138 万，业主急置换…"></textarea>
+    <div class="label">A 套采光实测（朝向角度 / 到场时间 / 阳光能照到哪）</div>
+    <textarea class="note" id="nA2" placeholder="例：阳台实测南偏东 12°，14:20 阳光打到客厅地砖约 2.2m…"></textarea>
+    <div class="label">B 套房号 / 面积 / 楼层 / 挂牌价</div>
+    <textarea class="note" id="nB" placeholder="…"></textarea>
+    <div class="label">C 套房号 / 面积 / 楼层 / 挂牌价</div>
+    <textarea class="note" id="nC" placeholder="…"></textarea>
+    <div class="label">业主底价 / 可谈空间 / 急迫度 / 有效期（必填）</div>
+    <textarea class="note" id="nPrice" placeholder="例：138 万那套业主可谈到 132 万，说有效期到 1 月中；必须年前过户…"></textarea>
+    <div class="label">发现的问题清单（可当砍价筹码）</div>
+    <textarea class="note" id="nIssues" placeholder="例：卫生间吊顶有水渍、窗框打胶开裂、阳台斜角处墙皮返碱、无光纤到户…"></textarea>
+  </section>
+
+  <div class="foot">
+    数据来源：链家/贝壳公开成交与挂牌、房天下、安居客、58、幸福里（2026-12）<br>
+    本清单为看房辅助工具，不构成投资或买卖建议；实际价格与资格以现场、网签与主管部门核定为准
+    <br><span class="stamp">V1.0 · 2026-12-31</span>
+  </div>
+</div>
+
+<script>
+/* ---------- 数据 ---------- */
+var PHOTOS = [
+  "阳台朝南全景（带天空）","客厅从入户门拍向阳台","客厅从阳台拍向入户门",
+  "三个卧室各一张（含窗）","厨房（燃气表/烟道/下水）","卫生间（吊顶/地漏/窗）",
+  "阳台斜角特写","配电箱特写","水表/燃气表读数",
+  "楼道与电梯","窗外视野（对面楼间距）","墙角/窗台/吊顶可疑渗水处"
+];
+
+var GROUPS = [
+  {h:"A · 朝向与采光（南向的核心，8 项）", items:[
+    ["手机指南针贴阳台外墙测朝向","记下真南 / 南偏东 / 南偏西的度数；偏差超 30° 要重算溢价"],
+    ["14:00–15:30 到场看阳光","看阳光能否照进客厅地面；阳台进深超 1.8m 通常只照到阳台边"],
+    ["看南侧楼栋间距与遮挡","站窗边平视，拍“楼与楼之间的天空缝”；对面楼高/间距比小于 1 要留意"],
+    ["低楼层看正南方向有无树冠、裙楼、广告牌","10 层以下最容易出现“挂牌南向、实际被挡”"],
+    ["量客厅开间、进深、净层高","老楼净高常见 2.65–2.75m；量梁底高度，决定柜体能否做到顶"],
+    ["南北能否形成穿堂风","开南北两扇窗实测有无风；假南向（只有南面有窗）要扣分"],
+    ["下午 16–18 点是否有西晒","真南向正午太阳高、靠阳台挑檐遮阳；西南向下午西晒明显"],
+    ["关掉全部灯再看一遍","老房常用高瓦数白光灯掩盖采光不足，关灯才是真实亮度"]
+  ]},
+  {h:"B · 楼栋与公共部分（7 项）", items:[
+    ["电梯品牌、使用年限、维保公示","27 年楼龄 + 2 梯 6 户，电梯是新换还是原装，直接决定日常体验与后续分摊"],
+    ["早 8 点或晚 6 点实测候梯时间","超过 2 分钟要算进居住成本；看有无备用梯、偶尔停梯记录"],
+    ["电梯是否直达地库","小区车位比仅 1:0.3，问最近车位与月租、是否有产权车位出售"],
+    ["楼道有无堆物、电动车进楼道","消防通道被占用是老小区通病，也是物业水平的风向标"],
+    ["厨房 + 卫生间同时开水龙头测水压","老楼高层常见水压不足；顺便看水色，发黄说明管内锈蚀"],
+    ["公共管道井 / 水表房 / 二次供水改造","看有无渗水痕迹；问是否做过二次供水改造，没做过要预留预算"],
+    ["外墙马赛克有无空鼓脱落、空调支架锈蚀","27 年外墙砖脱落是安全隐患，也关系后续维修基金动用"]
+  ]},
+  {h:"C · 噪音与外部环境（6 项）", items:[
+    ["是否临大北路 / 市桥汽车站 / 钻汇商圈","站阳台听 5 分钟，开窗、关窗各听一次，记下主观感受"],
+    ["楼下有无食肆排烟、垃圾房、变配电房、驿站","这些比马路噪音更难缠，位置固定、无法整改"],
+    ["周边学校上下学时段噪音","早 7:30 / 下午 4:30 各听一次；也顺带确认学区归属"],
+    ["塔楼隔音：邻居门对门距离、楼道回声","2 梯 6 户的塔楼，户间距离近，敲墙回声能听出隔墙厚度"],
+    ["夜间噪音（若只能白天看，问业主/楼下邻居）","重点问大排档、货车、夜市；南向临街的低价盘要格外核"],
+    ["价格比同户型低 5% 以上先怀疑噪音","折价通常有原因，别把它当成“捡漏”"]
+  ]},
+  {h:"D · 老房渗漏与墙体｜高发（8 项）", items:[
+    ["卫生间吊顶 / 顶棚四角看水渍、霉斑、锈点","打开检修口或用手电照；楼上防水失效是 27 年楼第一高发问题"],
+    ["厨房 / 卫生间门口踢脚线与地板交界","发黑、起翘、翘边说明长期渗水"],
+    ["外墙内侧看霉点、墙皮起鼓、返碱白霜","尤其临外墙房间，广州回南天会放大这个问题"],
+    ["窗台四周：打胶是否老化开裂","老铝窗渗水高发；A4 纸夹窗缝能测出漏风"],
+    ["阳台地面与墙体交界、斜角阳角处","本小区阳台为斜切外角，斜角是渗水薄弱点，重点照"],
+    ["墙面空鼓：用钥匙/硬币轻敲","声音发空即空鼓；竖向贯通裂缝超过 3mm 要请结构师看"],
+    ["天花板裂缝、水印、批荡脱落","顶楼更要看屋面防水；问上次做防水是哪一年"],
+    ["木地板 / 门框有无白蚁蛀孔、木屑、发黑","广州湿热高发，木作离地 8–10cm 是老房惯例"]
+  ]},
+  {h:"E · 水电与管线｜27 年楼龄必看（8 项）", items:[
+    ["配电箱：回路数、漏保、是否铝线","老房铝线必须全换；看电表容量能否带得动空调 + 烘干机"],
+    ["带充电线逐个试插座","看是否有电、是否两孔无地线；记录插座数量与位置"],
+    ["问给水管是否已换 PPR","还是老镀锌管 / 铝塑管；出水发黄、水龙头起锈即管内锈蚀"],
+    ["往地漏倒一桶水看排水速度与返味","返味多半存水弯缺失；返水说明立管半堵"],
+    ["燃气表位置、热水器是否强排到室外","燃气管穿越卧室不合规；开放式厨房需先问燃气公司"],
+    ["空调外机位数量与冷凝水去向","外机位不够会限制装几台；冷凝水滴楼下易起纠纷"],
+    ["弱电：光纤 / 网线是否到户","在家办公刚需，问三大运营商千兆能否装、入户箱在哪"],
+    ["卫生间热水出得快不快","老房管道长、无回水，冬天等热水要记时间"]
+  ]},
+  {h:"F · 厨卫与阳台（8 项）", items:[
+    ["厨房燃气表 / 烟道 / 下水立管位置","决定能否改开放式、冰箱与洗菜盆能否挪位"],
+    ["卫生间有无窗（暗卫）、能否干湿分离","暗卫要预留强排风；看同层还是隔层排水"],
+    ["马桶排污管能否移位","隔层排水移位空间小，改格局前先确认"],
+    ["阳台是否已封窗、物业是否允许封","老小区外立面管控严，封窗前先问物业与违建风险"],
+    ["量阳台斜角两段边长与角度","决定能否放下洗烘叠放柜 + 清洁柜（本小区阳台为斜切外角）"],
+    ["阳台有无预留洗衣机上水、下水、电源","洗烘放阳台要三样齐全，缺一项就要走明管明线"],
+    ["上次防水是哪一年","超过 5 年建议按重做预算（厨卫 + 阳台约 1.5–3 万）"],
+    ["净层高与主梁位置","主梁位置决定能否做满吊、柜体做到顶还是留空"]
+  ]},
+  {h:"G · 户型与改造 / 量房（7 项）", items:[
+    ["索取原始结构图确认承重墙位置","能否改出书房 / 儿童房全靠这一步，别凭感觉"],
+    ["量主力墙厚度（240mm 多为承重）","120mm 多为轻质隔断可拆；承重墙一律不动"],
+    ["走一遍入户 → 厨房 → 卧室动线","记录拐弯次数与门洞宽度，判断搬家具、推车是否顺"],
+    ["量入户门、卧室门宽（能否进大件）","2.4m 沙发、对开门冰箱、滚筒洗衣机都要过门"],
+    ["三个卧室开间 × 进深全部记录","判断能否放 1.5m 床 + 衣柜 + 书桌；儿童房与老人房优先南向"],
+    ["数可做柜的墙面长度","到顶柜每米约 2.4㎡ 收纳容积，估算是否够五口人用"],
+    ["门外能否放鞋柜（不得占消防通道）","老人与两个孩子，玄关收纳量比美观更重要"]
+  ]},
+  {h:"H · 产权、学位与费用（9 项）", items:[
+    ["房产证：面积口径、用途、登记日期","建筑面积 vs 套内面积口径不同，折算单价会被误导"],
+    ["满五唯一：登记日期 + 家庭名下套数","让中介拉系统核验；这是免个税的关键，必须书面确认"],
+    ["产调：抵押、查封、预告登记","要求中介现场拉不动产登记查询结果，自己看一遍"],
+    ["共有人是否全部到场 / 公证委托","夫妻共有、继承共有都要所有人签字，缺一个交易就停"],
+    ["是否为继承 / 赠与取得","这类房再出售可能按差额 20% 计个税，必须先算清"],
+    ["学位是否被占用（小学 6 年一学位）","要求业主书面承诺，并陪同到教育部门核验"],
+    ["原业主户口是否迁出及迁出时间","写进合同并约定违约金，否则影响孩子入学"],
+    ["物业费、水电燃气、维修基金是否结清","问物业费单价与欠费记录；维修基金是否动用过"],
+    ["是否带租约出售（买卖不破租赁）","有租客要拿放弃优先购买权的书面文件"]
+  ]},
+  {h:"I · 业主与议价（6 项）", items:[
+    ["卖房原因（置换 / 急用钱 / 移民）","决定急迫度，也是你最大的议价筹码"],
+    ["已看房次数、是否已有出价","问“有没有人出过价、出到多少”，判断竞争强度"],
+    ["业主底价与可谈空间、有效期","口头底价要他说出有效期，避免来回被抬"],
+    ["交房时间能否配合你先卖后买","争取 2–3 个月缓冲期或回租，避免搬两次家"],
+    ["家具家电是否随房、能否留","洗烘、空调、橱柜能省一笔，尤其老房拆装成本高"],
+    ["是否接受资金监管 / 带押过户","有按揭走带押过户可免过桥资金，务必提前问清"]
+  ]}
+];
+
+var DIMS = [
+  {d:"采光与朝向", w:20},
+  {d:"噪音与环境", w:12},
+  {d:"渗漏与墙体", w:15},
+  {d:"水电与管线", w:12},
+  {d:"户型与改造", w:15},
+  {d:"厨卫与阳台", w:10},
+  {d:"产权与学位", w:10},
+  {d:"价格与议价", w:6}
+];
+
+/* ---------- 渲染 ---------- */
+function renderPhotos(){
+  var box=document.getElementById('photos');
+  box.innerHTML=PHOTOS.map(function(t,i){
+    return '<label class="photo" data-p="'+i+'"><span class="num">'+(i+1)+'</span><span>'+t+'</span><input type="checkbox" hidden></label>';
+  }).join('');
+  box.querySelectorAll('.photo').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      el.classList.toggle('done');
+      save();
+    });
+  });
+}
+
+function renderList(){
+  var box=document.getElementById('checklist'), n=0, html='';
+  GROUPS.forEach(function(g,gi){
+    html+='<div class="group"><div class="sec-h2">'+g.h+'</div>';
+    g.items.forEach(function(it,ii){
+      var id='c'+gi+'_'+ii; n++;
+      html+='<label class="item" for="'+id+'"><input type="checkbox" id="'+id+'"><span class="box"></span><span class="txt"><b>'+it[0]+'</b><i>'+it[1]+'</i></span></label>';
+    });
+    html+='</div>';
+  });
+  box.innerHTML=html;
+  document.getElementById('total').textContent=n;
+  box.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener('change',function(){updateCount();save()});
+  });
+}
+
+function renderScore(){
+  var box=document.getElementById('score'), html='';
+  html+='<div class="srow"><div class="dim">维度</div><div class="w">权重</div><div style="text-align:center">A 套</div><div style="text-align:center">B 套</div><div style="text-align:center">C 套</div></div>';
+  DIMS.forEach(function(x,i){
+    html+='<div class="srow"><div class="dim">'+x.d+'</div><div class="w">'+x.w+'</div>';
+    ['A','B','C'].forEach(function(k){
+      html+='<input type="number" min="1" max="10" step="1" inp="'+k+'" dim="'+i+'" id="in'+k+i+'" placeholder="1-10">';
+    });
+    html+='</div>';
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('input').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var v=parseInt(inp.value,10);
+      if(!isNaN(v)){ if(v<1)inp.value=1; if(v>10)inp.value=10; }
+      calc(); save();
+    });
+  });
+}
+
+function calc(){
+  ['A','B','C'].forEach(function(k){
+    var sum=0, filled=0;
+    DIMS.forEach(function(x,i){
+      var inp=document.getElementById('in'+k+i);
+      var v=parseFloat(inp.value);
+      if(!isNaN(v)){ sum+=v*x.w; filled++; }
+    });
+    var el=document.getElementById('s'+k);
+    var vc=document.getElementById('v'+k);
+    if(filled===0){
+      el.textContent='–'; vc.className='vcard'; vc.innerHTML='<b>'+k+' 套</b>待评分';
+      return;
+    }
+    var pct=filled===DIMS.length? sum/10 : (sum/(filled*10))*10;
+    // 未填项按已填均分补齐，避免中途分数虚低
+    var wFilled=0; DIMS.forEach(function(x,i){ if(!isNaN(parseFloat(document.getElementById('in'+k+i).value))) wFilled+=x.w; });
+    var full=sum/10 * (100/wFilled);
+    el.textContent=full.toFixed(1);
+    vc.className='vcard';
+    if(filled<DIMS.length){ vc.innerHTML='<b>'+k+' 套</b>已填 '+filled+'/'+DIMS.length+' 项'; return; }
+    if(full>=80){ vc.style.background='var(--sage-s)'; vc.style.color='#4E6547'; vc.innerHTML='<b>'+k+' 套 · 可出价</b>按 12,800–13,800 元/㎡ 谈'; }
+    else if(full>=70){ vc.style.background='var(--terra-s)'; vc.style.color='#8A4B2E'; vc.innerHTML='<b>'+k+' 套 · 备选</b>挂牌下压 10% 再谈'; }
+    else { vc.style.background='#F0EDE6'; vc.style.color='#8A8178'; vc.innerHTML='<b>'+k+' 套 · 放弃</b>分数不足 70'; }
+  });
+}
+
+function updateCount(){
+  var n=document.querySelectorAll('#checklist input:checked').length;
+  document.getElementById('cnt').textContent=n;
+}
+
+/* ---------- 存档 ---------- */
+var KEY='hongcheng_site_check_v1';
+function save(){
+  var st={checks:{},notes:{},photos:[],scores:{}};
+  document.querySelectorAll('#checklist input[type=checkbox]').forEach(function(cb){ if(cb.checked) st.checks[cb.id]=1; });
+  ['nA','nA2','nB','nC','nPrice','nIssues'].forEach(function(id){ var el=document.getElementById(id); if(el) st.notes[id]=el.value; });
+  document.querySelectorAll('#photos .photo.done').forEach(function(el){ st.photos.push(el.dataset.p); });
+  document.querySelectorAll('#score input').forEach(function(inp){ if(inp.value) st.scores[inp.id]=inp.value; });
+  try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+}
+function load(){
+  var raw; try{ raw=localStorage.getItem(KEY); }catch(e){ return; }
+  if(!raw) return;
+  var st; try{ st=JSON.parse(raw); }catch(e){ return; }
+  Object.keys(st.checks||{}).forEach(function(id){ var el=document.getElementById(id); if(el) el.checked=true; });
+  Object.keys(st.notes||{}).forEach(function(id){ var el=document.getElementById(id); if(el) el.value=st.notes[id]; });
+  (st.photos||[]).forEach(function(p){ var el=document.querySelector('#photos .photo[data-p="'+p+'"]'); if(el) el.classList.add('done'); });
+  Object.keys(st.scores||{}).forEach(function(id){ var el=document.getElementById(id); if(el) el.value=st.scores[id]; });
+  ['nA','nA2','nB','nC','nPrice','nIssues'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',save); });
+  updateCount(); calc();
+}
+function resetAll(){
+  if(!confirm('清空所有勾选、评分和记录？')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  document.querySelectorAll('#checklist input[type=checkbox]').forEach(function(cb){cb.checked=false;});
+  document.querySelectorAll('#score input').forEach(function(inp){inp.value='';});
+  document.querySelectorAll('#photos .photo').forEach(function(el){el.classList.remove('done');});
+  ['nA','nA2','nB','nC','nPrice','nIssues'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+  updateCount(); calc();
+}
+
+renderPhotos(); renderList(); renderScore(); load();
+</script>
+</body>
+</html>
