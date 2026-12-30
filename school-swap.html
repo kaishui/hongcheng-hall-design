@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸿成花园 · 保富都小学的置换竞品分析（2026-12）</title>
+<style>
+  :root{
+    --paper:#FBF8F2; --ink:#3A322B; --ink2:#6E6156; --line:#E5DCCB;
+    --wood:#B08D5E; --wood-d:#8A6C43; --terra:#C0724A; --terra-s:#F6E7DE;
+    --sage:#7E9079; --sage-s:#E8EFE5; --blue:#6E8B99; --blue-s:#E5EEF2;
+    --card:#FFFFFF; --shadow:0 4px 18px rgba(90,70,45,.07);
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#EFE9DE;font-family:var(--font);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .page{max-width:1120px;margin:0 auto;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.08)}
+  .cover{background:linear-gradient(135deg,#8A6C43,#B08D5E);color:#fff;padding:48px 60px 40px;position:relative;overflow:hidden}
+  .cover:after{content:"";position:absolute;right:-40px;bottom:-70px;width:260px;height:260px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+  .cover:before{content:"";position:absolute;right:40px;bottom:-30px;width:180px;height:180px;border:1px solid rgba(255,255,255,.2);border-radius:50%}
+  .kicker{font-size:13px;letter-spacing:3px;opacity:.85;margin-bottom:12px}
+  .cover h1{font-size:34px;font-weight:700;letter-spacing:1px;line-height:1.3}
+  .cover .sub{font-size:16px;opacity:.92;margin-top:10px;font-weight:400}
+  .tags{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+  .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 14px;border-radius:20px;font-size:12.5px}
+  .meta{margin-top:26px;display:flex;gap:40px;flex-wrap:wrap;position:relative;z-index:2}
+  .meta div{font-size:12.5px;opacity:.9}
+  .meta b{display:block;font-size:15px;font-weight:600;opacity:1;margin-top:2px}
+
+  .nav{background:var(--card);border-bottom:1px solid var(--line);padding:12px 60px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:13px}
+  .nav b{color:var(--ink2);font-weight:600;letter-spacing:1px}
+  .nav a{color:var(--wood-d);text-decoration:none;border-bottom:1px dashed rgba(138,108,67,.4)}
+  .nav a:hover{color:var(--terra)}
+
+  section{padding:40px 60px;border-bottom:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-h .no{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:2px}
+  .sec-h h2{font-size:23px;font-weight:700;letter-spacing:.5px}
+  .lead{color:var(--ink2);font-size:14px;margin-bottom:22px;max-width:940px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:6px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .kpi .lbl{font-size:12px;color:var(--ink2);letter-spacing:.5px}
+  .kpi .val{font-size:25px;font-weight:700;color:var(--wood-d);margin:5px 0 2px;line-height:1.2}
+  .kpi .val small{font-size:13px;font-weight:500;color:var(--ink2)}
+  .kpi .hint{font-size:11.5px;color:var(--ink2);line-height:1.5}
+  .kpi.hi{background:var(--terra-s);border-color:#EBCBB8}
+  .kpi.hi .val{color:var(--terra)}
+
+  .verdict{background:var(--terra-s);border:1px solid #EBCBB8;border-radius:12px;padding:20px 24px;margin-bottom:6px}
+  .verdict h3{font-size:16px;color:#9E5A36;margin-bottom:8px}
+  .verdict p{font-size:14px;color:#6B4530;line-height:1.8}
+  .verdict p b{color:#8A4B2E}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);font-size:12.5px}
+  th{background:var(--wood);color:#fff;text-align:left;padding:11px 12px;font-weight:600;font-size:12px}
+  td{padding:10px 12px;border-top:1px solid var(--line);color:var(--ink2);vertical-align:top}
+  td:first-child{color:var(--ink);font-weight:600}
+  tr:nth-child(even) td{background:#FCF9F3}
+  tr.pick td{background:var(--terra-s)!important;color:var(--ink)}
+  tr.pick td:first-child{color:var(--terra);font-weight:700}
+  tr.ok td{background:var(--sage-s)!important}
+  tr.ok td:first-child{color:#4E6547;font-weight:700}
+  tr.warn td{background:#F5F1E8!important}
+  .pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600}
+  .p-low{background:var(--sage-s);color:#4E6547}
+  .p-mid{background:var(--terra-s);color:#9E5A36}
+  .p-high{background:var(--blue-s);color:#4E6F7D}
+  .p-gray{background:#EFECE6;color:#7A7169}
+
+  .notice{background:var(--sage-s);border:1px solid #CBDBC3;border-radius:12px;padding:16px 20px;font-size:13px;color:#4E6547;line-height:1.8}
+  .notice b{color:#3E5238}
+  .alert{background:#FCEFE8;border:1px solid #EBCBB8;border-radius:12px;padding:16px 20px;font-size:13px;color:#8A4B2E;line-height:1.8}
+  .alert b{color:#7A3E22}
+  .quote{background:#fff;border-left:3px solid var(--wood);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13px;color:var(--ink2);line-height:1.85;margin:14px 0}
+
+  .chartbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  svg.chart{display:block;width:100%;height:auto}
+  .cap{font-size:12px;color:var(--ink2);margin-top:12px;line-height:1.6}
+
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .tier{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+  .tier .lab{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--terra)}
+  .tier h4{font-size:16px;margin:4px 0 8px}
+  .tier p{font-size:12.5px;color:var(--ink2);line-height:1.75}
+  .tier .price{font-size:14px;font-weight:700;color:var(--wood-d);margin-top:8px}
+  .tier.t1{border-color:#EBCBB8;background:var(--terra-s)}
+  .tier.t1 .lab{color:var(--terra)}
+
+  .steps{counter-reset:s}
+  .step{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--wood);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:2px}
+  .step b{font-size:14px;display:block;margin-bottom:3px}
+  .step p{font-size:12.5px;color:var(--ink2);line-height:1.7}
+
+  ul.plain{list-style:none}
+  ul.plain li{font-size:13px;color:var(--ink2);padding:5px 0 5px 18px;position:relative;line-height:1.7}
+  ul.plain li:before{content:"·";position:absolute;left:4px;top:5px;color:var(--wood);font-weight:700;font-size:16px}
+  ul.plain li b{color:var(--ink)}
+
+  .foot{text-align:center;padding:30px 60px;color:#9A8F82;font-size:12px;line-height:1.9}
+  .stamp{display:inline-block;margin-top:10px;padding:3px 14px;border:1px solid var(--line);border-radius:14px;font-size:11.5px;color:#B0A495}
+
+  @media(max-width:760px){
+    .cover{padding:30px 22px}
+    .cover h1{font-size:25px}
+    .nav{padding:10px 22px}
+    section{padding:28px 22px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .tiers{grid-template-columns:1fr}
+    table{font-size:11.5px}
+    th,td{padding:8px 9px}
+    .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .tablewrap table{min-width:720px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="kicker">SCHOOL-DISTRICT SWAP · COMPETITIVE ANALYSIS · 2026.12</div>
+    <h1>保住富都小学学位<br>该在同小区换，还是换到别处？</h1>
+    <div class="sub">鸿成花园（97.8㎡ / 东北向）→ 南向三房 ｜ 约束条件：女儿继续读富都小学</div>
+    <div class="tags">
+      <span>富都小学 2026 地段内 20+ 小区</span>
+      <span>预算 130–150 万</span>
+      <span>结论：同小区换仍是首选</span>
+    </div>
+    <div class="meta">
+      <div>可买方向<b>南向 / 东南向三房</b></div>
+      <div>约束<b>地段 + 人户一致 + 学位未占</b></div>
+      <div>数据时点<b>2026 年 12 月</b></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <b>关联页面</b>
+    <a href="index.html">大厅设计方案</a>
+    <a href="market.html">竞品分析与置换方案</a>
+    <a href="checklist.html">南向三房实勘清单</a>
+    <a href="3d.html">可旋转 3D 展示</a>
+  </div>
+
+  <!-- 00 结论 -->
+  <section>
+    <div class="sec-h"><span class="no">00</span><h2>先给结论</h2></div>
+    <p class="lead">把“保住富都小学”作为硬约束加进来之后，备选池并不是变大了，而是被地段的边界切成两半：一半是贵到买不动的次新，一半是便宜但楼龄更老的盘。</p>
+    <div class="verdict">
+      <h3>核心判断：留在鸿成花园换南向三房，仍是综合最优解</h3>
+      <p>
+        <b>1.</b> 鸿成花园到富都小学约 <b>616 米、步行 11 分钟</b>，已经在“可接受通勤”范围内，再换成学校门口的房子边际收益很小；<br>
+        <b>2.</b> 地段内比鸿成新、离校更近的房子（富都华苑、瑞华苑、上轩、鸿禧华庭、鸣翠苑、星誉花园、温馨里）单价 1.8–3.2 万，比鸿成贵 <b>30%–120%</b>，总价要 <b>165–388 万</b>，不在你的预算里；<br>
+        <b>3.</b> 总价能压住的邻居（康富花园、怡乐园、富丽园、侨基花园、江南新村）楼龄更老、密度更高或没电梯，属于“用居住品质换价格”，不是升级；<br>
+        <b>4.</b> 换到任何新地址，都要重新过一遍“<b>该地址前 6 年未被占用学位</b>”这一关，跨小区并不会让你更容易，反而多一次踩坑机会。
+      </p>
+    </div>
+    <div class="kpis">
+      <div class="kpi hi"><div class="lbl">同小区换（107.3㎡ 南）</div><div class="val">138<small> 万</small></div><div class="hint">可谈 128–132 万，补差 5–15 万</div></div>
+      <div class="kpi"><div class="lbl">地段内次新三房</div><div class="val">165–205<small> 万</small></div><div class="hint">富都华苑 178 / 瑞华苑 173 / 鸣翠苑 205</div></div>
+      <div class="kpi"><div class="lbl">地段内老盘三房</div><div class="val">98–145<small> 万</small></div><div class="hint">康富 / 怡乐园 / 富丽园 / 侨基 / 江南新村</div></div>
+      <div class="kpi"><div class="lbl">鸿成 → 富都小学</div><div class="val">616<small> m</small></div><div class="hint">步行约 11 分钟，已在舒适半径内</div></div>
+    </div>
+  </section>
+
+  <!-- 01 约束条件 -->
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>硬约束：富都小学的招生地段与入学条件</h2></div>
+    <p class="lead">先确认门槛，再比较小区。下面的名单是 2026 年番禺区教育局与市桥城区教育指导中心公布的官方口径。</p>
+
+    <div class="quote">
+      <b>市桥富都小学 2026 年一年级招生计划：8 个班</b><br>
+      招生服务地段：市桥街<b>富华中路和桥兴大道交界起以北以东、东环路以南</b>，包括
+      <b>来福园、北城白云花园、瑞华苑、富都华苑、上轩、康富花园、永恒大街、雍雅园、鸿禧华庭、侨基花园、富华西路（部分）、富华中路、桥兴大道 33 号、桥兴大道 253 号（金利大厦）、繁华路怡乐园、繁华路富丽园、光明北路光明大厦、大北路番艺花园、江南新村、鸣翠园、星誉花园、温馨里、梓雅园</b>
+      等片区符合“人户一致”条件的适龄儿童。
+      <br><span style="font-size:12px">来源：2026 年番禺区公办小学招生计划、招生地段及条件；2026 年市桥城区公办小学一年级新生招生方案（2026-04-30）</span>
+    </div>
+
+    <div class="notice" style="margin-bottom:16px">
+      <b>一个必须先核实的关键点：</b>官方地段名单是<b>按片区＋小区名</b>列举的，名单里没有直接写“鸿成花园”。鸿成花园门牌为富华路 55 号 / 富华中路 55 号，落在“<b>富华中路</b>”片区表述范围内，房产平台也把富都小学标为其对口学校——但这是<b>推论，不是书面确认</b>。置换签约前，务必让中介陪同或亲自致电<b>市桥城区教育指导中心 84509135</b>，用房号确认“该地址属于富都小学地段”，并留痕。
+    </div>
+
+    <div class="alert">
+      <b>“人户一致”要同时满足三条，缺一不可：</b><br>
+      ① <b>100% 产权</b>：房产权属人为适龄儿童父母，且父母拥有该房产 100% 份额；<br>
+      ② <b>入户满 1 年</b>：适龄儿童入户该地址满 1 年以上（算至入学当年 8 月 31 日），且户籍地址与房产证地址一致；<br>
+      ③ <b>学位未被占用</b>：该房产地址在入学当天前 <b>6 年</b>内没有安排过学生入读对口公办小学（同一父母的孩子除外）；<br>
+      ④ <b>时间节点</b>：市桥城区内迁移户籍的，须在区教育局公布当年招生地段、计划<b>前</b>办妥，否则按统筹生安排（往年多在 4 月底公布）。<br>
+      <span style="font-size:12px">另：富都小学已列入 2026 年“学位供给紧张”学校名单，地段存在按年微调的可能；区教育局明确“招生预告不作为户籍迁移与购房依据”。</span>
+    </div>
+  </section>
+
+  <!-- 02 三条路径 -->
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>三条路径，先算总账</h2></div>
+    <p class="lead">按“卖 97.8㎡ 得 128 万（区间 122–132 万）”测算，买方契税按 ≤140㎡ 的 1%、中介费按 1–2.5 万、卖方满五唯一免个税与增值税。</p>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>路径</th><th>目标房子</th><th>买入总价</th><th>房款补差</th><th>税费中介</th><th>现金准备</th><th>学位影响</th></tr>
+      </thead>
+      <tbody>
+        <tr class="pick">
+          <td>A · 同小区换</td>
+          <td>鸿成花园 107.3㎡ / 南 / 高（挂牌 138 万）</td>
+          <td><b>138 万</b><br>可谈 128–132</td>
+          <td><b>约 +10 万</b><br>区间 5–15 万</td>
+          <td>约 2.5 万</td>
+          <td><b>约 12–17 万</b></td>
+          <td>地址不变片区，学籍最稳</td>
+        </tr>
+        <tr class="ok">
+          <td>B · 换到学校门口</td>
+          <td>富都华苑 89.7㎡ / 3 房（挂牌 135–190 万）</td>
+          <td><b>135–178 万</b></td>
+          <td>+7 至 +50 万</td>
+          <td>约 2.5–4 万</td>
+          <td><b>约 10–54 万</b></td>
+          <td>距校 0m，但面积多数小于现有</td>
+        </tr>
+        <tr class="warn">
+          <td>C · 换地段内老盘</td>
+          <td>康富花园 100㎡ / 3 房（88–145㎡，114–158 万）</td>
+          <td><b>约 130 万</b></td>
+          <td>约 +2 万</td>
+          <td>约 2.5 万</td>
+          <td><b>约 5 万</b></td>
+          <td>1998 年盘，部分楼梯 / 加装电梯，居住品质让价</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">注：路径 B / C 的总价为挂牌与平台参考区间；路径 A 的 107.3㎡ 南向 138 万是当前小区内南向三房中报价最实的一套（业主急置换），另有两套 100.9㎡ 南向 140 万、101㎡ 南向 150 万做备选。</p>
+  </section>
+
+  <!-- 03 竞品矩阵 -->
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>地段内竞品矩阵：20 个小区横向对比</h2></div>
+    <p class="lead">按“是否在富都小学地段内 + 三房总价是否在预算内”两层筛选，再比较楼龄、距校距离与居住品质。距离为乐有家/地图口径，仅部分小区可查。</p>
+    <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>小区</th><th>楼龄</th><th>单价参考(元/㎡)</th><th>三房面积/总价</th><th>到校</th><th>优势</th><th>短板</th></tr>
+      </thead>
+      <tbody>
+        <tr class="pick">
+          <td>鸿成花园（自有）</td><td>1999 / 27年</td><td>参考成交 12,488；挂牌 14,129</td><td>100.9–107.3㎡<br>138–150 万</td><td>616m</td><td>熟悉小区、免适应；119 换房，议价信息有底</td><td>27 年楼龄、2 梯 6 户、车位 1:0.3、绿化 20%</td>
+        </tr>
+        <tr class="ok">
+          <td>来福园</td><td>1996 / 30年</td><td>15,072–15,309</td><td>96.7–118.5㎡<br>135–220 万</td><td><b>151m</b></td><td>离校最近的可负担盘；463 户成熟社区</td><td>楼龄比鸿成还老 3 年；三房挂牌向上到 220 万</td>
+        </tr>
+        <tr class="ok">
+          <td>北城白云花园</td><td>2000 / 26年</td><td>12,379–17,191（波动大）</td><td>99.5–132.96㎡<br>165–219 万</td><td><b>275m</b></td><td>比鸿成新 1 年；距校 5 分钟；7 栋 412 户</td><td>挂牌 165 万起，超预算 20%+；平台口径差异极大</td>
+        </tr>
+        <tr class="warn">
+          <td>富都华苑</td><td>2002 / 24年</td><td>成交参考 18,181–18,571</td><td>89.7–108.8㎡<br>135–198 万</td><td><b>0m</b><br>学校就在小区</td><td>学校在楼下；2002 年、3 栋 78 户小盘</td><td>单价是鸿成 1.5 倍；89.7㎡ 多数总价高于现有房</td>
+        </tr>
+        <tr class="warn">
+          <td>瑞华苑</td><td>2002 / 24年</td><td>22,180–22,647</td><td>115.5㎡ 三房<br>成交 173 万</td><td><b>98m</b></td><td>距校最近；低密（容积率 1.5）</td><td>单价 2.2 万，总价 173 万起，纯溢价</td>
+        </tr>
+        <tr class="warn">
+          <td>雍雅园</td><td>2002–2006 / 20–24年</td><td>14,769–22,300（口径乱）</td><td>90.4–119㎡<br>160–248 万</td><td>待实测</td><td>楼龄比鸿成新 3–7 年；7 栋 313 户</td><td>总价 160 万起；平台标 1.47–2.3 万，需现场核</td>
+        </tr>
+        <tr class="warn">
+          <td>鸣翠苑</td><td>2001–2003 / 23–25年</td><td>19,972–21,688</td><td>87.6–100.85㎡<br>170–213 万</td><td>1052m</td><td>雅居乐物业、低密（容积率 1.4）、绿化 40%</td><td>单价 2 万，比鸿成贵 40%+，且更远</td>
+        </tr>
+        <tr>
+          <td>康富花园</td><td>1998 / 28年</td><td>10,967–15,955（口径乱）</td><td>88–145㎡<br>114–158 万</td><td>待实测</td><td>总价最低梯队；23 栋 400+ 户，部分已加装电梯</td><td>楼龄比鸿成老 1 年；平台价差 45%，需逐套核</td>
+        </tr>
+        <tr>
+          <td>怡乐园</td><td>1993–2003 / 23–33年</td><td>13,858</td><td>86–97.4㎡<br>98–145 万</td><td>742m</td><td>42 栋千户大盘，配套成熟，总价低</td><td>楼龄跨度大、部分楼梯；面积普遍小于现有</td>
+        </tr>
+        <tr>
+          <td>富丽园</td><td>1995 / 31年</td><td>13,594–14,200</td><td>86.4–109㎡<br>101–108 万</td><td>待实测</td><td>总价最低；7 栋 86 户小盘</td><td>31 年楼龄、无电梯、业主自管，转手难</td>
+        </tr>
+        <tr>
+          <td>侨基花园</td><td>1992–1998 / 28–34年</td><td>14,069–14,500</td><td>83.7㎡<br>98–110 万</td><td>待实测</td><td>电梯高层，总价低</td><td>港式钻石厅、4 栋 961 户、32 层，密度高</td>
+        </tr>
+        <tr>
+          <td>江南新村</td><td>1992–1998 / 28–34年</td><td>13,114–13,889</td><td>74.7–116㎡<br>81–130 万</td><td>1114m</td><td>最便宜；53 栋 2229 户大社区</td><td>容积率 6.2 极高密度；楼龄 30 年+</td>
+        </tr>
+        <tr class="warn">
+          <td>富都城</td><td>1998 / 28年</td><td>13,862–15,931</td><td>91.8–108㎡<br>125–195 万</td><td>待实测</td><td>总价区间有 125 万三房，楼龄与鸿成一致</td><td><b>未出现在 2026 官方地段名单</b>，签约前须书面核实</td>
+        </tr>
+        <tr>
+          <td>上轩</td><td>2011 / 15年</td><td>24,561–24,574</td><td>85–114.5㎡<br>175–235 万</td><td>待实测</td><td>地段内最新盘，2011 年、2 栋 195 户</td><td>单价 2.4 万，总价翻倍，不在预算池</td>
+        </tr>
+        <tr>
+          <td>鸿禧华庭</td><td>2010 / 16年</td><td>28,108–29,554</td><td>93–178㎡<br>240–388 万</td><td>待实测</td><td>雅居乐开发，20 栋 800 户，品质最好</td><td>总价 240 万起，完全不在预算内</td>
+        </tr>
+        <tr>
+          <td>星誉花园 / 温馨里 / 梓雅园 / 番艺花园 / 金利大厦</td><td>—</td><td>星誉 25,437 / 温馨里 23,475（2026-02 口径）</td><td>—</td><td>星誉 1333m / 温馨里 1108m / 金利 482m</td><td>都在地段内</td><td>单价 2.3 万+或数据缺失，不作主选</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cap">单价口径：链家/贝壳参考成交均价、安居客/房天下挂牌均价混用，同一小区不同平台差异可达 20%–45%（如康富花园 10,967 与 15,955），仅作量级参考。楼龄按 2026 年计算，平台标注冲突处已并列。</p>
+  </section>
+
+  <!-- 04 图表 -->
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>一张图看清：总价 × 到校距离</h2></div>
+    <p class="lead">纵轴越上离学校越近，横轴越左越便宜。落在左下角“便宜又近”的只有来福园；鸿成是“中价中距”的均衡点；富都华苑、瑞华苑是“近但贵”。</p>
+    <div class="chartbox">
+      <svg class="chart" viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg">
+        <!-- 背景与网格 -->
+        <rect x="70" y="52" width="890" height="318" fill="#FCF9F3" stroke="#E5DCCB"/>
+        <g stroke="#EDE5D6" stroke-dasharray="3,5">
+          <line x1="70" y1="158" x2="960" y2="158"/>
+          <line x1="70" y1="264" x2="960" y2="264"/>
+          <line x1="70" y1="370" x2="960" y2="370"/>
+          <line x1="292.5" y1="52" x2="292.5" y2="370"/>
+          <line x1="515" y1="52" x2="515" y2="370"/>
+          <line x1="737.5" y1="52" x2="737.5" y2="370"/>
+        </g>
+        <!-- 预算线 150 万 -->
+        <line x1="440.8" y1="52" x2="440.8" y2="370" stroke="#C0724A" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="447" y="68" font-size="11.5" fill="#C0724A" font-weight="600">预算上限 150 万</text>
+
+        <!-- 轴标签 -->
+        <g font-size="11" fill="#6E6156" text-anchor="middle">
+          <text x="70" y="390">100 万</text>
+          <text x="292.5" y="390">130 万</text>
+          <text x="515" y="390">160 万</text>
+          <text x="737.5" y="390">190 万</text>
+          <text x="960" y="390">220 万</text>
+          <text x="515" y="412" font-size="12.5" fill="#3A322B" font-weight="600">三房挂牌 / 参考总价</text>
+        </g>
+        <g font-size="11" fill="#6E6156" text-anchor="end">
+          <text x="60" y="56">0m</text>
+          <text x="60" y="162">400m</text>
+          <text x="60" y="268">800m</text>
+          <text x="60" y="374">1200m</text>
+        </g>
+        <text x="18" y="211" font-size="12.5" fill="#3A322B" font-weight="600" transform="rotate(-90 18 211)" text-anchor="middle">到富都小学距离</text>
+
+        <!-- 鸿成花园 138万 616m -->
+        <circle cx="351.8" cy="215.2" r="9" fill="#C0724A" stroke="#fff" stroke-width="2"/>
+        <text x="365" y="210" font-size="12.5" font-weight="700" fill="#C0724A" stroke="#FCF9F3" stroke-width="3.5" paint-order="stroke">鸿成花园（标的）138 万 · 616m</text>
+        <text x="365" y="226" font-size="11" fill="#8A6C43" stroke="#FCF9F3" stroke-width="3.5" paint-order="stroke">同小区换南向三房：补差仅 5–15 万</text>
+
+        <!-- 来福园 135万 151m -->
+        <circle cx="329.6" cy="92" r="8" fill="#7E9079" stroke="#fff" stroke-width="2"/>
+        <text x="318" y="87" font-size="12" font-weight="600" fill="#4E6547" text-anchor="end">来福园 135 万 · 151m</text>
+        <text x="318" y="103" font-size="10.5" fill="#6E6156" text-anchor="end">离校最近的可负担盘（1996 年）</text>
+
+        <!-- 北城白云花园 165万 275m -->
+        <circle cx="552.1" cy="124.9" r="8" fill="#6E8B99" stroke="#fff" stroke-width="2"/>
+        <text x="565" y="120" font-size="12" font-weight="600" fill="#4E6F7D">北城白云花园 165 万 · 275m</text>
+        <text x="565" y="136" font-size="10.5" fill="#6E6156">超预算 15 万，2000 年、412 户</text>
+
+        <!-- 瑞华苑 173万 98m -->
+        <circle cx="611.5" cy="78" r="8" fill="#6E8B99" stroke="#fff" stroke-width="2"/>
+        <text x="625" y="74" font-size="12" font-weight="600" fill="#4E6F7D">瑞华苑 173 万 · 98m</text>
+        <text x="625" y="90" font-size="10.5" fill="#6E6156">容积率 1.5，但单价 2.2 万</text>
+
+        <!-- 富都华苑 178万 0m -->
+        <circle cx="648.5" cy="52" r="8" fill="#6E8B99" stroke="#fff" stroke-width="2"/>
+        <text x="661" y="48" font-size="12" font-weight="600" fill="#4E6F7D">富都华苑 178 万 · 0m（学校在小区内）</text>
+
+        <!-- 怡乐园 145万 742m -->
+        <circle cx="403.8" cy="248.6" r="7" fill="#B08D5E" stroke="#fff" stroke-width="2"/>
+        <text x="417" y="253" font-size="11.5" fill="#8A6C43" stroke="#FCF9F3" stroke-width="3.5" paint-order="stroke">怡乐园 145 万 · 742m（部分楼梯）</text>
+
+        <!-- 鸣翠苑 205万 1052m -->
+        <circle cx="848.8" cy="330.8" r="8" fill="#6E8B99" stroke="#fff" stroke-width="2"/>
+        <text x="836" y="324" font-size="12" font-weight="600" fill="#4E6F7D" text-anchor="end">鸣翠苑 205 万 · 1052m</text>
+
+        <!-- 江南新村 115万 1114m -->
+        <circle cx="181.3" cy="347.2" r="7" fill="#B5ABA0" stroke="#fff" stroke-width="2"/>
+        <text x="193" y="352" font-size="11.5" fill="#8A8178">江南新村 115 万 · 1114m（容积率 6.2）</text>
+
+        <!-- 图例 -->
+        <g font-size="11" fill="#6E6156">
+          <circle cx="86" cy="446" r="6" fill="#C0724A"/><text x="98" y="450">标的</text>
+          <circle cx="176" cy="446" r="6" fill="#7E9079"/><text x="188" y="450">可负担且更近</text>
+          <circle cx="316" cy="446" r="6" fill="#6E8B99"/><text x="328" y="450">次新 / 溢价</text>
+          <circle cx="456" cy="446" r="6" fill="#B5ABA0"/><text x="468" y="450">低价但更远 / 更老</text>
+        </g>
+      </svg>
+      <p class="cap">距离为乐有家/地图口径（步行或直线），部分小区（康富花园、雍雅园、富丽园、侨基花园、富都城、上轩、鸿禧华庭）暂无可靠距离数据，未绘制。总价取三房挂牌或参考区间下限，仅用于排序，不构成报价依据。</p>
+    </div>
+  </section>
+
+  <!-- 05 分层推荐 -->
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>分层结论：谁值得看，谁不值得</h2></div>
+    <p class="lead">按“学位确定性 × 预算 × 居住升级幅度”三维打分，只推荐 4 类，其余归入“不必看”。</p>
+    <div class="tiers">
+      <div class="tier t1">
+        <div class="lab">首选 · 综合最优</div>
+        <h4>同小区换：鸿成花园南向三房</h4>
+        <p>107.3㎡ 南 / 高 138 万（可谈 128–132）、100.9㎡ 南 / 高 140 万、101㎡ 南 / 中 150 万。补差 5–15 万，现金准备 12–17 万，是全预算池里唯一“不加杠杆就能换到南向”的方案。学位片区不变、不搬家半径、议价熟悉度都在你这边。</p>
+        <div class="price">补差 5–15 万 · 距校 616m</div>
+      </div>
+      <div class="tier">
+        <div class="lab">唯一值得挑战的替代</div>
+        <h4>来福园（1996 / 30 年，151m）</h4>
+        <p>到校 151 米，是“便宜又能明显缩短接送距离”的唯一选项，96.7㎡ 起 135 万，三房挂牌 135–220 万。代价是楼龄比鸿成老 3 年、体量 463 户，需要挑到状态好的单位；若你有接送压力（两个娃、每天往返），它值这个议价空间。</p>
+        <div class="price">约 135–165 万 · 距校 151m</div>
+      </div>
+      <div class="tier">
+        <div class="lab">极限省钱选项</div>
+        <h4>康富花园 / 怡乐园 / 富丽园（114–145 万）</h4>
+        <p>总价能压到 130 万上下甚至更低，置换后几乎不用补差。但这三盘的楼龄/密度/电梯条件都弱于鸿成，属于“省钱不升级”；除非你打算把余下预算全部投入装修（老房水电全换 + 防水 + 门窗约 8–15 万），否则换了体感会变差。</p>
+        <div class="price">114–145 万 · 距校待实测</div>
+      </div>
+      <div class="tier">
+        <div class="lab">不建议</div>
+        <h4>富都华苑 / 瑞华苑 / 鸣翠苑 / 上轩 / 鸿禧华庭</h4>
+        <p>为“离学校近”或“楼龄新”支付 30%–120% 溢价，总价 165–388 万，需额外贷款 30–150 万。富都华苑 89.7㎡ 的三房总价已高于你现在 97.8㎡ 的房，是明确的“降面积、升单价”交易，不划算。</p>
+        <div class="price">168–388 万 · 溢价过高</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 风险 -->
+  <section>
+    <div class="sec-h"><span class="no">06</span><h2>学位侧的 6 条红线</h2></div>
+    <p class="lead">地段只是第一关。二手房换学位，真正踩坑的地方都在下面。</p>
+    <div class="alert">
+      <b>① 6 年一学位：</b>新房地址前 6 年不能有学生入读富都小学（同一父母除外）。二手房普遍存在“学位被占用”，且房东未必如实告知——必须要求卖家出具书面承诺，并在合同中写明“学位被占用则解约退款”。<br>
+      <b>② 100% 产权：</b>房产证必须是夫妻双方或一方 100% 份额；若与亲属共有、或份额不完整，人户一致不成立。<br>
+      <b>③ 入户满 1 年：</b>老二入学当年 8 月 31 日往前推满 1 年，也就是说如果老二 2028 年入学，最晚 2027 年 8 月必须完成过户 + 迁户。<br>
+      <b>④ 时间节点：</b>市桥城区内迁户，须在区教育局公布当年地段、计划<b>之前</b>办妥（往年 4 月底），否则统筹。<br>
+      <b>⑤ 地段可能微调：</b>富都小学在 2026 年“学位供给紧张”名单内，教育局明确可按年微调；“招生预告”不能作为购房依据——签约前打 84509135 确认房号。<br>
+      <b>⑥ 女儿在读不受搬家影响：</b>已入读学生不因家庭住址变更被转学；但若主动申请转学，须自行向教育指导中心申请，不保证回原校。
+    </div>
+    <div class="notice" style="margin-top:16px">
+      <b>一个决定结论的分叉点：</b>如果老二<b>已经</b>在富都小学就读，那么“保住富都小学”这条约束基本解除——换房只需考虑初中派位片区（市桥城区派位，星海、侨联、东风、桥城等），选择范围可以放宽到学区外、性价比更高的盘。若老二<b>还没入学</b>，则必须留在富都小学地段内，上面所有约束全部生效。建议你先确认老二入学年份，再按对应情形决策。
+    </div>
+  </section>
+
+  <!-- 07 行动清单 -->
+  <section>
+    <div class="sec-h"><span class="no">07</span><h2>下一步动作清单</h2></div>
+    <p class="lead">按顺序做，前两步不花钱但能决定后面有没有必要跑。</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>核实两个事实（1 天，免费）</b><p>打 84509135 确认：① 鸿成花园（富华路 55 号 / 富华中路 55 号）房号是否属富都小学地段；② 老二入学年份对应的入户截止时间。同时向学校确认女儿在读期间搬家是否影响学籍。</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>盘清自己的学位账（1 天）</b><p>确认现有房产是否满足“100% 产权、满五唯一”，现有房产的富都小学学位是否已被女儿占用（如被占用，卖掉后对买家无学位价值，会直接影响成交价，这是定价前必须算清的）。</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>先看同小区 3 套南向（半天）</b><p>107.3㎡ 南 / 高 138 万、100.9㎡ 南 / 高 140 万、101㎡ 南 / 中 150 万。用《南向三房实勘清单》打分，重点看采光、渗漏、学位是否被占用。目标：拿到 1–2 套可成交底价与有效期。</p></div></div>
+      <div class="step"><div class="n">4</div><div><b>再看一个挑战者（半天）</b><p>来福园 96.7–115㎡ 三房，确认“离校 151 米”是否真能降低日常接送负担，并对比同总价下鸿成 107.3㎡ 的面积差与楼龄差。若来福园没有状态好、学位未占用的房源，果断回到同小区。</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>签约前做三件核查</b><p>① 学区房号书面确认；② 产调（抵押、查封）；③ 学位占用书面承诺 + 违约金条款。三条缺一条不签。</p></div></div>
+      <div class="step"><div class="n">6</div><div><b>维持“先卖后买”</b><p>先签旧房、过户完成后再网签新房，保住满五唯一免个税；同时向新房业主争取 2–3 个月交房缓冲或回租，避免搬两次家。</p></div></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    数据来源：2026 年番禺区公办小学招生计划、招生地段及条件；2026 年市桥城区公办小学一年级新生招生方案（2026-04-30）；2026 年番禺区义务教育学校招生预告（2026-02-06）；链家/贝壳、安居客、房天下、乐有家、58 公开挂牌与参考成交数据（2026-12）<br>
+    本分析为决策辅助，不构成投资、买卖或入学承诺；学区、学位、税费、贷款资格以教育部门、税务与银行最终核定为准
+    <br><span class="stamp">V1.0 · 2026-12-30</span>
+  </div>
+</div>
+</body>
+</html>
